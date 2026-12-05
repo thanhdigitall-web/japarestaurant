@@ -97,9 +97,11 @@
       res_ready_hint: "Dán nội dung bên dưới vào khung chat Zalo vừa mở để gửi cho nhà hàng.",
       btn_copy_msg: "Sao chép lại",
       btn_open_zalo: "Mở Zalo nhà hàng",
-      orig_title: "Menu ảnh gốc (20 trang)",
-      orig_sub: "Nhấn vào từng trang để phóng to và xem bản thiết kế gốc.",
-      orig_open_viewer: "Xem toàn màn hình",
+      orig_title: "Quyển menu ảnh gốc (20 trang)",
+      orig_sub: "Nhấn vào mép trang hoặc nút điều hướng để lật xem từng trang như menu thật.",
+      orig_open_viewer: "Phóng to",
+      book_prev: "Trang trước",
+      book_next: "Trang sau",
       tray_btn: "Món đã chọn",
       tray_title: "Đơn gọi món",
       tray_sub: "Kiểm tra món đã chọn và thanh toán qua QR",
@@ -172,9 +174,11 @@
       res_ready_hint: "開いたZaloチャットに貼り付けて送信してください。",
       btn_copy_msg: "再コピー",
       btn_open_zalo: "Zaloを開く",
-      orig_title: "原本メニュー（20ページ）",
-      orig_sub: "クリックすると拡大表示されます。",
-      orig_open_viewer: "全画面で見る",
+      orig_title: "原本メニューブック（20ページ）",
+      orig_sub: "ページをクリックまたはボタン操作で、本のようにめくってご覧いただけます。",
+      orig_open_viewer: "拡大表示",
+      book_prev: "前のページ",
+      book_next: "次のページ",
       tray_btn: "注文リスト",
       tray_title: "ご注文内容",
       tray_sub: "ご注文の確認・QR決済",
@@ -246,9 +250,11 @@
       res_ready_hint: "Paste the message below into the Zalo chat to confirm.",
       btn_copy_msg: "Copy again",
       btn_open_zalo: "Open Zalo",
-      orig_title: "Original menu (20 pages)",
-      orig_sub: "Click any page to view the full original layout.",
-      orig_open_viewer: "Fullscreen view",
+      orig_title: "Original menu book (20 pages)",
+      orig_sub: "Click a page edge or use the controls to flip through the menu like a real book.",
+      orig_open_viewer: "Zoom",
+      book_prev: "Prev page",
+      book_next: "Next page",
       tray_btn: "Order",
       tray_title: "Your order",
       tray_sub: "Review selected dishes and pay via QR",
@@ -1301,8 +1307,114 @@
   }
 
   // =========================================================================
-  // ORIGINAL MENU PAGES LIGHTBOX
+  // 3D BOOK FLIPBOOK & LIGHTBOX
   // =========================================================================
+  let bookPageIdx = 0; // 0..19 (on desktop, always even spread start: 0, 2, 4, ..., 18)
+  let bookIsTurning = false;
+
+  const bookLeftPage = document.getElementById("bookLeftPage");
+  const bookRightPage = document.getElementById("bookRightPage");
+  const bookLeftImg = document.getElementById("bookLeftImg");
+  const bookRightImg = document.getElementById("bookRightImg");
+  const bookLeftLabel = document.getElementById("bookLeftLabel");
+  const bookRightLabel = document.getElementById("bookRightLabel");
+  const bookIndicator = document.getElementById("bookIndicator");
+  const bookPrevBtn = document.getElementById("bookPrevBtn");
+  const bookNextBtn = document.getElementById("bookNextBtn");
+  const bookLeaf = document.getElementById("bookLeaf");
+  const leafFrontImg = document.getElementById("leafFrontImg");
+  const leafBackImg = document.getElementById("leafBackImg");
+  const flipbookBook = document.getElementById("flipbookBook");
+
+  const isSinglePageBook = () => window.innerWidth <= 768;
+
+  function renderBookInstant() {
+    const total = ORIGINAL_PAGES.length;
+    if (isSinglePageBook()) {
+      const p = ORIGINAL_PAGES[bookPageIdx];
+      bookRightImg.src = p.src;
+      bookRightImg.alt = p.label;
+      bookRightLabel.textContent = p.label;
+      bookIndicator.textContent = `Trang ${bookPageIdx + 1} / ${total}`;
+      bookPrevBtn.disabled = bookPageIdx <= 0;
+      bookNextBtn.disabled = bookPageIdx >= total - 1;
+    } else {
+      const leftIdx = bookPageIdx % 2 === 0 ? bookPageIdx : bookPageIdx - 1;
+      bookPageIdx = leftIdx;
+      const rightIdx = Math.min(leftIdx + 1, total - 1);
+      const leftPage = ORIGINAL_PAGES[leftIdx];
+      const rightPage = ORIGINAL_PAGES[rightIdx];
+
+      bookLeftImg.src = leftPage.src;
+      bookLeftImg.alt = leftPage.label;
+      bookLeftLabel.textContent = leftPage.label;
+
+      bookRightImg.src = rightPage.src;
+      bookRightImg.alt = rightPage.label;
+      bookRightLabel.textContent = rightPage.label;
+
+      bookIndicator.textContent = `Trang ${leftIdx + 1} – ${rightIdx + 1} / ${total}`;
+      bookPrevBtn.disabled = leftIdx <= 0;
+      bookNextBtn.disabled = rightIdx >= total - 1;
+    }
+
+    originalPagesGrid.querySelectorAll(".page-thumb-btn").forEach((el, i) => {
+      const isActive = isSinglePageBook()
+        ? i === bookPageIdx
+        : i === bookPageIdx || i === bookPageIdx + 1;
+      el.classList.toggle("active", isActive);
+    });
+  }
+
+  function flipBookTo(targetIdx) {
+    const total = ORIGINAL_PAGES.length;
+    const single = isSinglePageBook();
+    const clamped = Math.max(0, Math.min(total - 1, targetIdx));
+    const nextIdx = single ? clamped : clamped % 2 === 0 ? clamped : clamped - 1;
+
+    if (nextIdx === bookPageIdx || bookIsTurning) return;
+
+    const goingNext = nextIdx > bookPageIdx;
+    bookIsTurning = true;
+
+    if (single) {
+      leafFrontImg.src = ORIGINAL_PAGES[goingNext ? bookPageIdx : nextIdx].src;
+      leafBackImg.src = ORIGINAL_PAGES[goingNext ? nextIdx : bookPageIdx].src;
+      if (goingNext) {
+        bookRightImg.src = ORIGINAL_PAGES[nextIdx].src;
+      }
+      bookLeaf.classList.remove("is-turning-next", "is-turning-prev");
+      void bookLeaf.offsetWidth;
+      bookLeaf.classList.add(goingNext ? "is-turning-next" : "is-turning-prev");
+    } else if (goingNext) {
+      leafFrontImg.src = ORIGINAL_PAGES[bookPageIdx + 1].src;
+      leafBackImg.src = ORIGINAL_PAGES[nextIdx].src;
+      bookRightImg.src = ORIGINAL_PAGES[Math.min(nextIdx + 1, total - 1)].src;
+      bookLeaf.classList.remove("is-turning-next", "is-turning-prev");
+      void bookLeaf.offsetWidth;
+      bookLeaf.classList.add("is-turning-next");
+    } else {
+      leafFrontImg.src = ORIGINAL_PAGES[nextIdx + 1].src;
+      leafBackImg.src = ORIGINAL_PAGES[bookPageIdx].src;
+      bookLeftImg.src = ORIGINAL_PAGES[nextIdx].src;
+      bookLeaf.classList.remove("is-turning-next", "is-turning-prev");
+      void bookLeaf.offsetWidth;
+      bookLeaf.classList.add("is-turning-prev");
+    }
+
+    bookPageIdx = nextIdx;
+    setTimeout(() => {
+      bookLeaf.classList.remove("is-turning-next", "is-turning-prev");
+      bookIsTurning = false;
+      renderBookInstant();
+    }, 590);
+  }
+
+  function stepBook(delta) {
+    const step = isSinglePageBook() ? 1 : 2;
+    flipBookTo(bookPageIdx + delta * step);
+  }
+
   function renderOriginalPagesStrip() {
     originalPagesGrid.innerHTML = ORIGINAL_PAGES.map(
       (page, idx) => `
@@ -1320,6 +1432,8 @@
       </button>
     `
     ).join("");
+
+    renderBookInstant();
   }
 
   function openLightbox(idx = 0) {
@@ -1501,11 +1615,45 @@
     copyText(resPreviewText.textContent, "Đã sao chép lại nội dung đặt bàn!");
   });
 
-  // Lightbox events
+  // Flipbook & Lightbox events
+  bookPrevBtn.addEventListener("click", () => stepBook(-1));
+  bookNextBtn.addEventListener("click", () => stepBook(1));
+
+  bookLeftPage.addEventListener("click", (e) => {
+    if (e.target.closest("#zoomLeftBtn")) {
+      openLightbox(bookPageIdx);
+      return;
+    }
+    stepBook(-1);
+  });
+
+  bookRightPage.addEventListener("click", (e) => {
+    if (e.target.closest("#zoomRightBtn")) {
+      openLightbox(isSinglePageBook() ? bookPageIdx : bookPageIdx + 1);
+      return;
+    }
+    stepBook(1);
+  });
+
+  let touchStartX = 0;
+  flipbookBook.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  flipbookBook.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) {
+      stepBook(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    renderBookInstant();
+  });
+
   originalPagesGrid.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-page-idx]");
     if (!btn) return;
-    openLightbox(Number(btn.dataset.pageIdx));
+    flipBookTo(Number(btn.dataset.pageIdx));
   });
 
   lightboxThumbs.addEventListener("click", (e) => {
@@ -1515,9 +1663,12 @@
     updateLightbox();
   });
 
-  document.getElementById("openOriginalMenuBtn").addEventListener("click", () => openLightbox(0));
-  document.getElementById("heroOriginalBtn").addEventListener("click", () => openLightbox(0));
-  document.getElementById("stripOpenAllBtn").addEventListener("click", () => openLightbox(0));
+  document.getElementById("openOriginalMenuBtn").addEventListener("click", () => openLightbox(bookPageIdx));
+  document.getElementById("heroOriginalBtn").addEventListener("click", () => {
+    const origEl = document.getElementById("original-pages");
+    if (origEl) origEl.scrollIntoView({ behavior: "smooth" });
+  });
+  document.getElementById("stripOpenAllBtn").addEventListener("click", () => openLightbox(bookPageIdx));
   document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
   document.getElementById("lightboxBackdrop").addEventListener("click", closeLightbox);
   document.getElementById("lightboxPrev").addEventListener("click", () => {
