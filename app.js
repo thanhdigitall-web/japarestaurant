@@ -322,15 +322,15 @@
       sub: {"vi":"Món khai vị, món chiên giòn và canh nóng mở đầu bữa ăn kiểu Nhật","jp":"お食事の始まりにぴったりの前菜・揚げ物・汁物","en":"Japanese starters, crispy bites and warm soups"},
       cols: 3,
       items: [
-        { id: "j4", code: "04", vi: "Đậu Nành Nhật Luộc", en: "Edamame", jp: "枝豆", price: 40000, image: "./assets/dishes/edamame.jpg" },
-        { id: "j5", code: "05", vi: "Mực Chiên Mắm", en: "Fried Squid with Fish Sauce", jp: "イカのヌクマム揚げ", price: 150000, image: "./assets/dishes/muc-chien-mam.jpg" },
-        { id: "j6", code: "06", vi: "Cánh Gà Rán", en: "Fried Chicken Wings", jp: "手羽先の唐揚げ", price: 69000, image: "./assets/dishes/canh-ga-ran.jpg" },
-        { id: "j7", code: "07", vi: "Bánh Xếp Nhật", en: "Dumplings (Gyoza)", jp: "餃子", price: 45000, image: "./assets/dishes/banh-xep-nhat.jpg" },
-        { id: "j8", code: "08", vi: "Rong Biển Trứng Cá Chuồn", en: "Seaweed With Tobiko", jp: "とびこのせ海藻サラダ", price: 40000, image: "./assets/dishes/rong-bien-tobiko.jpg" },
-        { id: "j11", code: "11", vi: "Khoai Chiên", en: "French Fries", jp: "フライドポテト", price: 40000, image: "./assets/dishes/khoai-chien.jpg" },
-        { id: "j12", code: "12", vi: "Tôm Chiên Cốm", en: "Shrimp Tempura", jp: "エビフライ", price: 110000, image: "./assets/dishes/tom-chien-com.jpg" },
-        { id: "j13", code: "13", vi: "Sụn Gà Chiên Mắm", en: "Fried Chicken Cartilage", jp: "鶏軟骨のナンプラー揚げ", price: 89000, image: "./assets/dishes/sun-ga-chien-mam.jpg" },
-        { id: "j1", code: "01", vi: "Canh Miso", en: "Miso Soup", jp: "味噌汁", price: 25000, image: "./assets/dishes/canh-miso.jpg" }
+        { id: "j4", code: "04", vi: "Đậu Nành Nhật Luộc", en: "Edamame", jp: "枝豆", price: 40000, image: "./assets/dishes/edamame.jpg?v=20261205-4" },
+        { id: "j5", code: "05", vi: "Mực Chiên Mắm", en: "Fried Squid with Fish Sauce", jp: "イカのヌクマム揚げ", price: 150000, image: "./assets/dishes/muc-chien-mam.jpg?v=20261205-4" },
+        { id: "j6", code: "06", vi: "Cánh Gà Rán", en: "Fried Chicken Wings", jp: "手羽先の唐揚げ", price: 69000, image: "./assets/dishes/canh-ga-ran.jpg?v=20261205-4" },
+        { id: "j7", code: "07", vi: "Bánh Xếp Nhật", en: "Dumplings (Gyoza)", jp: "餃子", price: 45000, image: "./assets/dishes/banh-xep-nhat.jpg?v=20261205-4" },
+        { id: "j8", code: "08", vi: "Rong Biển Trứng Cá Chuồn", en: "Seaweed With Tobiko", jp: "とびこのせ海藻サラダ", price: 40000, image: "./assets/dishes/rong-bien-tobiko.jpg?v=20261205-4" },
+        { id: "j11", code: "11", vi: "Khoai Chiên", en: "French Fries", jp: "フライドポテト", price: 40000, image: "./assets/dishes/khoai-chien.jpg?v=20261205-4" },
+        { id: "j12", code: "12", vi: "Tôm Chiên Cốm", en: "Shrimp Tempura", jp: "エビフライ", price: 110000, image: "./assets/dishes/tom-chien-com.jpg?v=20261205-4" },
+        { id: "j13", code: "13", vi: "Sụn Gà Chiên Mắm", en: "Fried Chicken Cartilage", jp: "鶏軟骨のナンプラー揚げ", price: 89000, image: "./assets/dishes/sun-ga-chien-mam.jpg?v=20261205-4" },
+        { id: "j1", code: "01", vi: "Canh Miso", en: "Miso Soup", jp: "味噌汁", price: 25000, image: "./assets/dishes/canh-miso.jpg?v=20261205-4" }
       ],
       compactItems: [
         { id: "j2", code: "02", vi: "Canh Chua Tôm", en: "Sour Shrimp Soup", jp: "エビの酸味スープ", price: 35000 },
@@ -345,16 +345,16 @@
       title: {"vi":"Sashimi Tươi (6 miếng)","jp":"刺身 6切れ","en":"Fresh Sashimi (6 pcs)"},
       sub: {"vi":"Cá hồi, cá ngừ, sò điệp Nhật cắt lát tươi mỗi ngày","jp":"毎日仕入れる新鮮な刺身","en":"Freshly sliced every day"},
       cols: 3,
-      banner: {"image":"./assets/dishes/banner-sashimi.jpg","strong":"SASHIMI 6PCS & SET","text":"Phi lê tươi mỗi ngày bởi đầu bếp JAPA Restaurant"},
+      banner: {"image":"./assets/dishes/banner-sashimi.jpg?v=20261205-4","strong":"SASHIMI 6PCS & SET","text":"Phi lê tươi mỗi ngày bởi đầu bếp JAPA Restaurant"},
       items: [
-        { id: "j20", code: "20", vi: "Sashimi Cá Hồi (6pcs)", en: "Salmon Sashimi", jp: "サーモンの刺身", price: 125000, image: "./assets/dishes/sashimi-ca-hoi.jpg" },
-        { id: "j21", code: "21", vi: "Bụng Cá Hồi (6pcs)", en: "Salmon Belly Sashimi", jp: "サーモンハラス刺身", price: 125000, image: "./assets/dishes/bung-ca-hoi.jpg" },
-        { id: "j22", code: "22", vi: "Sashimi Cá Ngừ (6pcs)", en: "Tuna Sashimi", jp: "マグロの刺身", price: 120000, image: "./assets/dishes/sashimi-ca-ngu.jpg" },
-        { id: "j23", code: "23", vi: "Sashimi Cá Trích (6pcs)", en: "Herring Sashimi", jp: "ニシンの刺身", price: 125000, image: "./assets/dishes/sashimi-ca-trich.jpg" },
-        { id: "j24", code: "24", vi: "Sashimi Hàu Nhật (2pcs)", en: "Japanese Oyster Sashimi", jp: "生牡蠣の刺身 2個", price: 180000, image: "./assets/dishes/sashimi-hau-nhat.jpg" },
-        { id: "j25", code: "25", vi: "Sashimi Bạch Tuộc (6pcs)", en: "Octopus Sashimi", jp: "タコの刺身", price: 139000, image: "./assets/dishes/sashimi-bach-tuoc.jpg" },
-        { id: "j26", code: "26", vi: "Sashimi Sò Đỏ (6pcs)", en: "Ark Shell Sashimi", jp: "赤貝の刺身", price: 135000, image: "./assets/dishes/sashimi-so-do.jpg" },
-        { id: "j27", code: "27", vi: "Sò Điệp Nhật (6pcs)", en: "Japanese Scallop Sashimi", jp: "ホタテの刺身", price: 149000, image: "./assets/dishes/so-diep-nhat.jpg" }
+        { id: "j20", code: "20", vi: "Sashimi Cá Hồi (6pcs)", en: "Salmon Sashimi", jp: "サーモンの刺身", price: 125000, image: "./assets/dishes/sashimi-ca-hoi.jpg?v=20261205-4" },
+        { id: "j21", code: "21", vi: "Bụng Cá Hồi (6pcs)", en: "Salmon Belly Sashimi", jp: "サーモンハラス刺身", price: 125000, image: "./assets/dishes/bung-ca-hoi.jpg?v=20261205-4" },
+        { id: "j22", code: "22", vi: "Sashimi Cá Ngừ (6pcs)", en: "Tuna Sashimi", jp: "マグロの刺身", price: 120000, image: "./assets/dishes/sashimi-ca-ngu.jpg?v=20261205-4" },
+        { id: "j23", code: "23", vi: "Sashimi Cá Trích (6pcs)", en: "Herring Sashimi", jp: "ニシンの刺身", price: 125000, image: "./assets/dishes/sashimi-ca-trich.jpg?v=20261205-4" },
+        { id: "j24", code: "24", vi: "Sashimi Hàu Nhật (2pcs)", en: "Japanese Oyster Sashimi", jp: "生牡蠣の刺身 2個", price: 180000, image: "./assets/dishes/sashimi-hau-nhat.jpg?v=20261205-4" },
+        { id: "j25", code: "25", vi: "Sashimi Bạch Tuộc (6pcs)", en: "Octopus Sashimi", jp: "タコの刺身", price: 139000, image: "./assets/dishes/sashimi-bach-tuoc.jpg?v=20261205-4" },
+        { id: "j26", code: "26", vi: "Sashimi Sò Đỏ (6pcs)", en: "Ark Shell Sashimi", jp: "赤貝の刺身", price: 135000, image: "./assets/dishes/sashimi-so-do.jpg?v=20261205-4" },
+        { id: "j27", code: "27", vi: "Sò Điệp Nhật (6pcs)", en: "Japanese Scallop Sashimi", jp: "ホタテの刺身", price: 149000, image: "./assets/dishes/so-diep-nhat.jpg?v=20261205-4" }
       ]
     },
     {
@@ -364,12 +364,12 @@
       sub: {"vi":"Set sashimi tổng hợp cho 2-6 người, trình bày trên thuyền và khay đá","jp":"盛り合わせ刺身セット","en":"Assorted sashimi platters to share"},
       cols: 3,
       items: [
-        { id: "j28", code: "28", vi: "Set Sashimi 1 — 18PC", en: "Sashimi Set 1 (18pcs)", jp: "刺身セット1 (18切れ)", desc: {vi: "Cá hồi 6pc, Bụng cá hồi 6pc, Cá trích 6pc, Rong biển", jp: "サーモン6・ハラス6・ニシン6・海藻サラダ", en: "Salmon 6pc, Salmon belly 6pc, Herring 6pc, Seaweed salad"}, price: 520000, image: "./assets/dishes/set-sashimi-1.jpg" },
-        { id: "j29", code: "29", vi: "Set Sashimi 2 — 9PC", en: "Sashimi Set 2 (9pcs)", jp: "刺身セット2 (9切れ)", desc: {vi: "Cá hồi 3pc, Cá ngừ 3pc, Cá trích 3pc", jp: "サーモン3・マグロ3・ニシン3", en: "Salmon 3pc, Tuna 3pc, Herring 3pc"}, price: 249000, image: "./assets/dishes/set-sashimi-2.jpg" },
-        { id: "j30", code: "30", vi: "Set Sashimi 3 — 9PC", en: "Sashimi Set 3 (9pcs)", jp: "刺身セット3 (9切れ)", desc: {vi: "Cá hồi 3pc, Bụng cá hồi 3pc, Cá ngừ 3pc", jp: "サーモン3・ハラス3・マグロ3", en: "Salmon 3pc, Salmon belly 3pc, Tuna 3pc"}, price: 290000, image: "./assets/dishes/set-sashimi-3.jpg" },
-        { id: "j31", code: "31", vi: "Set Sashimi 4 — 12PC", en: "Sashimi Set 4 (12pcs)", jp: "刺身セット4 (12切れ)", desc: {vi: "Cá hồi 3pc, Bụng cá hồi 3pc, Cá ngừ 3pc, Sò đỏ 3pc", jp: "サーモン3・ハラス3・マグロ3・赤貝3", en: "Salmon 3pc, Salmon belly 3pc, Tuna 3pc, Ark Shell 3pc"}, price: 390000, image: "./assets/dishes/set-sashimi-4.jpg" },
-        { id: "j32", code: "32", vi: "Set Sashimi 5 — 15PC", en: "Sashimi Set 5 (15pcs)", jp: "刺身セット5 (15切れ)", desc: {vi: "Cá hồi 3pc, Cá ngừ 3pc, Cá trích 3pc, Sò đỏ 3pc, Bạch tuộc 3pc", jp: "サーモン3・マグロ3・ニシン3・赤貝3・タコ3", en: "Salmon, Tuna, Herring, Ark Shell, Octopus (3pc each)"}, price: 420000, image: "./assets/dishes/set-sashimi-5.jpg" },
-        { id: "j33", code: "33", badge: "PREMIUM", badgeType: "premium", vi: "Set Sashimi Đặc Biệt", en: "Special Sashimi Platter", jp: "特選刺身盛り合わせ", desc: {vi: "Cá hồi, Cá ngừ, Bụng cá hồi, Cá trích, Sò đỏ, Bạch tuộc, Sò điệp (mỗi loại 3pc), Hàu 2pc & Trứng cá hồi", jp: "豪華9種盛り合わせ（サーモン・マグロ・ホタテ・生牡蠣・いくら等）", en: "Salmon, Tuna, Belly, Herring, Ark Shell, Octopus, Scallop (3pc each), 2pc Oyster & Salmon Roe"}, price: 1200000, image: "./assets/dishes/set-sashimi-dac-biet.jpg" }
+        { id: "j28", code: "28", vi: "Set Sashimi 1 — 18PC", en: "Sashimi Set 1 (18pcs)", jp: "刺身セット1 (18切れ)", desc: {vi: "Cá hồi 6pc, Bụng cá hồi 6pc, Cá trích 6pc, Rong biển", jp: "サーモン6・ハラス6・ニシン6・海藻サラダ", en: "Salmon 6pc, Salmon belly 6pc, Herring 6pc, Seaweed salad"}, price: 520000, image: "./assets/dishes/set-sashimi-1.jpg?v=20261205-4" },
+        { id: "j29", code: "29", vi: "Set Sashimi 2 — 9PC", en: "Sashimi Set 2 (9pcs)", jp: "刺身セット2 (9切れ)", desc: {vi: "Cá hồi 3pc, Cá ngừ 3pc, Cá trích 3pc", jp: "サーモン3・マグロ3・ニシン3", en: "Salmon 3pc, Tuna 3pc, Herring 3pc"}, price: 249000, image: "./assets/dishes/set-sashimi-2.jpg?v=20261205-4" },
+        { id: "j30", code: "30", vi: "Set Sashimi 3 — 9PC", en: "Sashimi Set 3 (9pcs)", jp: "刺身セット3 (9切れ)", desc: {vi: "Cá hồi 3pc, Bụng cá hồi 3pc, Cá ngừ 3pc", jp: "サーモン3・ハラス3・マグロ3", en: "Salmon 3pc, Salmon belly 3pc, Tuna 3pc"}, price: 290000, image: "./assets/dishes/set-sashimi-3.jpg?v=20261205-4" },
+        { id: "j31", code: "31", vi: "Set Sashimi 4 — 12PC", en: "Sashimi Set 4 (12pcs)", jp: "刺身セット4 (12切れ)", desc: {vi: "Cá hồi 3pc, Bụng cá hồi 3pc, Cá ngừ 3pc, Sò đỏ 3pc", jp: "サーモン3・ハラス3・マグロ3・赤貝3", en: "Salmon 3pc, Salmon belly 3pc, Tuna 3pc, Ark Shell 3pc"}, price: 390000, image: "./assets/dishes/set-sashimi-4.jpg?v=20261205-4" },
+        { id: "j32", code: "32", vi: "Set Sashimi 5 — 15PC", en: "Sashimi Set 5 (15pcs)", jp: "刺身セット5 (15切れ)", desc: {vi: "Cá hồi 3pc, Cá ngừ 3pc, Cá trích 3pc, Sò đỏ 3pc, Bạch tuộc 3pc", jp: "サーモン3・マグロ3・ニシン3・赤貝3・タコ3", en: "Salmon, Tuna, Herring, Ark Shell, Octopus (3pc each)"}, price: 420000, image: "./assets/dishes/set-sashimi-5.jpg?v=20261205-4" },
+        { id: "j33", code: "33", badge: "PREMIUM", badgeType: "premium", vi: "Set Sashimi Đặc Biệt", en: "Special Sashimi Platter", jp: "特選刺身盛り合わせ", desc: {vi: "Cá hồi, Cá ngừ, Bụng cá hồi, Cá trích, Sò đỏ, Bạch tuộc, Sò điệp (mỗi loại 3pc), Hàu 2pc & Trứng cá hồi", jp: "豪華9種盛り合わせ（サーモン・マグロ・ホタテ・生牡蠣・いくら等）", en: "Salmon, Tuna, Belly, Herring, Ark Shell, Octopus, Scallop (3pc each), 2pc Oyster & Salmon Roe"}, price: 1200000, image: "./assets/dishes/set-sashimi-dac-biet.jpg?v=20261205-4" }
       ]
     },
     {
@@ -379,9 +379,9 @@
       sub: {"vi":"Combo sushi tổng hợp, tiện gọi cho nhóm","jp":"盛り合わせ寿司","en":"Mixed sushi combos for sharing"},
       cols: 3,
       items: [
-        { id: "j34", code: "34", vi: "Combo Sushi 2 Người", en: "Sushi Combo for 2", jp: "寿司コンボ（2名様）", desc: {vi: "Cuộn tôm phủ cá hồi, Cuộn cá ngừ, Sashimi cá trích, Sashimi cá hồi, Salad thanh cua", jp: "サーモンえびロール・ツナロール・ニシン刺身・サーモン刺身・カニカマサラダ", en: "Salmon-Topped Shrimp Roll, Tuna Roll, Herring & Salmon Sashimi, Crab Stick Salad"}, price: 420000, image: "./assets/dishes/combo-2-nguoi.jpg" },
-        { id: "j35", code: "35", vi: "Combo 1 (10pcs)", en: "Sushi Combo 1", jp: "寿司コンボ 1", desc: {vi: "Salmon Nigiri 6pcs, Gunkan Cá Hồi 4pcs", jp: "サーモン握り 6貫・サーモン軍艦 4貫", en: "6pcs Salmon Nigiri & 4pcs Salmon Gunkan"}, price: 270000, image: "./assets/dishes/combo-1.jpg" },
-        { id: "j36", code: "36", badge: "BEST SELLER", badgeType: "bestseller", vi: "Combo Tiger", en: "Combo Tiger", jp: "タイガーコンボ", desc: {vi: "Cuộn tôm phủ cá hồi, Cá hồi 3pc, Cá ngừ 3pc", jp: "サーモンのせエビロール・サーモン3切れ・マグロ3切れ", en: "Salmon-Topped Shrimp Roll, Salmon 3pc, Tuna 3pc"}, price: 195000, image: "./assets/dishes/combo-tiger.jpg" }
+        { id: "j34", code: "34", vi: "Combo Sushi 2 Người", en: "Sushi Combo for 2", jp: "寿司コンボ（2名様）", desc: {vi: "Cuộn tôm phủ cá hồi, Cuộn cá ngừ, Sashimi cá trích, Sashimi cá hồi, Salad thanh cua", jp: "サーモンえびロール・ツナロール・ニシン刺身・サーモン刺身・カニカマサラダ", en: "Salmon-Topped Shrimp Roll, Tuna Roll, Herring & Salmon Sashimi, Crab Stick Salad"}, price: 420000, image: "./assets/dishes/combo-2-nguoi.jpg?v=20261205-4" },
+        { id: "j35", code: "35", vi: "Combo 1 (10pcs)", en: "Sushi Combo 1", jp: "寿司コンボ 1", desc: {vi: "Salmon Nigiri 6pcs, Gunkan Cá Hồi 4pcs", jp: "サーモン握り 6貫・サーモン軍艦 4貫", en: "6pcs Salmon Nigiri & 4pcs Salmon Gunkan"}, price: 270000, image: "./assets/dishes/combo-1.jpg?v=20261205-4" },
+        { id: "j36", code: "36", badge: "BEST SELLER", badgeType: "bestseller", vi: "Combo Tiger", en: "Combo Tiger", jp: "タイガーコンボ", desc: {vi: "Cuộn tôm phủ cá hồi, Cá hồi 3pc, Cá ngừ 3pc", jp: "サーモンのせエビロール・サーモン3切れ・マグロ3切れ", en: "Salmon-Topped Shrimp Roll, Salmon 3pc, Tuna 3pc"}, price: 195000, image: "./assets/dishes/combo-tiger.jpg?v=20261205-4" }
       ]
     },
     {
@@ -391,13 +391,13 @@
       sub: {"vi":"Sushi cuộn đặc biệt của JAPA: cá hồi, cá ngừ, lươn, tôm tempura","jp":"JAPA特製の裏巻き寿司","en":"JAPA signature rolls"},
       cols: 3,
       items: [
-        { id: "j50", code: "50", badge: "BEST SELLER", badgeType: "bestseller", vi: "Cuộn Japa Đặc Biệt", en: "I.O. Japa Freestyle", jp: "JAPA特製裏巻き", desc: {vi: "Cuộn đặc trưng nhà JAPA phủ lươn Nhật & bơ béo ngậy", jp: "JAPAオリジナル特製裏巻きロール", en: "JAPA Restaurant signature freestyle inside-out roll"}, price: 190000, image: "./assets/dishes/cuon-japa-dac-biet.jpg" },
-        { id: "j51", code: "51", vi: "California Roll", en: "I.O. Crab Stick with Avocado", jp: "カニカマとアボカドの裏巻き", price: 99000, image: "./assets/dishes/california-roll.jpg" },
-        { id: "j52", code: "52", vi: "Cuộn Cá Ngừ", en: "I.O. Tuna Spicy", jp: "スパイシーツナ裏巻き", price: 125000, image: "./assets/dishes/cuon-ca-ngu.jpg" },
-        { id: "j53", code: "53", vi: "Cuộn Cá Hồi", en: "I.O. Alaska Salmon", jp: "アラスカロール", price: 129000, image: "./assets/dishes/cuon-ca-hoi.jpg" },
-        { id: "j54", code: "54", vi: "Japa Kings", en: "Surimi Roll Topped with Salmon Belly", jp: "サーモンハラスのせエビロール", price: 220000, image: "./assets/dishes/japa-kings.jpg" },
-        { id: "j55", code: "55", badge: "BEST SELLER", badgeType: "bestseller", vi: "Cuộn Crispy Tiger", en: "Flame-Seared Salmon & Shrimp Roll", jp: "クリスピータイガーロール", price: 149000, image: "./assets/dishes/cuon-crispy-tiger.jpg" },
-        { id: "j56", code: "56", vi: "Cuộn Phủ Lươn", en: "I.O. Anago", jp: "アナゴのせ裏巻き", price: 175000, image: "./assets/dishes/cuon-phu-luon.jpg" }
+        { id: "j50", code: "50", badge: "BEST SELLER", badgeType: "bestseller", vi: "Cuộn Japa Đặc Biệt", en: "I.O. Japa Freestyle", jp: "JAPA特製裏巻き", desc: {vi: "Cuộn đặc trưng nhà JAPA phủ lươn Nhật & bơ béo ngậy", jp: "JAPAオリジナル特製裏巻きロール", en: "JAPA Restaurant signature freestyle inside-out roll"}, price: 190000, image: "./assets/dishes/cuon-japa-dac-biet.jpg?v=20261205-4" },
+        { id: "j51", code: "51", vi: "California Roll", en: "I.O. Crab Stick with Avocado", jp: "カニカマとアボカドの裏巻き", price: 99000, image: "./assets/dishes/california-roll.jpg?v=20261205-4" },
+        { id: "j52", code: "52", vi: "Cuộn Cá Ngừ", en: "I.O. Tuna Spicy", jp: "スパイシーツナ裏巻き", price: 125000, image: "./assets/dishes/cuon-ca-ngu.jpg?v=20261205-4" },
+        { id: "j53", code: "53", vi: "Cuộn Cá Hồi", en: "I.O. Alaska Salmon", jp: "アラスカロール", price: 129000, image: "./assets/dishes/cuon-ca-hoi.jpg?v=20261205-4" },
+        { id: "j54", code: "54", vi: "Japa Kings", en: "Surimi Roll Topped with Salmon Belly", jp: "サーモンハラスのせエビロール", price: 220000, image: "./assets/dishes/japa-kings.jpg?v=20261205-4" },
+        { id: "j55", code: "55", badge: "BEST SELLER", badgeType: "bestseller", vi: "Cuộn Crispy Tiger", en: "Flame-Seared Salmon & Shrimp Roll", jp: "クリスピータイガーロール", price: 149000, image: "./assets/dishes/cuon-crispy-tiger.jpg?v=20261205-4" },
+        { id: "j56", code: "56", vi: "Cuộn Phủ Lươn", en: "I.O. Anago", jp: "アナゴのせ裏巻き", price: 175000, image: "./assets/dishes/cuon-phu-luon.jpg?v=20261205-4" }
       ]
     },
     {
@@ -408,15 +408,15 @@
       cols: 3,
       media: "wide",
       items: [
-        { id: "j60", code: "60", vi: "Set Tartar (4pcs)", en: "Roll Tartar 4pcs", jp: "タルタルロール 4個", price: 120000, image: "./assets/dishes/set-tartar.jpg" },
-        { id: "j61", code: "61", vi: "Gunkan Cá Hồi Trộn", en: "Mixed Salmon Gunkan", jp: "サーモン和え軍艦", price: 45000, image: "./assets/dishes/gunkan-ca-hoi-tron.jpg" },
-        { id: "j62", code: "62", vi: "Set Gunkan Aburi", en: "Set Tuna and Salmon Aburi", jp: "マグロとサーモンの和え物", price: 129000, image: "./assets/dishes/set-gunkan-aburi.jpg" },
-        { id: "j63", code: "63", vi: "Gunkan Cá Ngừ Trộn", en: "Spicy Bluefin Tuna Gunkan", jp: "スパイシーマグロ軍艦", price: 39000, image: "./assets/dishes/gunkan-ca-ngu-tron.jpg" },
-        { id: "j64", code: "64", vi: "Gunkan Aburi Cá Hồi", en: "Seared Salmon Gunkan", jp: "炙りサーモン軍艦", price: 75000, image: "./assets/dishes/gunkan-aburi-ca-hoi.jpg" },
-        { id: "j65", code: "65", vi: "Gunkan Trứng Cá Chuồn", en: "Tobiko Gunkan", jp: "とびこ軍艦", price: 65000, image: "./assets/dishes/gunkan-trung-ca-chuon.jpg" },
-        { id: "j66", code: "66", vi: "Gunkan Aburi Cá Ngừ", en: "Seared Tuna Gunkan", jp: "炙りマグロ軍艦", price: 75000, image: "./assets/dishes/gunkan-aburi-ca-ngu.jpg" },
-        { id: "j67", code: "67", vi: "Gunkan Rong Biển", en: "Seaweed Gunkan", jp: "海藻軍艦", price: 35000, image: "./assets/dishes/gunkan-rong-bien.jpg" },
-        { id: "j68", code: "68", vi: "Gunkan Trứng Cá Hồi", en: "Salmon Roe Gunkan", jp: "いくら軍艦", price: 190000, image: "./assets/dishes/gunkan-trung-ca-hoi.jpg" }
+        { id: "j60", code: "60", vi: "Set Tartar (4pcs)", en: "Roll Tartar 4pcs", jp: "タルタルロール 4個", price: 120000, image: "./assets/dishes/set-tartar.jpg?v=20261205-4" },
+        { id: "j61", code: "61", vi: "Gunkan Cá Hồi Trộn", en: "Mixed Salmon Gunkan", jp: "サーモン和え軍艦", price: 45000, image: "./assets/dishes/gunkan-ca-hoi-tron.jpg?v=20261205-4" },
+        { id: "j62", code: "62", vi: "Set Gunkan Aburi", en: "Set Tuna and Salmon Aburi", jp: "マグロとサーモンの和え物", price: 129000, image: "./assets/dishes/set-gunkan-aburi.jpg?v=20261205-4" },
+        { id: "j63", code: "63", vi: "Gunkan Cá Ngừ Trộn", en: "Spicy Bluefin Tuna Gunkan", jp: "スパイシーマグロ軍艦", price: 39000, image: "./assets/dishes/gunkan-ca-ngu-tron.jpg?v=20261205-4" },
+        { id: "j64", code: "64", vi: "Gunkan Aburi Cá Hồi", en: "Seared Salmon Gunkan", jp: "炙りサーモン軍艦", price: 75000, image: "./assets/dishes/gunkan-aburi-ca-hoi.jpg?v=20261205-4" },
+        { id: "j65", code: "65", vi: "Gunkan Trứng Cá Chuồn", en: "Tobiko Gunkan", jp: "とびこ軍艦", price: 65000, image: "./assets/dishes/gunkan-trung-ca-chuon.jpg?v=20261205-4" },
+        { id: "j66", code: "66", vi: "Gunkan Aburi Cá Ngừ", en: "Seared Tuna Gunkan", jp: "炙りマグロ軍艦", price: 75000, image: "./assets/dishes/gunkan-aburi-ca-ngu.jpg?v=20261205-4" },
+        { id: "j67", code: "67", vi: "Gunkan Rong Biển", en: "Seaweed Gunkan", jp: "海藻軍艦", price: 35000, image: "./assets/dishes/gunkan-rong-bien.jpg?v=20261205-4" },
+        { id: "j68", code: "68", vi: "Gunkan Trứng Cá Hồi", en: "Salmon Roe Gunkan", jp: "いくら軍艦", price: 190000, image: "./assets/dishes/gunkan-trung-ca-hoi.jpg?v=20261205-4" }
       ]
     },
     {
@@ -427,15 +427,15 @@
       cols: 3,
       media: "wide",
       items: [
-        { id: "j70", code: "70", vi: "Tamago Trứng Nhật", en: "Tamago Nigiri", jp: "玉子握り", price: 35000, image: "./assets/dishes/tamago-trung-nhat.jpg" },
-        { id: "j71", code: "71", vi: "Nigiri Cá Ngừ", en: "Tuna Nigiri", jp: "マグロ握り", price: 39000, image: "./assets/dishes/nigiri-ca-ngu.jpg" },
-        { id: "j72", code: "72", vi: "Nigiri Tôm", en: "Ebi Nigiri", jp: "エビ握り", price: 45000, image: "./assets/dishes/nigiri-tom.jpg" },
-        { id: "j73", code: "73", vi: "Nigiri Cá Hồi Khò", en: "Aburi Salmon Nigiri", jp: "炙りサーモン握り", price: 49000, image: "./assets/dishes/nigiri-ca-hoi-kho.jpg" },
-        { id: "j74", code: "74", vi: "Nigiri Lươn", en: "Unagi Nigiri", jp: "うなぎ握り", price: 45000, image: "./assets/dishes/nigiri-luon.jpg" },
-        { id: "j75", code: "75", vi: "Nigiri Cá Hồi", en: "Salmon Nigiri", jp: "サーモン握り", price: 39000, image: "./assets/dishes/nigiri-ca-hoi.jpg" },
-        { id: "j76", code: "76", vi: "Cá Trích Ép Trứng", en: "Herring Roe Nigiri", jp: "数の子ニシン握り", price: 39000, image: "./assets/dishes/ca-trich-ep-trung.jpg" },
-        { id: "j77", code: "77", vi: "Nigiri Bạch Tuộc", en: "Octopus Nigiri", jp: "タコ握り", price: 45000, image: "./assets/dishes/nigiri-bach-tuoc.jpg" },
-        { id: "j78", code: "78", vi: "Nigiri Sò Điệp Nhật", en: "Scallop Nigiri", jp: "ホタテ握り", price: 89000, image: "./assets/dishes/nigiri-so-diep-nhat.jpg" }
+        { id: "j70", code: "70", vi: "Tamago Trứng Nhật", en: "Tamago Nigiri", jp: "玉子握り", price: 35000, image: "./assets/dishes/tamago-trung-nhat.jpg?v=20261205-4" },
+        { id: "j71", code: "71", vi: "Nigiri Cá Ngừ", en: "Tuna Nigiri", jp: "マグロ握り", price: 39000, image: "./assets/dishes/nigiri-ca-ngu.jpg?v=20261205-4" },
+        { id: "j72", code: "72", vi: "Nigiri Tôm", en: "Ebi Nigiri", jp: "エビ握り", price: 45000, image: "./assets/dishes/nigiri-tom.jpg?v=20261205-4" },
+        { id: "j73", code: "73", vi: "Nigiri Cá Hồi Khò", en: "Aburi Salmon Nigiri", jp: "炙りサーモン握り", price: 49000, image: "./assets/dishes/nigiri-ca-hoi-kho.jpg?v=20261205-4" },
+        { id: "j74", code: "74", vi: "Nigiri Lươn", en: "Unagi Nigiri", jp: "うなぎ握り", price: 45000, image: "./assets/dishes/nigiri-luon.jpg?v=20261205-4" },
+        { id: "j75", code: "75", vi: "Nigiri Cá Hồi", en: "Salmon Nigiri", jp: "サーモン握り", price: 39000, image: "./assets/dishes/nigiri-ca-hoi.jpg?v=20261205-4" },
+        { id: "j76", code: "76", vi: "Cá Trích Ép Trứng", en: "Herring Roe Nigiri", jp: "数の子ニシン握り", price: 39000, image: "./assets/dishes/ca-trich-ep-trung.jpg?v=20261205-4" },
+        { id: "j77", code: "77", vi: "Nigiri Bạch Tuộc", en: "Octopus Nigiri", jp: "タコ握り", price: 45000, image: "./assets/dishes/nigiri-bach-tuoc.jpg?v=20261205-4" },
+        { id: "j78", code: "78", vi: "Nigiri Sò Điệp Nhật", en: "Scallop Nigiri", jp: "ホタテ握り", price: 89000, image: "./assets/dishes/nigiri-so-diep-nhat.jpg?v=20261205-4" }
       ]
     },
     {
@@ -445,14 +445,14 @@
       sub: {"vi":"Maki cuộn rong biển truyền thống và cuộn chiên tempura giòn (5 miếng)","jp":"細巻き・天ぷら揚げロール","en":"Classic maki and crispy tempura rolls"},
       cols: 3,
       media: "wide",
-      compactBanner: {"image":"./assets/dishes/cuon-chien-tempura.jpg","strong":"Cuộn Chiên Tempura - 5 miếng","text":"Ảnh minh họa chung cho 4 loại cuộn chiên bên dưới"},
+      compactBanner: {"image":"./assets/dishes/cuon-chien-tempura.jpg?v=20261205-4","strong":"Cuộn Chiên Tempura - 5 miếng","text":"Ảnh minh họa chung cho 4 loại cuộn chiên bên dưới"},
       items: [
-        { id: "j80", code: "80", vi: "Cá Ngừ Maki", en: "Tuna Maki", jp: "鉄火巻き", price: 49000, image: "./assets/dishes/ca-ngu-maki.jpg" },
-        { id: "j81", code: "81", vi: "Bơ Maki", en: "Avocado Maki", jp: "アボカド巻き", price: 39000, image: "./assets/dishes/bo-maki.jpg" },
-        { id: "j82", code: "82", vi: "Tamago Maki", en: "Japanese Egg Maki", jp: "玉子焼き", price: 39000, image: "./assets/dishes/tamago-maki.jpg" },
-        { id: "j83", code: "83", vi: "Thịt Cua Maki", en: "Surimi Maki", jp: "カニカマ巻き", price: 45000, image: "./assets/dishes/thit-cua-maki.jpg" },
-        { id: "j84", code: "84", vi: "Tôm Maki", en: "Ebi Maki", jp: "エビ巻き", price: 55000, image: "./assets/dishes/tom-maki.jpg" },
-        { id: "j85", code: "85", vi: "Cá Hồi Maki", en: "Sake Maki", jp: "サーモン巻き", price: 49000, image: "./assets/dishes/ca-hoi-maki.jpg" }
+        { id: "j80", code: "80", vi: "Cá Ngừ Maki", en: "Tuna Maki", jp: "鉄火巻き", price: 49000, image: "./assets/dishes/ca-ngu-maki.jpg?v=20261205-4" },
+        { id: "j81", code: "81", vi: "Bơ Maki", en: "Avocado Maki", jp: "アボカド巻き", price: 39000, image: "./assets/dishes/bo-maki.jpg?v=20261205-4" },
+        { id: "j82", code: "82", vi: "Tamago Maki", en: "Japanese Egg Maki", jp: "玉子焼き", price: 39000, image: "./assets/dishes/tamago-maki.jpg?v=20261205-4" },
+        { id: "j83", code: "83", vi: "Thịt Cua Maki", en: "Surimi Maki", jp: "カニカマ巻き", price: 45000, image: "./assets/dishes/thit-cua-maki.jpg?v=20261205-4" },
+        { id: "j84", code: "84", vi: "Tôm Maki", en: "Ebi Maki", jp: "エビ巻き", price: 55000, image: "./assets/dishes/tom-maki.jpg?v=20261205-4" },
+        { id: "j85", code: "85", vi: "Cá Hồi Maki", en: "Sake Maki", jp: "サーモン巻き", price: 49000, image: "./assets/dishes/ca-hoi-maki.jpg?v=20261205-4" }
       ],
       compactItems: [
         { id: "j86", code: "86", vi: "Cuộn Chiên Cá Ngừ (5pcs)", en: "Fried Tuna Roll", jp: "マグロの揚げロール", price: 80000 },
@@ -468,12 +468,12 @@
       sub: {"vi":"Bát cơm hải sản đặc trưng: cá hồi, cá ngừ, lươn, lòng đỏ trứng","jp":"海鮮丼","en":"Signature seafood rice bowls"},
       cols: 3,
       items: [
-        { id: "j40", code: "40", badge: "BEST SELLER", badgeType: "bestseller", vi: "Natsu Bowl", en: "Natsu Bowl", jp: "うなぎ蒲焼き・サーモン・マグロ・アボカド", desc: {vi: "Lươn nướng, cá hồi, cá ngừ, bơ, trứng cá", jp: "うなぎ蒲焼き・サーモン・マグロ・アボカド", en: "Grilled eel, salmon, tuna, avocado & roe"}, price: 290000, image: "./assets/dishes/natsu-bowl.jpg" },
-        { id: "j41", code: "41", vi: "Salmon Bowl", en: "Salmon & Avocado Bowl", jp: "サーモンとアボカド", desc: {vi: "Cá hồi trộn bơ & trứng cá", jp: "サーモンとアボカド丼", en: "Diced salmon & fresh avocado"}, price: 220000, image: "./assets/dishes/salmon-bowl.jpg" },
-        { id: "j42", code: "42", vi: "Aki Bowl", en: "Aki Bowl", jp: "うなぎ蒲焼き・マグロ・炙りサーモン", desc: {vi: "Lươn nướng, cá ngừ, cá hồi khò lửa", jp: "うなぎ・マグロ・炙りサーモン", en: "Grilled eel, tuna & seared salmon"}, price: 250000, image: "./assets/dishes/aki-bowl.jpg" },
-        { id: "j43", code: "43", vi: "Haru Bowl", en: "Haru Bowl", jp: "サーモン・うなぎ・ホタテ", desc: {vi: "Cá hồi, lươn, sò điệp", jp: "サーモン・うなぎ・ホタテ", en: "Salmon, grilled eel & Japanese scallop"}, price: 250000, image: "./assets/dishes/haru-bowl.jpg" },
-        { id: "j44", code: "44", vi: "Samurai Bowl", en: "Samurai Bowl", jp: "マグロ・牛肉・卵焼き", desc: {vi: "Cá ngừ, thịt bò, trứng cuộn", jp: "マグロ・牛肉・卵焼き", en: "Tuna, seasoned beef & rolled egg"}, price: 150000, image: "./assets/dishes/samurai-bowl.jpg" },
-        { id: "j45", code: "45", vi: "Tuna Bowl", en: "Seared Tuna Bowl", jp: "炙りマグロ", desc: {vi: "Cá ngừ khò tái", jp: "炙りマグロ丼", en: "Flame-seared tuna rice bowl"}, price: 150000, image: "./assets/dishes/tuna-bowl.jpg" }
+        { id: "j40", code: "40", badge: "BEST SELLER", badgeType: "bestseller", vi: "Natsu Bowl", en: "Natsu Bowl", jp: "うなぎ蒲焼き・サーモン・マグロ・アボカド", desc: {vi: "Lươn nướng, cá hồi, cá ngừ, bơ, trứng cá", jp: "うなぎ蒲焼き・サーモン・マグロ・アボカド", en: "Grilled eel, salmon, tuna, avocado & roe"}, price: 290000, image: "./assets/dishes/natsu-bowl.jpg?v=20261205-4" },
+        { id: "j41", code: "41", vi: "Salmon Bowl", en: "Salmon & Avocado Bowl", jp: "サーモンとアボカド", desc: {vi: "Cá hồi trộn bơ & trứng cá", jp: "サーモンとアボカド丼", en: "Diced salmon & fresh avocado"}, price: 220000, image: "./assets/dishes/salmon-bowl.jpg?v=20261205-4" },
+        { id: "j42", code: "42", vi: "Aki Bowl", en: "Aki Bowl", jp: "うなぎ蒲焼き・マグロ・炙りサーモン", desc: {vi: "Lươn nướng, cá ngừ, cá hồi khò lửa", jp: "うなぎ・マグロ・炙りサーモン", en: "Grilled eel, tuna & seared salmon"}, price: 250000, image: "./assets/dishes/aki-bowl.jpg?v=20261205-4" },
+        { id: "j43", code: "43", vi: "Haru Bowl", en: "Haru Bowl", jp: "サーモン・うなぎ・ホタテ", desc: {vi: "Cá hồi, lươn, sò điệp", jp: "サーモン・うなぎ・ホタテ", en: "Salmon, grilled eel & Japanese scallop"}, price: 250000, image: "./assets/dishes/haru-bowl.jpg?v=20261205-4" },
+        { id: "j44", code: "44", vi: "Samurai Bowl", en: "Samurai Bowl", jp: "マグロ・牛肉・卵焼き", desc: {vi: "Cá ngừ, thịt bò, trứng cuộn", jp: "マグロ・牛肉・卵焼き", en: "Tuna, seasoned beef & rolled egg"}, price: 150000, image: "./assets/dishes/samurai-bowl.jpg?v=20261205-4" },
+        { id: "j45", code: "45", vi: "Tuna Bowl", en: "Seared Tuna Bowl", jp: "炙りマグロ", desc: {vi: "Cá ngừ khò tái", jp: "炙りマグロ丼", en: "Flame-seared tuna rice bowl"}, price: 150000, image: "./assets/dishes/tuna-bowl.jpg?v=20261205-4" }
       ]
     },
     {
@@ -483,9 +483,9 @@
       sub: {"vi":"Cơm lươn, cơm teriyaki, mỳ Udon, Ramen và cơm rang","jp":"鰻重・照り焼き丼・うどん・ラーメン","en":"Eel rice, teriyaki, udon, ramen & fried rice"},
       cols: 3,
       items: [
-        { id: "j140", code: "140", vi: "Cơm Lươn Nướng", en: "Grilled Eel With Rice", jp: "うな重", price: 220000, image: "./assets/dishes/com-luon-nuong.jpg" },
-        { id: "j147", code: "147", vi: "Cơm Cá Hồi Sốt Teriyaki", en: "Salmon Teriyaki Rice", jp: "サーモン照り焼き丼", price: 139000, image: "./assets/dishes/com-ca-hoi-teriyaki.jpg" },
-        { id: "j148", code: "148", vi: "Cơm Gà Sốt Teriyaki", en: "Teriyaki Chicken Rice", jp: "鶏照り焼き丼", price: 99000, image: "./assets/dishes/com-ga-teriyaki.jpg" }
+        { id: "j140", code: "140", vi: "Cơm Lươn Nướng", en: "Grilled Eel With Rice", jp: "うな重", price: 220000, image: "./assets/dishes/com-luon-nuong.jpg?v=20261205-4" },
+        { id: "j147", code: "147", vi: "Cơm Cá Hồi Sốt Teriyaki", en: "Salmon Teriyaki Rice", jp: "サーモン照り焼き丼", price: 139000, image: "./assets/dishes/com-ca-hoi-teriyaki.jpg?v=20261205-4" },
+        { id: "j148", code: "148", vi: "Cơm Gà Sốt Teriyaki", en: "Teriyaki Chicken Rice", jp: "鶏照り焼き丼", price: 99000, image: "./assets/dishes/com-ga-teriyaki.jpg?v=20261205-4" }
       ],
       compactItems: [
         { id: "j141", code: "141", vi: "Mỳ Udon Soup", en: "Udon Noodles Soup", jp: "うどん", price: 120000 },
@@ -504,11 +504,11 @@
       title: {"vi":"Wagyu A5 & Steak","jp":"A5和牛・ステーキ","en":"Wagyu A5 & Steaks"},
       sub: {"vi":"Bò Wagyu A5 Nhật Bản và steak nướng chuẩn vị","jp":"A5和牛とステーキ","en":"Japanese A5 Wagyu and steaks"},
       cols: 3,
-      banner: {"image":"./assets/dishes/banner-wagyu.jpg","strong":"TOP BLADE WAGYU A5","text":"Vân mỡ cẩm thạch tinh tế · Từng thớ thịt mềm tan thượng hạng"},
+      banner: {"image":"./assets/dishes/banner-wagyu.jpg?v=20261205-4","strong":"TOP BLADE WAGYU A5","text":"Vân mỡ cẩm thạch tinh tế · Từng thớ thịt mềm tan thượng hạng"},
       items: [
-        { id: "j90", code: "90", badge: "PREMIUM", badgeType: "premium", vi: "Wagyu A5 Steak (200g)", en: "Wagyu A5 Steak (200g)", jp: "A5和牛ステーキ (200g)", desc: {vi: "Thăn lưng thượng hạng với vân mỡ cẩm thạch tuyệt đẹp, kết cấu mềm tan", jp: "美しい霜降りととろけるような柔らかさ", en: "Prime marbling, melt-in-your-mouth texture & buttery umami"}, price: 890000, image: "./assets/dishes/wagyu-a5-steak.jpg" },
-        { id: "j91", code: "91", badge: "PREMIUM", badgeType: "premium", vi: "Sườn Rút Xương Wagyu A5 (200g)", en: "A5 Boneless Wagyu Short Ribs (200g)", jp: "A5和牛骨なしカルビ (200g)", desc: {vi: "Rib cap Wagyu A5 Nhật Bản không xương, thơm béo tự nhiên", jp: "日本産A5和牛の贅沢な骨なしカルビ", en: "Japanese A5 boneless rib cap with rich natural aroma"}, price: 750000, image: "./assets/dishes/suon-rut-xuong-wagyu.jpg" },
-        { id: "j101", code: "101", badge: "BEST SELLER", badgeType: "bestseller", vi: "Bò Aukobe Steak (200g)", en: "Aukobe Beef Steak 200g", jp: "Aukobe牛ステーキ", price: 250000, image: "./assets/dishes/bo-aukobe-steak.jpg" }
+        { id: "j90", code: "90", badge: "PREMIUM", badgeType: "premium", vi: "Wagyu A5 Steak (200g)", en: "Wagyu A5 Steak (200g)", jp: "A5和牛ステーキ (200g)", desc: {vi: "Thăn lưng thượng hạng với vân mỡ cẩm thạch tuyệt đẹp, kết cấu mềm tan", jp: "美しい霜降りととろけるような柔らかさ", en: "Prime marbling, melt-in-your-mouth texture & buttery umami"}, price: 890000, image: "./assets/dishes/wagyu-a5-steak.jpg?v=20261205-4" },
+        { id: "j91", code: "91", badge: "PREMIUM", badgeType: "premium", vi: "Sườn Rút Xương Wagyu A5 (200g)", en: "A5 Boneless Wagyu Short Ribs (200g)", jp: "A5和牛骨なしカルビ (200g)", desc: {vi: "Rib cap Wagyu A5 Nhật Bản không xương, thơm béo tự nhiên", jp: "日本産A5和牛の贅沢な骨なしカルビ", en: "Japanese A5 boneless rib cap with rich natural aroma"}, price: 750000, image: "./assets/dishes/suon-rut-xuong-wagyu.jpg?v=20261205-4" },
+        { id: "j101", code: "101", badge: "BEST SELLER", badgeType: "bestseller", vi: "Bò Aukobe Steak (200g)", en: "Aukobe Beef Steak 200g", jp: "Aukobe牛ステーキ", price: 250000, image: "./assets/dishes/bo-aukobe-steak.jpg?v=20261205-4" }
       ]
     },
     {
@@ -518,12 +518,12 @@
       sub: {"vi":"Combo nướng tại bàn và các phần thịt bò Mỹ, heo nướng","jp":"焼肉セット・単品","en":"Table-grill combos and meats"},
       cols: 3,
       items: [
-        { id: "j95", code: "95", vi: "Combo Nướng 2 Người", en: "BBQ Combo for 2", jp: "焼肉コンボ（2名様）", desc: {vi: "Ba chỉ heo nướng 150g, Ba chỉ bò nướng 150g, Tôm sú, Xúc xích Đức", jp: "豚バラ150g・牛バラ150g・ブラックタイガーエビ・ソーセージ", en: "Grilled pork belly 150g, beef belly 150g, tiger shrimp, sausage"}, price: 345000, image: "./assets/dishes/combo-nuong-2-nguoi.jpg" },
-        { id: "j96", code: "96", badge: "BEST SELLER", badgeType: "bestseller", vi: "Combo Nướng Hoàng Gia", en: "Royal BBQ Combo", jp: "ロイヤル焼肉コンボ", desc: {vi: "Bò Aukobe 150g, Ba chỉ heo 150g, Dẻ sườn bò 120g, Tôm sú 120g", jp: "オークベ牛150g・豚バラ150g・牛カルビ120g・ブラックタイガー120g", en: "Aukobe beef 150g, pork belly 150g, beef rib fingers 120g, tiger shrimp 120g"}, price: 590000, image: "./assets/dishes/combo-nuong-hoang-gia.jpg" },
-        { id: "j97", code: "97", vi: "Ba Chỉ Heo", en: "Pork Belly", jp: "豚バラ肉", price: 99000, image: "./assets/dishes/ba-chi-heo.jpg" },
-        { id: "j98", code: "98", vi: "Nọng Má Heo", en: "Pork Jowl", jp: "豚トントロ", price: 110000, image: "./assets/dishes/nong-ma-heo.jpg" },
-        { id: "j99", code: "99", vi: "Dẻ Sườn Bò Mỹ", en: "American Beef Short Ribs", jp: "アメリカ産牛中落ちカルビ", price: 145000, image: "./assets/dishes/de-suon-bo-my.jpg" },
-        { id: "j100", code: "100", vi: "Ba Chỉ Bò Mỹ", en: "US Beef Belly", jp: "アメリカ産牛バラ肉", price: 120000, image: "./assets/dishes/ba-chi-bo-my.jpg" }
+        { id: "j95", code: "95", vi: "Combo Nướng 2 Người", en: "BBQ Combo for 2", jp: "焼肉コンボ（2名様）", desc: {vi: "Ba chỉ heo nướng 150g, Ba chỉ bò nướng 150g, Tôm sú, Xúc xích Đức", jp: "豚バラ150g・牛バラ150g・ブラックタイガーエビ・ソーセージ", en: "Grilled pork belly 150g, beef belly 150g, tiger shrimp, sausage"}, price: 345000, image: "./assets/dishes/combo-nuong-2-nguoi.jpg?v=20261205-4" },
+        { id: "j96", code: "96", badge: "BEST SELLER", badgeType: "bestseller", vi: "Combo Nướng Hoàng Gia", en: "Royal BBQ Combo", jp: "ロイヤル焼肉コンボ", desc: {vi: "Bò Aukobe 150g, Ba chỉ heo 150g, Dẻ sườn bò 120g, Tôm sú 120g", jp: "オークベ牛150g・豚バラ150g・牛カルビ120g・ブラックタイガー120g", en: "Aukobe beef 150g, pork belly 150g, beef rib fingers 120g, tiger shrimp 120g"}, price: 590000, image: "./assets/dishes/combo-nuong-hoang-gia.jpg?v=20261205-4" },
+        { id: "j97", code: "97", vi: "Ba Chỉ Heo", en: "Pork Belly", jp: "豚バラ肉", price: 99000, image: "./assets/dishes/ba-chi-heo.jpg?v=20261205-4" },
+        { id: "j98", code: "98", vi: "Nọng Má Heo", en: "Pork Jowl", jp: "豚トントロ", price: 110000, image: "./assets/dishes/nong-ma-heo.jpg?v=20261205-4" },
+        { id: "j99", code: "99", vi: "Dẻ Sườn Bò Mỹ", en: "American Beef Short Ribs", jp: "アメリカ産牛中落ちカルビ", price: 145000, image: "./assets/dishes/de-suon-bo-my.jpg?v=20261205-4" },
+        { id: "j100", code: "100", vi: "Ba Chỉ Bò Mỹ", en: "US Beef Belly", jp: "アメリカ産牛バラ肉", price: 120000, image: "./assets/dishes/ba-chi-bo-my.jpg?v=20261205-4" }
       ]
     },
     {
@@ -533,9 +533,9 @@
       sub: {"vi":"Cá hồi, sò điệp Nhật và râu bạch tuộc nướng","jp":"鮭・ホタテ・タコの焼き物","en":"Grilled salmon, scallops and octopus"},
       cols: 3,
       items: [
-        { id: "j102", code: "102", vi: "Cá Hồi Nướng", en: "Grilled Salmon", jp: "焼きサーモン", price: 149000, image: "./assets/dishes/ca-hoi-nuong.jpg" },
-        { id: "j103", code: "103", vi: "Sò Điệp Nhật Nướng", en: "Grilled Japanese Scallops", jp: "ホタテ焼き", price: 290000, image: "./assets/dishes/so-diep-nhat-nuong.jpg" },
-        { id: "j104", code: "104", vi: "Râu Bạch Tuộc Nướng", en: "Grilled Octopus Tentacles", jp: "タコ足焼き", price: 220000, image: "./assets/dishes/rau-bach-tuoc-nuong.jpg" }
+        { id: "j102", code: "102", vi: "Cá Hồi Nướng", en: "Grilled Salmon", jp: "焼きサーモン", price: 149000, image: "./assets/dishes/ca-hoi-nuong.jpg?v=20261205-4" },
+        { id: "j103", code: "103", vi: "Sò Điệp Nhật Nướng", en: "Grilled Japanese Scallops", jp: "ホタテ焼き", price: 290000, image: "./assets/dishes/so-diep-nhat-nuong.jpg?v=20261205-4" },
+        { id: "j104", code: "104", vi: "Râu Bạch Tuộc Nướng", en: "Grilled Octopus Tentacles", jp: "タコ足焼き", price: 220000, image: "./assets/dishes/rau-bach-tuoc-nuong.jpg?v=20261205-4" }
       ]
     },
     {
@@ -546,17 +546,17 @@
       cols: 3,
       media: "wide",
       items: [
-        { id: "j120", code: "120", vi: "Combo Xiên Nướng", en: "Grilled Skewer Combo", jp: "焼き串盛り合わせ", desc: {vi: "Xiên bò, Xiên heo, Xúc xích, Cà tím", jp: "牛串・豚串・ソーセージ・なす", en: "Beef skewer, Pork skewer, Sausage & Eggplant"}, price: 120000, image: "./assets/dishes/combo-xien-nuong.jpg" },
-        { id: "j121", code: "121", vi: "Tôm Sú Xiên Nướng", en: "Grilled Tiger Prawns", jp: "ブラックタイガーエビ串焼き", price: 120000, image: "./assets/dishes/tom-su-xien-nuong.jpg" },
-        { id: "j122", code: "122", vi: "Xiên Mực", en: "Grilled Squid Skewers", jp: "イカ串焼き", price: 40000, image: "./assets/dishes/xien-muc.jpg" },
-        { id: "j123", code: "123", vi: "Cà Tím Nướng", en: "Grilled Eggplant", jp: "焼きナス", price: 27000, image: "./assets/dishes/ca-tim-nuong.jpg" },
-        { id: "j124", code: "124", vi: "Sò Điệp Xiên", en: "Scallop Skewers", jp: "ホタテ串焼き", price: 40000, image: "./assets/dishes/so-diep-xien.jpg" },
-        { id: "j125", code: "125", vi: "Bò Cuộn Măng Tây (3pcs)", en: "Asparagus Beef Rolls", jp: "牛肉のアスパラ巻き 3個", price: 60000, image: "./assets/dishes/bo-cuon-mang-tay.jpg" },
-        { id: "j126", code: "126", vi: "Xiên Heo", en: "Grilled Pork Skewers", jp: "豚串焼き", price: 29000, image: "./assets/dishes/xien-heo.jpg" },
-        { id: "j127", code: "127", vi: "Đùi Gà Xiên Nướng", en: "Grilled Chicken Thigh Skewers", jp: "鶏もも串焼き", price: 29000, image: "./assets/dishes/dui-ga-xien-nuong.jpg" },
-        { id: "j128", code: "128", vi: "Xiên Bò", en: "Grilled Beef Skewers", jp: "牛串焼き", price: 39000, image: "./assets/dishes/xien-bo.jpg" },
-        { id: "j129", code: "129", vi: "Bò Cuốn Nấm Kiểu Nhật (3pcs)", en: "Japanese Beef & Mushroom Rolls", jp: "和風牛肉のきのこ巻き 3個", price: 75000, image: "./assets/dishes/bo-cuon-nam.jpg" },
-        { id: "j130", code: "130", vi: "Xúc Xích Đức Nướng", en: "Grilled German Sausage", jp: "ドイツソーセージ焼き", price: 75000, image: "./assets/dishes/xuc-xich-duc-nuong.jpg" }
+        { id: "j120", code: "120", vi: "Combo Xiên Nướng", en: "Grilled Skewer Combo", jp: "焼き串盛り合わせ", desc: {vi: "Xiên bò, Xiên heo, Xúc xích, Cà tím", jp: "牛串・豚串・ソーセージ・なす", en: "Beef skewer, Pork skewer, Sausage & Eggplant"}, price: 120000, image: "./assets/dishes/combo-xien-nuong.jpg?v=20261205-4" },
+        { id: "j121", code: "121", vi: "Tôm Sú Xiên Nướng", en: "Grilled Tiger Prawns", jp: "ブラックタイガーエビ串焼き", price: 120000, image: "./assets/dishes/tom-su-xien-nuong.jpg?v=20261205-4" },
+        { id: "j122", code: "122", vi: "Xiên Mực", en: "Grilled Squid Skewers", jp: "イカ串焼き", price: 40000, image: "./assets/dishes/xien-muc.jpg?v=20261205-4" },
+        { id: "j123", code: "123", vi: "Cà Tím Nướng", en: "Grilled Eggplant", jp: "焼きナス", price: 27000, image: "./assets/dishes/ca-tim-nuong.jpg?v=20261205-4" },
+        { id: "j124", code: "124", vi: "Sò Điệp Xiên", en: "Scallop Skewers", jp: "ホタテ串焼き", price: 40000, image: "./assets/dishes/so-diep-xien.jpg?v=20261205-4" },
+        { id: "j125", code: "125", vi: "Bò Cuộn Măng Tây (3pcs)", en: "Asparagus Beef Rolls", jp: "牛肉のアスパラ巻き 3個", price: 60000, image: "./assets/dishes/bo-cuon-mang-tay.jpg?v=20261205-4" },
+        { id: "j126", code: "126", vi: "Xiên Heo", en: "Grilled Pork Skewers", jp: "豚串焼き", price: 29000, image: "./assets/dishes/xien-heo.jpg?v=20261205-4" },
+        { id: "j127", code: "127", vi: "Đùi Gà Xiên Nướng", en: "Grilled Chicken Thigh Skewers", jp: "鶏もも串焼き", price: 29000, image: "./assets/dishes/dui-ga-xien-nuong.jpg?v=20261205-4" },
+        { id: "j128", code: "128", vi: "Xiên Bò", en: "Grilled Beef Skewers", jp: "牛串焼き", price: 39000, image: "./assets/dishes/xien-bo.jpg?v=20261205-4" },
+        { id: "j129", code: "129", vi: "Bò Cuốn Nấm Kiểu Nhật (3pcs)", en: "Japanese Beef & Mushroom Rolls", jp: "和風牛肉のきのこ巻き 3個", price: 75000, image: "./assets/dishes/bo-cuon-nam.jpg?v=20261205-4" },
+        { id: "j130", code: "130", vi: "Xúc Xích Đức Nướng", en: "Grilled German Sausage", jp: "ドイツソーセージ焼き", price: 75000, image: "./assets/dishes/xuc-xich-duc-nuong.jpg?v=20261205-4" }
       ]
     },
     {
@@ -566,14 +566,14 @@
       sub: {"vi":"Lẩu cá hồi, lẩu bò, lẩu hải sản, dùng cho 2-4 người","jp":"鍋料理","en":"Hotpots for 2-4 people"},
       cols: 3,
       items: [
-        { id: "j110", code: "110", vi: "Lẩu Cá Hồi", en: "Salmon Hotpot", jp: "サーモン鍋", desc: {vi: "Cá hồi sashimi, đầu cá hồi, rau, đậu hũ, bún", jp: "サーモン刺身・鮭の頭・野菜・豆腐・春雨", en: "Salmon sashimi, salmon head, vegetables, tofu, vermicelli"}, price: 450000, image: "./assets/dishes/lau-ca-hoi.jpg" },
-        { id: "j111", code: "111", vi: "Lẩu Bò", en: "Beef Hotpot", jp: "牛鍋", desc: {vi: "Thịt bò, xương bò, mì udon, rau, nước lẩu", jp: "牛肉・牛骨・うどん・野菜・鍋スープ", en: "Beef, beef bones, udon noodles, vegetables, hotpot broth"}, price: 350000, image: "./assets/dishes/lau-bo.jpg" },
-        { id: "j112", code: "112", vi: "Lẩu Hải Sản", en: "Seafood Hotpot", jp: "海鮮鍋", desc: {vi: "Cá hồi, mực, tôm, rau, cá viên", jp: "サーモン・イカ・エビ・野菜・つみれ", en: "Salmon, squid, shrimp, vegetables, fish balls"}, price: 390000, image: "./assets/dishes/lau-hai-san.jpg" }
+        { id: "j110", code: "110", vi: "Lẩu Cá Hồi", en: "Salmon Hotpot", jp: "サーモン鍋", desc: {vi: "Cá hồi sashimi, đầu cá hồi, rau, đậu hũ, bún", jp: "サーモン刺身・鮭の頭・野菜・豆腐・春雨", en: "Salmon sashimi, salmon head, vegetables, tofu, vermicelli"}, price: 450000, image: "./assets/dishes/lau-ca-hoi.jpg?v=20261205-4" },
+        { id: "j111", code: "111", vi: "Lẩu Bò", en: "Beef Hotpot", jp: "牛鍋", desc: {vi: "Thịt bò, xương bò, mì udon, rau, nước lẩu", jp: "牛肉・牛骨・うどん・野菜・鍋スープ", en: "Beef, beef bones, udon noodles, vegetables, hotpot broth"}, price: 350000, image: "./assets/dishes/lau-bo.jpg?v=20261205-4" },
+        { id: "j112", code: "112", vi: "Lẩu Hải Sản", en: "Seafood Hotpot", jp: "海鮮鍋", desc: {vi: "Cá hồi, mực, tôm, rau, cá viên", jp: "サーモン・イカ・エビ・野菜・つみれ", en: "Salmon, squid, shrimp, vegetables, fish balls"}, price: 390000, image: "./assets/dishes/lau-hai-san.jpg?v=20261205-4" }
       ],
       compactItems: [
-        { id: "j113a", code: "Lẩu+", vi: "Lá Rong Biển (Ăn kèm lẩu)", en: "Seaweed Sheet", jp: "焼き海苔", price: 20000, image: "./assets/dishes/la-rong-bien.jpg" },
-        { id: "j113b", code: "Lẩu+", vi: "Kim Chi (Ăn kèm lẩu)", en: "Kimchi", jp: "キムチ", price: 25000, image: "./assets/dishes/kim-chi-lau.jpg" },
-        { id: "j113c", code: "Lẩu+", vi: "Rau Cải (Ăn kèm lẩu)", en: "Mustard Greens", jp: "からし菜", price: 20000, image: "./assets/dishes/rau-cai.jpg" }
+        { id: "j113a", code: "Lẩu+", vi: "Lá Rong Biển (Ăn kèm lẩu)", en: "Seaweed Sheet", jp: "焼き海苔", price: 20000, image: "./assets/dishes/la-rong-bien.jpg?v=20261205-4" },
+        { id: "j113b", code: "Lẩu+", vi: "Kim Chi (Ăn kèm lẩu)", en: "Kimchi", jp: "キムチ", price: 25000, image: "./assets/dishes/kim-chi-lau.jpg?v=20261205-4" },
+        { id: "j113c", code: "Lẩu+", vi: "Rau Cải (Ăn kèm lẩu)", en: "Mustard Greens", jp: "からし菜", price: 20000, image: "./assets/dishes/rau-cai.jpg?v=20261205-4" }
       ]
     },
     {
@@ -583,11 +583,11 @@
       sub: {"vi":"Lươn nướng, cá thu đao, lườn ngỗng, đầu cá hồi và hàu nướng phô mai","jp":"居酒屋のおつまみ","en":"Classic Izakaya plates"},
       cols: 3,
       items: [
-        { id: "j115", code: "115", vi: "Lươn Nướng (Kabayaki)", en: "Grilled Eel Kabayaki", jp: "うなぎの蒲焼", price: 190000, image: "./assets/dishes/luon-nuong.jpg" },
-        { id: "j116", code: "116", vi: "Cá Thu Đao Nhật Nướng", en: "Grilled Salted Pacific Saury", jp: "サンマ塩焼き", price: 95000, image: "./assets/dishes/ca-thu-dao-nuong.jpg" },
-        { id: "j117", code: "117", badge: "BEST SELLER", badgeType: "bestseller", vi: "Lườn Ngỗng Nướng", en: "Grilled Goose Breast", jp: "ガチョウ胸肉のグリル", price: 120000, image: "./assets/dishes/luon-ngong-nuong.jpg" },
-        { id: "j118", code: "118", vi: "Đầu Cá Hồi Nướng", en: "Grilled Salmon Head", jp: "鮭の兜焼き", price: 90000, image: "./assets/dishes/dau-ca-hoi-nuong.jpg" },
-        { id: "j119", code: "119", vi: "Hàu Nướng Phô Mai (2pcs)", en: "Grilled Oysters with Cheese", jp: "牡蠣のチーズ焼き 2個", price: 90000, image: "./assets/dishes/hau-nuong-pho-mai.jpg" }
+        { id: "j115", code: "115", vi: "Lươn Nướng (Kabayaki)", en: "Grilled Eel Kabayaki", jp: "うなぎの蒲焼", price: 190000, image: "./assets/dishes/luon-nuong.jpg?v=20261205-4" },
+        { id: "j116", code: "116", vi: "Cá Thu Đao Nhật Nướng", en: "Grilled Salted Pacific Saury", jp: "サンマ塩焼き", price: 95000, image: "./assets/dishes/ca-thu-dao-nuong.jpg?v=20261205-4" },
+        { id: "j117", code: "117", badge: "BEST SELLER", badgeType: "bestseller", vi: "Lườn Ngỗng Nướng", en: "Grilled Goose Breast", jp: "ガチョウ胸肉のグリル", price: 120000, image: "./assets/dishes/luon-ngong-nuong.jpg?v=20261205-4" },
+        { id: "j118", code: "118", vi: "Đầu Cá Hồi Nướng", en: "Grilled Salmon Head", jp: "鮭の兜焼き", price: 90000, image: "./assets/dishes/dau-ca-hoi-nuong.jpg?v=20261205-4" },
+        { id: "j119", code: "119", vi: "Hàu Nướng Phô Mai (2pcs)", en: "Grilled Oysters with Cheese", jp: "牡蠣のチーズ焼き 2個", price: 90000, image: "./assets/dishes/hau-nuong-pho-mai.jpg?v=20261205-4" }
       ]
     },
     {
@@ -597,10 +597,10 @@
       sub: {"vi":"Salad tươi trộn cá hồi, cá ngừ, gà teriyaki, da cá giòn","jp":"サラダ","en":"Fresh salads"},
       cols: 3,
       items: [
-        { id: "j135", code: "135", vi: "Salad Da Cá Chiên Giòn", en: "Crispy Fish Skin Salad", jp: "魚皮のパリパリ揚げサラダ", price: 120000, image: "./assets/dishes/salad-da-ca.jpg" },
-        { id: "j136", code: "136", vi: "Salad Gà Sốt Teriyaki", en: "Teriyaki Chicken Salad", jp: "照り焼きチキンサラダ", price: 99000, image: "./assets/dishes/salad-ga-teriyaki.jpg" },
-        { id: "j137", code: "137", vi: "Salad Trộn Cá Ngừ", en: "Tuna Salad", jp: "ツナサラダ", price: 110000, image: "./assets/dishes/salad-ca-ngu.jpg" },
-        { id: "j138", code: "138", vi: "Salad Trộn Cá Hồi", en: "Salmon Salad", jp: "サーモンサラダ", price: 120000, image: "./assets/dishes/salad-ca-hoi.jpg" }
+        { id: "j135", code: "135", vi: "Salad Da Cá Chiên Giòn", en: "Crispy Fish Skin Salad", jp: "魚皮のパリパリ揚げサラダ", price: 120000, image: "./assets/dishes/salad-da-ca.jpg?v=20261205-4" },
+        { id: "j136", code: "136", vi: "Salad Gà Sốt Teriyaki", en: "Teriyaki Chicken Salad", jp: "照り焼きチキンサラダ", price: 99000, image: "./assets/dishes/salad-ga-teriyaki.jpg?v=20261205-4" },
+        { id: "j137", code: "137", vi: "Salad Trộn Cá Ngừ", en: "Tuna Salad", jp: "ツナサラダ", price: 110000, image: "./assets/dishes/salad-ca-ngu.jpg?v=20261205-4" },
+        { id: "j138", code: "138", vi: "Salad Trộn Cá Hồi", en: "Salmon Salad", jp: "サーモンサラダ", price: 120000, image: "./assets/dishes/salad-ca-hoi.jpg?v=20261205-4" }
       ]
     },
     {
@@ -610,10 +610,10 @@
       sub: {"vi":"Kem chiên, chuối chiên, dứa chiên và trái cây theo mùa","jp":"デザート","en":"Fried ice cream, fried fruit & seasonal fruit"},
       cols: 3,
       items: [
-        { id: "j150", code: "150", vi: "Kem Chiên", en: "Fried Ice Cream", jp: "揚げアイスクリーム", price: 39000, image: "./assets/dishes/kem-chien.jpg" },
-        { id: "j151", code: "151", vi: "Chuối Chiên", en: "Fried Bananas", jp: "揚げバナナ", price: 35000, image: "./assets/dishes/chuoi-chien.jpg" },
-        { id: "j152", code: "152", vi: "Dứa Chiên", en: "Fried Pineapple", jp: "揚げパイナップル", price: 35000, image: "./assets/dishes/dua-chien.jpg" },
-        { id: "j153", code: "153", vi: "Trái Cây", en: "Fresh Fruit Platter", jp: "フルーツ盛り合わせ", price: 79000, image: "./assets/dishes/trai-cay.jpg" }
+        { id: "j150", code: "150", vi: "Kem Chiên", en: "Fried Ice Cream", jp: "揚げアイスクリーム", price: 39000, image: "./assets/dishes/kem-chien.jpg?v=20261205-4" },
+        { id: "j151", code: "151", vi: "Chuối Chiên", en: "Fried Bananas", jp: "揚げバナナ", price: 35000, image: "./assets/dishes/chuoi-chien.jpg?v=20261205-4" },
+        { id: "j152", code: "152", vi: "Dứa Chiên", en: "Fried Pineapple", jp: "揚げパイナップル", price: 35000, image: "./assets/dishes/dua-chien.jpg?v=20261205-4" },
+        { id: "j153", code: "153", vi: "Trái Cây", en: "Fresh Fruit Platter", jp: "フルーツ盛り合わせ", price: 79000, image: "./assets/dishes/trai-cay.jpg?v=20261205-4" }
       ]
     },
     {
@@ -624,14 +624,14 @@
       cols: 3,
       media: "tall",
       items: [
-        { id: "j154", code: "154", vi: "Cocktail Aviation", en: "Aviation (Gin, Violet, Maraschino, Lime)", jp: "アビエーション", price: 99000, image: "./assets/dishes/drink-aviation.jpg" },
-        { id: "j155", code: "155", vi: "Cocktail Rosa Fuego", en: "Rosa Fuego (Tequila, Grapefruit, Lime)", jp: "ロサ・フエゴ", price: 79000, image: "./assets/dishes/drink-rosa-fuego.jpg" },
-        { id: "j156", code: "156", badge: "BEST SELLER", badgeType: "bestseller", vi: "Cocktail Japa Sunset", en: "Japa Sunset (Rum, Malibu, Pineapple, Grenadine)", jp: "ジャパ・サンセット", price: 89000, image: "./assets/dishes/drink-japa-sunset.jpg" },
-        { id: "j157", code: "157", vi: "Mocktail Ginger Mojito", en: "Ginger Mojito (Ginger, Mint, Lime, Soda)", jp: "ジンジャーモヒート", price: 39000, image: "./assets/dishes/drink-ginger-mojito.jpg" },
-        { id: "j158", code: "158", badge: "BEST SELLER", badgeType: "bestseller", vi: "Mocktail Blue Tropical", en: "Blue Tropical (Orange, Pineapple, Coconut)", jp: "ブルートロピカル", price: 42000, image: "./assets/dishes/drink-blue-tropical.jpg" },
-        { id: "j159", code: "159", vi: "Mocktail Salted Plum Lime", en: "Salted Plum Lime", jp: "梅塩ライム", price: 42000, image: "./assets/dishes/drink-salted-plum.jpg" },
-        { id: "j160", code: "160", badge: "BEST SELLER", badgeType: "bestseller", vi: "Mocktail Japa Kyoto", en: "Japa Kyoto (Orange, Pineapple, Grenadine)", jp: "ジャパ京都", price: 42000, image: "./assets/dishes/drink-japa-kyoto.jpg" },
-        { id: "j161", code: "161", vi: "Mocktail Japa Garden", en: "Japa Garden (Orange, Green Apple, Mint)", jp: "ジャパガーデン", price: 42000, image: "./assets/dishes/drink-japa-garden.jpg" }
+        { id: "j154", code: "154", vi: "Cocktail Aviation", en: "Aviation (Gin, Violet, Maraschino, Lime)", jp: "アビエーション", price: 99000, image: "./assets/dishes/drink-aviation.jpg?v=20261205-4" },
+        { id: "j155", code: "155", vi: "Cocktail Rosa Fuego", en: "Rosa Fuego (Tequila, Grapefruit, Lime)", jp: "ロサ・フエゴ", price: 79000, image: "./assets/dishes/drink-rosa-fuego.jpg?v=20261205-4" },
+        { id: "j156", code: "156", badge: "BEST SELLER", badgeType: "bestseller", vi: "Cocktail Japa Sunset", en: "Japa Sunset (Rum, Malibu, Pineapple, Grenadine)", jp: "ジャパ・サンセット", price: 89000, image: "./assets/dishes/drink-japa-sunset.jpg?v=20261205-4" },
+        { id: "j157", code: "157", vi: "Mocktail Ginger Mojito", en: "Ginger Mojito (Ginger, Mint, Lime, Soda)", jp: "ジンジャーモヒート", price: 39000, image: "./assets/dishes/drink-ginger-mojito.jpg?v=20261205-4" },
+        { id: "j158", code: "158", badge: "BEST SELLER", badgeType: "bestseller", vi: "Mocktail Blue Tropical", en: "Blue Tropical (Orange, Pineapple, Coconut)", jp: "ブルートロピカル", price: 42000, image: "./assets/dishes/drink-blue-tropical.jpg?v=20261205-4" },
+        { id: "j159", code: "159", vi: "Mocktail Salted Plum Lime", en: "Salted Plum Lime", jp: "梅塩ライム", price: 42000, image: "./assets/dishes/drink-salted-plum.jpg?v=20261205-4" },
+        { id: "j160", code: "160", badge: "BEST SELLER", badgeType: "bestseller", vi: "Mocktail Japa Kyoto", en: "Japa Kyoto (Orange, Pineapple, Grenadine)", jp: "ジャパ京都", price: 42000, image: "./assets/dishes/drink-japa-kyoto.jpg?v=20261205-4" },
+        { id: "j161", code: "161", vi: "Mocktail Japa Garden", en: "Japa Garden (Orange, Green Apple, Mint)", jp: "ジャパガーデン", price: 42000, image: "./assets/dishes/drink-japa-garden.jpg?v=20261205-4" }
       ]
     },
     {
@@ -642,9 +642,9 @@
       cols: 3,
       media: "tall",
       items: [
-        { id: "j162", code: "162", vi: "Soda Green Mint", en: "Green Mint Soda", jp: "グリーンミントソーダ", price: 37000, image: "./assets/dishes/drink-green-mint.jpg" },
-        { id: "j163a", code: "163", vi: "Soda Mango Blue", en: "Mango Blue Soda", jp: "マンゴーブルーソーダ", price: 37000, image: "./assets/dishes/drink-mango-blue.jpg" },
-        { id: "j163b", code: "163b", vi: "Soda Grapefruit", en: "Grapefruit Soda", jp: "グレープフルーツソーダ", price: 37000, image: "./assets/dishes/drink-grapefruit.jpg" }
+        { id: "j162", code: "162", vi: "Soda Green Mint", en: "Green Mint Soda", jp: "グリーンミントソーダ", price: 37000, image: "./assets/dishes/drink-green-mint.jpg?v=20261205-4" },
+        { id: "j163a", code: "163", vi: "Soda Mango Blue", en: "Mango Blue Soda", jp: "マンゴーブルーソーダ", price: 37000, image: "./assets/dishes/drink-mango-blue.jpg?v=20261205-4" },
+        { id: "j163b", code: "163b", vi: "Soda Grapefruit", en: "Grapefruit Soda", jp: "グレープフルーツソーダ", price: 37000, image: "./assets/dishes/drink-grapefruit.jpg?v=20261205-4" }
       ]
     },
     {
@@ -655,8 +655,8 @@
       cols: 3,
       media: "tall",
       items: [
-        { id: "j165", code: "165", vi: "Bia Tươi Sapporo", en: "Sapporo Draft Beer", jp: "サッポロ生ビール", price: 42000, image: "./assets/dishes/drink-sapporo-draft.jpg" },
-        { id: "j164", code: "164", vi: "Tháp Bia", en: "Beer Tower", jp: "ビアタワー", price: 390000, image: "./assets/dishes/drink-beer-tower.jpg" }
+        { id: "j165", code: "165", vi: "Bia Tươi Sapporo", en: "Sapporo Draft Beer", jp: "サッポロ生ビール", price: 42000, image: "./assets/dishes/drink-sapporo-draft.jpg?v=20261205-4" },
+        { id: "j164", code: "164", vi: "Tháp Bia", en: "Beer Tower", jp: "ビアタワー", price: 390000, image: "./assets/dishes/drink-beer-tower.jpg?v=20261205-4" }
       ],
       compactItems: [
         { id: "j166", code: "166", vi: "Bia Tiger", en: "Tiger Beer", jp: "タイガービール", price: 29000 },
@@ -680,9 +680,9 @@
       cols: 3,
       media: "tall",
       items: [
-        { id: "j186", code: "186", vi: "Rượu Sake Nihonsakari (Hũ 240ml)", en: "Nihonsakari Sake 240ml", jp: "日本盛 (240ml)", price: 270000, image: "./assets/dishes/drink-sake.jpg" },
-        { id: "j170", code: "170", vi: "Rượu Soju Hàn (Nho / Dâu / Truyền thống)", en: "Korean Soju", jp: "韓国焼酎", price: 110000, image: "./assets/dishes/drink-soju.jpg" },
-        { id: "j180", code: "180", vi: "Ambal Méthode Traditionnelle (750ml)", en: "Sparkling Wine 750ml", jp: "スパークリングワイン", price: 759000, image: "./assets/dishes/drink-sparkling.jpg" }
+        { id: "j186", code: "186", vi: "Rượu Sake Nihonsakari (Hũ 240ml)", en: "Nihonsakari Sake 240ml", jp: "日本盛 (240ml)", price: 270000, image: "./assets/dishes/drink-sake.jpg?v=20261205-4" },
+        { id: "j170", code: "170", vi: "Rượu Soju Hàn (Nho / Dâu / Truyền thống)", en: "Korean Soju", jp: "韓国焼酎", price: 110000, image: "./assets/dishes/drink-soju.jpg?v=20261205-4" },
+        { id: "j180", code: "180", vi: "Ambal Méthode Traditionnelle (750ml)", en: "Sparkling Wine 750ml", jp: "スパークリングワイン", price: 759000, image: "./assets/dishes/drink-sparkling.jpg?v=20261205-4" }
       ],
       compactItems: [
         { id: "j186b", code: "186b", vi: "Nihonsakari Sake (Chai 1.8L)", en: "Nihonsakari 1.8L", jp: "日本盛 (1.8L)", price: 1200000 },
@@ -704,30 +704,30 @@
   ];
 
   const ORIGINAL_PAGES = [
-    { src: "./assets/menu-pages/page-01-khai-vi.jpg", label: "01 · Khai Vị (Appetizers)" },
-    { src: "./assets/menu-pages/page-02-sashimi-1.jpg", label: "02 · Sashimi 6pcs (Phần 1)" },
-    { src: "./assets/menu-pages/page-03-sashimi-2.jpg", label: "03 · Sashimi 6pcs (Phần 2)" },
-    { src: "./assets/menu-pages/page-04-set-sashimi-1.jpg", label: "04 · Set Sashimi (Phần 1)" },
-    { src: "./assets/menu-pages/page-05-set-sashimi-2.jpg", label: "05 · Set Sashimi (Phần 2)" },
-    { src: "./assets/menu-pages/page-06-combo-sushi.jpg", label: "06 · Combo Sushi" },
-    { src: "./assets/menu-pages/page-07-japa-bowl.jpg", label: "07 · Japa Bowl" },
-    { src: "./assets/menu-pages/page-08-cuon-inside.jpg", label: "08 · Cuộn Inside" },
-    { src: "./assets/menu-pages/page-09-gunkan.jpg", label: "09 · Gunkan" },
-    { src: "./assets/menu-pages/page-10-nigiri.jpg", label: "10 · Nigiri" },
-    { src: "./assets/menu-pages/page-11-maki.jpg", label: "11 · Maki & Tempura" },
-    { src: "./assets/menu-pages/page-12-wagyu.jpg", label: "12 · Top Blade Wagyu A5" },
-    { src: "./assets/menu-pages/page-13-combo-nuong.jpg", label: "13 · Combo Nướng" },
-    { src: "./assets/menu-pages/page-14-steak-seafood.jpg", label: "14 · Steak & Hải Sản Nướng" },
-    { src: "./assets/menu-pages/page-15-lau.jpg", label: "15 · Món Lẩu (Hotpot)" },
-    { src: "./assets/menu-pages/page-16-mon-nhau.jpg", label: "16 · Món Nhậu Kiểu Nhật" },
-    { src: "./assets/menu-pages/page-17-xien-nuong.jpg", label: "17 · Xiên Nướng" },
-    { src: "./assets/menu-pages/page-18-salad.jpg", label: "18 · Salad" },
-    { src: "./assets/menu-pages/page-19-noodles-rice.jpg", label: "19 · Mỳ & Cơm Nhật" },
-    { src: "./assets/menu-pages/page-20-dessert.jpg", label: "20 · Món Tráng Miệng" },
-    { src: "./assets/menu-pages/page-21-cocktails.jpg", label: "21 · Cocktail, Mocktail & Soda" },
-    { src: "./assets/menu-pages/page-22-beer-drinks.jpg", label: "22 · Bia & Nước Ngọt" },
-    { src: "./assets/menu-pages/page-23-wine-sake.jpg", label: "23 · Rượu Vang & Sake" },
-    { src: "./assets/dishes/sushi-bar-chefs.jpg", label: "24 · Quầy Sushi Bar JAPA" }
+    { src: "./assets/menu-pages/page-01-khai-vi.jpg?v=20261205-4", label: "01 · Khai Vị (Appetizers)" },
+    { src: "./assets/menu-pages/page-02-sashimi-1.jpg?v=20261205-4", label: "02 · Sashimi 6pcs (Phần 1)" },
+    { src: "./assets/menu-pages/page-03-sashimi-2.jpg?v=20261205-4", label: "03 · Sashimi 6pcs (Phần 2)" },
+    { src: "./assets/menu-pages/page-04-set-sashimi-1.jpg?v=20261205-4", label: "04 · Set Sashimi (Phần 1)" },
+    { src: "./assets/menu-pages/page-05-set-sashimi-2.jpg?v=20261205-4", label: "05 · Set Sashimi (Phần 2)" },
+    { src: "./assets/menu-pages/page-06-combo-sushi.jpg?v=20261205-4", label: "06 · Combo Sushi" },
+    { src: "./assets/menu-pages/page-07-japa-bowl.jpg?v=20261205-4", label: "07 · Japa Bowl" },
+    { src: "./assets/menu-pages/page-08-cuon-inside.jpg?v=20261205-4", label: "08 · Cuộn Inside" },
+    { src: "./assets/menu-pages/page-09-gunkan.jpg?v=20261205-4", label: "09 · Gunkan" },
+    { src: "./assets/menu-pages/page-10-nigiri.jpg?v=20261205-4", label: "10 · Nigiri" },
+    { src: "./assets/menu-pages/page-11-maki.jpg?v=20261205-4", label: "11 · Maki & Tempura" },
+    { src: "./assets/menu-pages/page-12-wagyu.jpg?v=20261205-4", label: "12 · Top Blade Wagyu A5" },
+    { src: "./assets/menu-pages/page-13-combo-nuong.jpg?v=20261205-4", label: "13 · Combo Nướng" },
+    { src: "./assets/menu-pages/page-14-steak-seafood.jpg?v=20261205-4", label: "14 · Steak & Hải Sản Nướng" },
+    { src: "./assets/menu-pages/page-15-lau.jpg?v=20261205-4", label: "15 · Món Lẩu (Hotpot)" },
+    { src: "./assets/menu-pages/page-16-mon-nhau.jpg?v=20261205-4", label: "16 · Món Nhậu Kiểu Nhật" },
+    { src: "./assets/menu-pages/page-17-xien-nuong.jpg?v=20261205-4", label: "17 · Xiên Nướng" },
+    { src: "./assets/menu-pages/page-18-salad.jpg?v=20261205-4", label: "18 · Salad" },
+    { src: "./assets/menu-pages/page-19-noodles-rice.jpg?v=20261205-4", label: "19 · Mỳ & Cơm Nhật" },
+    { src: "./assets/menu-pages/page-20-dessert.jpg?v=20261205-4", label: "20 · Món Tráng Miệng" },
+    { src: "./assets/menu-pages/page-21-cocktails.jpg?v=20261205-4", label: "21 · Cocktail, Mocktail & Soda" },
+    { src: "./assets/menu-pages/page-22-beer-drinks.jpg?v=20261205-4", label: "22 · Bia & Nước Ngọt" },
+    { src: "./assets/menu-pages/page-23-wine-sake.jpg?v=20261205-4", label: "23 · Rượu Vang & Sake" },
+    { src: "./assets/dishes/sushi-bar-chefs.jpg?v=20261205-4", label: "24 · Quầy Sushi Bar JAPA" }
   ];
 
   // =========================================================================
