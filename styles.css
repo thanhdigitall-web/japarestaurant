@@ -1072,7 +1072,10 @@ button {
 
 /* Original Menu 3D Flipbook */
 .original-pages-strip {
-  margin-top: 56px;
+  margin-top: 42px;
+  padding-bottom: 44px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
 
 .strip-header {

@@ -158,6 +158,51 @@
       </div>
     </section>
 
+    <!-- Original Menu Flipbook Section -->
+    <section class="original-pages-strip container" id="original-pages">
+      <div class="strip-header">
+        <div>
+          <span class="menu-jp-label" lang="ja">原本メニュー</span>
+          <h3 class="strip-title" data-i18n="orig_title">Quyển menu ảnh gốc (24 trang)</h3>
+          <p class="strip-sub" data-i18n="orig_sub">Nhấn vào mép trang hoặc nút điều hướng để lật xem từng trang như menu thật.</p>
+        </div>
+        <div class="flipbook-toolbar">
+          <button type="button" class="btn btn-outline btn-sm" id="bookPrevBtn" aria-label="Trang trước">‹ <span data-i18n="book_prev">Trang trước</span></button>
+          <span class="book-page-indicator" id="bookIndicator">Trang 1 – 2 / 24</span>
+          <button type="button" class="btn btn-outline btn-sm" id="bookNextBtn" aria-label="Trang sau"><span data-i18n="book_next">Trang sau</span> ›</button>
+          <button type="button" class="btn btn-primary btn-sm" id="stripOpenAllBtn" data-i18n="orig_open_viewer">Phóng to</button>
+        </div>
+      </div>
+
+      <div class="flipbook-wrap">
+        <div class="flipbook-stage" id="flipbookStage">
+          <div class="flipbook-book" id="flipbookBook">
+            <div class="book-page book-left" id="bookLeftPage" title="Bấm để lật về trang trước">
+              <img id="bookLeftImg" src="./assets/menu-pages/page-01-khai-vi.jpg" alt="Trang menu trái" />
+              <span class="book-page-tag book-tag-left" id="bookLeftLabel">01 · Khai Vị</span>
+              <button type="button" class="book-zoom-btn" id="zoomLeftBtn" aria-label="Phóng to trang trái">Phóng to</button>
+            </div>
+            <div class="book-page book-right" id="bookRightPage" title="Bấm để lật sang trang sau">
+              <img id="bookRightImg" src="./assets/menu-pages/page-02-sashimi-1.jpg" alt="Trang menu phải" />
+              <span class="book-page-tag book-tag-right" id="bookRightLabel">02 · Sashimi 6pcs</span>
+              <button type="button" class="book-zoom-btn" id="zoomRightBtn" aria-label="Phóng to trang phải">Phóng to</button>
+            </div>
+            <div class="book-spine" aria-hidden="true"></div>
+            <div class="book-leaf" id="bookLeaf" aria-hidden="true">
+              <div class="leaf-face leaf-front">
+                <img id="leafFrontImg" src="" alt="" />
+              </div>
+              <div class="leaf-face leaf-back">
+                <img id="leafBackImg" src="" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flipbook-thumbs" id="originalPagesGrid" aria-label="Mục lục 24 trang menu"></div>
+    </section>
+
     <!-- Menu Section -->
     <section class="menu-section" id="menu">
       <div class="menu-sticky-bar">
@@ -481,51 +526,6 @@
           </form>
         </div>
       </div>
-    </section>
-
-    <!-- Original Menu Flipbook Section -->
-    <section class="original-pages-strip container" id="original-pages">
-      <div class="strip-header">
-        <div>
-          <span class="menu-jp-label" lang="ja">原本メニュー</span>
-          <h3 class="strip-title" data-i18n="orig_title">Quyển menu ảnh gốc (24 trang)</h3>
-          <p class="strip-sub" data-i18n="orig_sub">Nhấn vào mép trang hoặc nút điều hướng để lật xem từng trang như menu thật.</p>
-        </div>
-        <div class="flipbook-toolbar">
-          <button type="button" class="btn btn-outline btn-sm" id="bookPrevBtn" aria-label="Trang trước">‹ <span data-i18n="book_prev">Trang trước</span></button>
-          <span class="book-page-indicator" id="bookIndicator">Trang 1 – 2 / 24</span>
-          <button type="button" class="btn btn-outline btn-sm" id="bookNextBtn" aria-label="Trang sau"><span data-i18n="book_next">Trang sau</span> ›</button>
-          <button type="button" class="btn btn-primary btn-sm" id="stripOpenAllBtn" data-i18n="orig_open_viewer">Phóng to</button>
-        </div>
-      </div>
-
-      <div class="flipbook-wrap">
-        <div class="flipbook-stage" id="flipbookStage">
-          <div class="flipbook-book" id="flipbookBook">
-            <div class="book-page book-left" id="bookLeftPage" title="Bấm để lật về trang trước">
-              <img id="bookLeftImg" src="./assets/menu-pages/page-01-khai-vi.jpg" alt="Trang menu trái" />
-              <span class="book-page-tag book-tag-left" id="bookLeftLabel">01 · Khai Vị</span>
-              <button type="button" class="book-zoom-btn" id="zoomLeftBtn" aria-label="Phóng to trang trái">Phóng to</button>
-            </div>
-            <div class="book-page book-right" id="bookRightPage" title="Bấm để lật sang trang sau">
-              <img id="bookRightImg" src="./assets/menu-pages/page-02-sashimi-1.jpg" alt="Trang menu phải" />
-              <span class="book-page-tag book-tag-right" id="bookRightLabel">02 · Sashimi 6pcs</span>
-              <button type="button" class="book-zoom-btn" id="zoomRightBtn" aria-label="Phóng to trang phải">Phóng to</button>
-            </div>
-            <div class="book-spine" aria-hidden="true"></div>
-            <div class="book-leaf" id="bookLeaf" aria-hidden="true">
-              <div class="leaf-face leaf-front">
-                <img id="leafFrontImg" src="" alt="" />
-              </div>
-              <div class="leaf-face leaf-back">
-                <img id="leafBackImg" src="" alt="" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flipbook-thumbs" id="originalPagesGrid" aria-label="Mục lục 24 trang menu"></div>
     </section>
   <!-- Giới thiệu nhà hàng (SEO) -->
 <section class="about-japa container" id="gioi-thieu" aria-labelledby="aboutTitle">
