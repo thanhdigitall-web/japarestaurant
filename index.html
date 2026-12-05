@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAPA Restaurant — Sushi, Sashimi &amp; Wagyu Đà Nẵng</title>
+  <meta name="description" content="JAPA Restaurant — 187 Đường 30 Tháng 4, Hải Châu, Đà Nẵng. Sushi, Sashimi tươi sống, Wagyu A5, Lẩu &amp; Món nướng Nhật Bản. Thanh toán QR và đặt bàn qua Zalo 0357 752 290." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="JAPA Restaurant">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="22" r="20.5" stroke="#d7b46a" stroke-width="1.2" />
+            <circle cx="22" cy="22" r="17" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" />
+            <circle cx="22" cy="14.5" r="4.2" fill="#b82921" />
+            <path d="M10.5 27.5 L18 18 L22 22.5 L26 18.5 L33.5 27.5" stroke="#f3ede0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 31.5 H32" stroke="#d7b46a" stroke-width="1" stroke-linecap="round" opacity="0.7" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">JAPA</span>
+          <span class="brand-sub">Japanese Kitchen · Da Nang</span>
+        </span>
+      </a>
+
+      <nav class="header-actions" aria-label="Điều hướng chính">
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ">
+          <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang="jp">JP</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="btn btn-text btn-sm" id="openOriginalMenuBtn" data-i18n="nav_original">Menu ảnh gốc</button>
+        <a href="#reservation" class="btn btn-outline btn-sm" id="headerReserveBtn" data-i18n="nav_reserve">Đặt bàn</a>
+        <a href="#menu" class="btn btn-primary btn-sm" id="headerMenuCta" data-i18n="nav_menu">Thực đơn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow-row">
+            <span class="hero-jp-mark" lang="ja">和食 · ジャパ</span>
+            <span class="hero-divider-line" aria-hidden="true"></span>
+            <span class="hero-loc">187 Đường 30 Tháng 4, Đà Nẵng</span>
+          </div>
+
+          <h1 class="hero-headline">
+            JAPA Restaurant<br />
+            <em>Sushi, Sashimi &amp; Wagyu</em>
+          </h1>
+
+          <p class="hero-desc" data-i18n="hero_desc">
+            Không gian ẩm thực Nhật Bản ấm cúng giữa lòng Hải Châu — phục vụ Sashimi tươi mỗi ngày, bò Wagyu A5, Sushi cuộn đặc biệt, Lẩu Nhật và Xiên nướng than.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary btn-lg" id="heroMenuBtn" data-i18n="hero_cta_menu">Xem thực đơn</a>
+            <a href="#reservation" class="btn btn-zalo btn-lg" id="heroReserveBtn" data-i18n="hero_cta_reserve">Đặt bàn qua Zalo</a>
+            <button type="button" class="btn btn-outline btn-lg" id="heroOriginalBtn" data-i18n="hero_cta_pages">20 trang menu gốc</button>
+          </div>
+
+          <div class="hero-facts">
+            <div class="fact-item">
+              <span class="fact-label" data-i18n="fact_hours_lbl">Giờ mở cửa</span>
+              <strong class="fact-val">10:00 – 23:00</strong>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label" data-i18n="fact_hotline_lbl">Hotline &amp; Zalo</span>
+              <a href="tel:0357752290" class="fact-val fact-link">0357 752 290</a>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label" data-i18n="fact_pay_lbl">Thanh toán</span>
+              <strong class="fact-val" data-i18n="fact_pay_val">QR tại bàn &amp; Quầy</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Food Collage -->
+        <div class="hero-gallery" aria-label="Món đặc trưng JAPA Restaurant">
+          <a href="#cat-sashimi" class="gallery-main">
+            <img src="./assets/dishes/set-sashimi-dac-biet.jpg" alt="Set Sashimi Đặc Biệt" loading="eager" />
+            <div class="gallery-caption">
+              <div>
+                <span class="cap-jp" lang="ja">特選刺身盛り合わせ</span>
+                <strong>33. Set Sashimi Đặc Biệt</strong>
+              </div>
+              <span class="cap-price">1,200,000đ</span>
+            </div>
+          </a>
+          <div class="gallery-side">
+            <a href="#cat-wagyu-grill" class="gallery-item">
+              <img src="./assets/dishes/wagyu-a5-steak.jpg" alt="Wagyu A5 Steak 200g" loading="eager" />
+              <div class="gallery-caption">
+                <div>
+                  <span class="cap-jp" lang="ja">A5和牛ステーキ</span>
+                  <strong>90. Wagyu A5 Steak</strong>
+                </div>
+                <span class="cap-price">890,000đ</span>
+              </div>
+            </a>
+            <a href="#cat-sushi-rolls" class="gallery-item">
+              <img src="./assets/dishes/cuon-japa-dac-biet.jpg" alt="Cuộn Japa Đặc Biệt" loading="eager" />
+              <div class="gallery-caption">
+                <div>
+                  <span class="cap-jp" lang="ja">特製裏巻き</span>
+                  <strong>50. Cuộn Japa Đặc Biệt</strong>
+                </div>
+                <span class="cap-price">190,000đ</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+      <div class="menu-sticky-bar">
+        <div class="container">
+          <div class="menu-bar-top">
+            <div class="menu-title-wrap">
+              <span class="menu-jp-label" lang="ja">お品書き</span>
+              <h2 class="section-title" data-i18n="menu_title">Thực đơn JAPA</h2>
+            </div>
+            <div class="menu-controls-right">
+              <div class="menu-search-wrap">
+                <input
+                  type="search"
+                  id="menuSearchInput"
+                  class="menu-search"
+                  placeholder="Tìm món ăn (sashimi, wagyu, cuộn, udon...)"
+                  aria-label="Tìm kiếm món ăn"
+                />
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="openQrQuickBtn" data-i18n="btn_qr_quick">Mã QR thanh toán</button>
+            </div>
+          </div>
+
+          <div class="category-tabs" role="tablist" aria-label="Danh mục món ăn">
+            <button type="button" class="cat-tab active" data-category="all" data-i18n="tab_all">Tất cả</button>
+            <button type="button" class="cat-tab" data-category="appetizers" data-i18n="tab_appetizers">Khai vị</button>
+            <button type="button" class="cat-tab" data-category="sashimi" data-i18n="tab_sashimi">Sashimi &amp; Set</button>
+            <button type="button" class="cat-tab" data-category="sushi-rolls" data-i18n="tab_sushi_rolls">Sushi, Cuộn &amp; Nigiri</button>
+            <button type="button" class="cat-tab" data-category="japa-bowl" data-i18n="tab_japa_bowl">Japa Bowl &amp; Cơm/Mì</button>
+            <button type="button" class="cat-tab" data-category="wagyu-grill" data-i18n="tab_wagyu_grill">Wagyu, Nướng &amp; Xiên</button>
+            <button type="button" class="cat-tab" data-category="hotpot-izakaya" data-i18n="tab_hotpot">Lẩu &amp; Món nhậu</button>
+            <button type="button" class="cat-tab" data-category="salad-dessert" data-i18n="tab_salad_dessert">Salad &amp; Tráng miệng</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container menu-content" id="menuContainer">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Warm Washi Paper Section: Zalo Table Reservation -->
+    <section class="washi-band" id="reservation">
+      <div class="container">
+        <div class="reservation-card">
+          <div class="res-info-col">
+            <span class="washi-eyebrow" lang="ja">席予約 · RESERVATION</span>
+            <h3 class="res-title" data-i18n="res_title">Đặt bàn tại JAPA Restaurant</h3>
+            <p class="res-sub" data-i18n="res_sub">
+              Điền thời gian và số lượng khách bên cạnh. Hệ thống sẽ tạo sẵn nội dung đặt bàn (kèm danh sách món đặt trước nếu có) để gửi thẳng qua Zalo nhà hàng.
+            </p>
+
+            <dl class="res-details-list">
+              <div class="res-detail-item">
+                <dt data-i18n="res_addr_label">Địa chỉ</dt>
+                <dd>187 Đường 30 Tháng 4, P. Hòa Cường Bắc, Q. Hải Châu, Đà Nẵng</dd>
+              </div>
+              <div class="res-detail-item">
+                <dt data-i18n="res_hours_label">Giờ phục vụ</dt>
+                <dd>10:00 – 23:00 (Hàng ngày)</dd>
+              </div>
+              <div class="res-detail-item">
+                <dt data-i18n="res_zalo_label">Zalo &amp; Hotline</dt>
+                <dd id="resZaloDisplay">0357 752 290</dd>
+              </div>
+            </dl>
+
+            <div class="res-external-links">
+              <a href="https://zalo.me/0357752290" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-sm" id="directZaloLink" data-i18n="res_open_zalo_direct">
+                Mở Zalo (0357 752 290)
+              </a>
+              <a href="tel:0357752290" class="btn btn-washi-outline btn-sm">Gọi điện</a>
+              <a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer" class="btn btn-washi-outline btn-sm">Facebook</a>
+            </div>
+          </div>
+
+          <form class="res-form-col" id="reservationForm">
+            <div class="form-row-2">
+              <label class="field">
+                <span data-i18n="form_name">Họ và tên *</span>
+                <input type="text" id="resName" required placeholder="Nguyễn Văn A" />
+              </label>
+              <label class="field">
+                <span data-i18n="form_phone">Số điện thoại *</span>
+                <input type="tel" id="resPhone" required placeholder="0905 123 456" />
+              </label>
+            </div>
+
+            <div class="form-row-3">
+              <label class="field">
+                <span data-i18n="form_date">Ngày đến *</span>
+                <input type="date" id="resDate" required />
+              </label>
+              <label class="field">
+                <span data-i18n="form_time">Giờ đến *</span>
+                <input type="time" id="resTime" required value="19:00" />
+              </label>
+              <div class="field">
+                <span data-i18n="form_guests">Số khách *</span>
+                <div class="guest-stepper">
+                  <button type="button" class="qty-btn-washi" id="guestMinus" aria-label="Giảm số khách">−</button>
+                  <input type="number" id="resGuests" min="1" max="50" value="4" required />
+                  <button type="button" class="qty-btn-washi" id="guestPlus" aria-label="Tăng số khách">+</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="field">
+              <span data-i18n="form_area">Khu vực bàn</span>
+              <select id="resArea">
+                <option value="Bàn tiêu chuẩn (Trong nhà)">Bàn tiêu chuẩn (Trong nhà)</option>
+                <option value="Quầy Sushi Bar">Quầy Sushi Bar</option>
+                <option value="Bàn nướng Yakiniku">Bàn nướng Yakiniku</option>
+                <option value="Phòng riêng / Nhóm gia đình">Phòng riêng / Nhóm gia đình</option>
+                <option value="Bàn tiệc / Sinh nhật">Bàn tiệc / Sinh nhật</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span data-i18n="form_note">Ghi chú</span>
+              <textarea id="resNote" rows="2" placeholder="Yêu cầu thêm (ghế trẻ em, trang trí sinh nhật...)"></textarea>
+            </label>
+
+            <label class="checkbox-field hidden" id="resIncludeCartWrap">
+              <input type="checkbox" id="resIncludeCart" checked />
+              <span id="resIncludeCartLabel">Đính kèm danh sách món đang chọn</span>
+            </label>
+
+            <button type="submit" class="btn btn-zalo btn-lg res-submit-btn" id="resSubmitBtn" data-i18n="form_submit_zalo">
+              Gửi đặt bàn qua Zalo
+            </button>
+
+            <div class="res-result-box hidden" id="resResultBox" aria-live="polite">
+              <div class="res-result-head">
+                <strong data-i18n="res_ready_title">Đã sao chép thông tin đặt bàn</strong>
+                <span data-i18n="res_ready_hint">Dán nội dung bên dưới vào khung chat Zalo vừa mở để gửi cho nhà hàng.</span>
+              </div>
+              <pre class="res-preview-text" id="resPreviewText"></pre>
+              <div class="res-result-actions">
+                <button type="button" class="btn btn-washi-outline btn-sm" id="resCopyAgainBtn" data-i18n="btn_copy_msg">Sao chép lại</button>
+                <a href="https://zalo.me/0357752290" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-sm" id="resOpenZaloBtn" data-i18n="btn_open_zalo">Mở Zalo nhà hàng</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Original Menu Pages Strip -->
+    <section class="original-pages-strip container" id="original-pages">
+      <div class="strip-header">
+        <div>
+          <span class="menu-jp-label" lang="ja">原本メニュー</span>
+          <h3 class="strip-title" data-i18n="orig_title">Menu ảnh gốc (20 trang)</h3>
+          <p class="strip-sub" data-i18n="orig_sub">Nhấn vào từng trang để phóng to và xem bản thiết kế gốc.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="stripOpenAllBtn" data-i18n="orig_open_viewer">Xem toàn màn hình</button>
+      </div>
+      <div class="pages-grid" id="originalPagesGrid"></div>
+    </section>
+  </main>
+
+  <!-- Floating Order Button -->
+  <button type="button" class="floating-tray-btn hidden" id="trayToggleBtn" aria-label="Mở giỏ gọi món">
+    <span class="tray-count" id="trayCountBadge">0</span>
+    <span class="tray-label" data-i18n="tray_btn">Món đã chọn</span>
+    <span class="tray-total" id="trayTotalBadge">0đ</span>
+  </button>
+
+  <!-- Order & Checkout Drawer -->
+  <aside class="tray-drawer" id="trayDrawer" aria-hidden="true" aria-labelledby="trayDrawerTitle">
+    <div class="tray-backdrop" id="trayBackdrop"></div>
+    <div class="tray-panel">
+      <div class="tray-header">
+        <div>
+          <h3 id="trayDrawerTitle" data-i18n="tray_title">Đơn gọi món</h3>
+          <p class="tray-note" data-i18n="tray_sub">Kiểm tra món đã chọn và thanh toán qua QR</p>
+        </div>
+        <button type="button" class="icon-close" id="trayCloseBtn" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="tray-items" id="trayItemsList"></div>
+
+      <div class="tray-checkout-meta" id="trayCheckoutMeta">
+        <div class="order-mode-tabs" role="group" aria-label="Hình thức dùng bữa">
+          <button type="button" class="mode-tab active" data-mode="dinein" data-i18n="mode_dinein">Tại bàn</button>
+          <button type="button" class="mode-tab" data-mode="takeaway" data-i18n="mode_takeaway">Mang về</button>
+          <button type="button" class="mode-tab" data-mode="delivery" data-i18n="mode_delivery">Giao hàng</button>
+        </div>
+        <div class="tray-meta-fields">
+          <input type="text" id="orderTableOrAddr" class="tray-input" placeholder="Số bàn (VD: Bàn 05)" />
+          <div class="tray-meta-row">
+            <input type="text" id="orderCustomerName" class="tray-input" placeholder="Tên khách hàng" />
+            <input type="tel" id="orderCustomerPhone" class="tray-input" placeholder="Số điện thoại" />
+          </div>
+          <input type="text" id="orderNoteInput" class="tray-input" placeholder="Ghi chú món (nếu có)" />
+        </div>
+      </div>
+
+      <div class="tray-footer">
+        <div class="tray-summary-row">
+          <span data-i18n="tray_est_total">Tổng cộng</span>
+          <strong id="trayPanelTotal">0đ</strong>
+        </div>
+        <p class="tray-vat-note" data-i18n="vat_short">Giá chưa bao gồm VAT (nếu xuất hóa đơn).</p>
+        <div class="tray-actions-stack">
+          <button type="button" class="btn btn-primary btn-sm" id="trayPayQrBtn" data-i18n="tray_pay_qr">
+            Thanh toán bằng mã QR
+          </button>
+          <div class="tray-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="trayClearBtn" data-i18n="tray_clear">Xóa hết</button>
+            <button type="button" class="btn btn-outline btn-sm" id="trayCopyBtn" data-i18n="tray_copy">Sao chép</button>
+            <button type="button" class="btn btn-zalo btn-sm" id="traySendZaloBtn" data-i18n="tray_zalo">Gửi Zalo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Restaurant QR Payment Modal (Washi Bill Receipt Style) -->
+  <div class="modal" id="paymentModal" aria-hidden="true" role="dialog" aria-labelledby="paymentModalTitle">
+    <div class="modal-backdrop" id="paymentBackdrop"></div>
+    <div class="modal-dialog modal-payment">
+      <div class="modal-header">
+        <div>
+          <span class="pay-jp-sub" lang="ja">お会計</span>
+          <h3 id="paymentModalTitle" data-i18n="pay_title">Thanh toán đơn hàng</h3>
+        </div>
+        <button type="button" class="icon-close" id="paymentCloseBtn" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="pay-tabs" role="tablist">
+        <button type="button" class="pay-tab active" data-pay-method="qr" data-i18n="pay_tab_qr">Chuyển khoản QR</button>
+        <button type="button" class="pay-tab" data-pay-method="cash" data-i18n="pay_tab_cash">Thanh toán tại quầy</button>
+      </div>
+
+      <div class="modal-body" id="paymentQrPane">
+        <div class="pay-grid">
+          <div class="qr-stage-card">
+            <div class="qr-frame" id="qrDisplayFrame"></div>
+            <div class="qr-amount-pill">
+              <span data-i18n="pay_amount">Số tiền</span>
+              <strong id="payAmountDisplay">0đ</strong>
+            </div>
+            <p class="qr-status-note" id="qrStatusNote"></p>
+          </div>
+
+          <div class="pay-details-col">
+            <div class="order-receipt-mini">
+              <div class="receipt-row">
+                <span data-i18n="pay_order_code">Mã đơn</span>
+                <strong id="payOrderCode">#JAPA-0001</strong>
+              </div>
+              <div class="receipt-row">
+                <span data-i18n="pay_mode">Hình thức</span>
+                <span id="payModeDisplay">Tại bàn</span>
+              </div>
+              <div class="receipt-items-summary" id="payItemsSummary"></div>
+            </div>
+
+            <div class="bank-info-box">
+              <div class="bank-row">
+                <span>Ngân hàng</span>
+                <strong id="bankNameDisplay">Chưa cập nhật</strong>
+              </div>
+              <div class="bank-row">
+                <span>Số tài khoản</span>
+                <div class="bank-copy-wrap">
+                  <strong id="bankAccountDisplay">---</strong>
+                  <button type="button" class="btn-mini-copy" id="copyStkBtn">Sao chép</button>
+                </div>
+              </div>
+              <div class="bank-row">
+                <span>Chủ tài khoản</span>
+                <strong id="bankOwnerDisplay">JAPA RESTAURANT</strong>
+              </div>
+              <div class="bank-row">
+                <span>Nội dung CK</span>
+                <div class="bank-copy-wrap">
+                  <strong id="transferNoteDisplay">JAPA0001</strong>
+                  <button type="button" class="btn-mini-copy" id="copyNoteBtn">Sao chép</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pay-actions">
+              <button type="button" class="btn btn-primary" id="confirmPaidZaloBtn" data-i18n="pay_confirm_zalo">
+                Đã chuyển khoản — Gửi bill qua Zalo
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="copyFullReceiptBtn" data-i18n="pay_copy_receipt">
+                Sao chép chi tiết hóa đơn
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body hidden" id="paymentCashPane">
+        <div class="cash-box">
+          <h4 data-i18n="cash_title">Thanh toán tại quầy thu ngân</h4>
+          <p data-i18n="cash_desc">
+            Quý khách có thể thanh toán tiền mặt, thẻ hoặc quét QR trực tiếp tại quầy sau bữa ăn. Bấm nút bên dưới để gửi order trước cho nhân viên qua Zalo.
+          </p>
+          <div class="cash-total">
+            <span data-i18n="pay_amount">Tổng tạm tính</span>: <strong id="cashAmountDisplay">0đ</strong>
+          </div>
+          <button type="button" class="btn btn-zalo" id="sendCashOrderZaloBtn" data-i18n="cash_send_zalo">
+            Gửi order qua Zalo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Original Menu Image Lightbox -->
+  <div class="lightbox" id="menuLightbox" aria-hidden="true" role="dialog" aria-label="Trình xem ảnh menu gốc">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lightboxCounter">1 / 20</span>
+        <span class="lightbox-caption" id="lightboxCaption">Khai Vị</span>
+        <button type="button" class="icon-close" id="lightboxClose" aria-label="Đóng">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Trang trước">‹</button>
+        <img id="lightboxImg" src="./assets/menu-pages/page-01-khai-vi.jpg" alt="Menu JAPA Restaurant" />
+        <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Trang tiếp theo">›</button>
+      </div>
+      <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>JAPA Restaurant</strong>
+        <span>187 Đường 30 Tháng 4, Hải Châu, Đà Nẵng · Mở cửa 10:00 – 23:00 · Zalo: 0357 752 290</span>
+      </div>
+      <div class="footer-links">
+        <a href="#top" data-i18n="back_top">Lên đầu trang</a>
+        <a href="#menu" data-i18n="nav_menu">Thực đơn</a>
+        <a href="#reservation" data-i18n="nav_reserve">Đặt bàn</a>
+        <a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

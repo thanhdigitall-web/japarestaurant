@@ -1,0 +1,1558 @@
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // CẤU HÌNH NHÀ HÀNG JAPA (Chủ quán có thể sửa trực tiếp ở đây hoặc trong UI)
+  // =========================================================================
+  const DEFAULT_CONFIG = {
+    restaurantName: "JAPA RESTAURANT",
+    address: "187 Đường 30 Tháng 4, P. Hòa Cường Bắc, Q. Hải Châu, Đà Nẵng",
+    hours: "10:00 – 23:00",
+    zaloPhone: "0357752290",
+    facebookUrl: "https://www.facebook.com/japarestaurantdanang",
+    bankId: "TCB",
+    bankName: "Techcombank",
+    accountNo: "11007788",
+    accountName: "CONG TY TNHH JAPA HOLDINGS",
+    fallbackQrImage: "./assets/qr-japa-techcombank.jpg",
+    customQrDataUrl: ""
+  };
+
+  const BANK_LABELS = {
+    VCB: "Vietcombank",
+    TCB: "Techcombank",
+    MB: "MB Bank",
+    BIDV: "BIDV",
+    ICB: "VietinBank",
+    ACB: "ACB",
+    TPB: "TPBank",
+    VPB: "VPBank",
+    STB: "Sacombank",
+    VIB: "VIB",
+    HDB: "HDBank",
+    MSB: "MSB",
+    SHB: "SHB",
+    OCB: "OCB"
+  };
+
+  const STORAGE_CFG_KEY = "japa_restaurant_config_v2";
+
+  function loadConfig() {
+    try {
+      const saved = localStorage.getItem(STORAGE_CFG_KEY);
+      if (!saved) return { ...DEFAULT_CONFIG };
+      return { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
+    } catch {
+      return { ...DEFAULT_CONFIG };
+    }
+  }
+
+  let restaurantConfig = loadConfig();
+
+  // =========================================================================
+  // ĐA NGÔN NGỮ GIAO DIỆN (VI / JP / EN)
+  // =========================================================================
+  const UI_TEXT = {
+    vi: {
+      nav_original: "Menu ảnh gốc",
+      nav_reserve: "Đặt bàn",
+      nav_menu: "Thực đơn",
+      hero_subline: "Sushi, Sashimi tươi sống, Wagyu A5 & Món nướng Nhật Bản",
+      hero_desc:
+        "Xem thực đơn đầy đủ kèm giá, chọn món thanh toán bằng mã QR tại bàn hoặc đặt bàn trực tiếp qua Zalo của nhà hàng.",
+      hero_cta_menu: "Xem thực đơn",
+      hero_cta_reserve: "Đặt bàn qua Zalo",
+      hero_cta_pages: "20 trang menu gốc",
+      fact_hours_lbl: "Giờ mở cửa",
+      fact_hotline_lbl: "Hotline & Zalo",
+      fact_pay_lbl: "Thanh toán",
+      fact_pay_val: "QR tại bàn & Quầy",
+      menu_title: "Thực đơn JAPA",
+      search_placeholder: "Tìm món ăn (sashimi, wagyu, cuộn, udon...)",
+      btn_qr_quick: "Mã QR thanh toán",
+      tab_all: "Tất cả",
+      tab_appetizers: "Khai vị",
+      tab_sashimi: "Sashimi & Set",
+      tab_sushi_rolls: "Sushi, Cuộn & Nigiri",
+      tab_japa_bowl: "Japa Bowl & Cơm/Mì",
+      tab_wagyu_grill: "Wagyu, Nướng & Xiên",
+      tab_hotpot: "Lẩu & Món nhậu",
+      tab_salad_dessert: "Salad & Tráng miệng",
+      res_title: "Đặt bàn qua Zalo",
+      res_sub:
+        "Nhập thông tin bên cạnh để tạo nội dung đặt bàn (kèm danh sách món đặt trước nếu có) và gửi trực tiếp đến Zalo của JAPA Restaurant.",
+      res_addr_label: "Địa chỉ",
+      res_hours_label: "Giờ mở cửa",
+      res_zalo_label: "Zalo & Điện thoại",
+      res_open_zalo_direct: "Mở Zalo (0357 752 290)",
+      form_name: "Họ và tên *",
+      form_phone: "Số điện thoại *",
+      form_date: "Ngày đến *",
+      form_time: "Giờ đến *",
+      form_guests: "Số khách *",
+      form_area: "Khu vực bàn",
+      form_note: "Ghi chú",
+      form_submit_zalo: "Gửi đặt bàn qua Zalo",
+      res_ready_title: "Đã sao chép thông tin đặt bàn",
+      res_ready_hint: "Dán nội dung bên dưới vào khung chat Zalo vừa mở để gửi cho nhà hàng.",
+      btn_copy_msg: "Sao chép lại",
+      btn_open_zalo: "Mở Zalo nhà hàng",
+      orig_title: "Menu ảnh gốc (20 trang)",
+      orig_sub: "Nhấn vào từng trang để phóng to và xem bản thiết kế gốc.",
+      orig_open_viewer: "Xem toàn màn hình",
+      tray_btn: "Món đã chọn",
+      tray_title: "Đơn gọi món",
+      tray_sub: "Kiểm tra món đã chọn và thanh toán qua QR",
+      mode_dinein: "Tại bàn",
+      mode_takeaway: "Mang về",
+      mode_delivery: "Giao hàng",
+      tray_est_total: "Tổng cộng",
+      vat_short: "Giá chưa bao gồm VAT (nếu xuất hóa đơn).",
+      tray_pay_qr: "Thanh toán bằng mã QR",
+      tray_clear: "Xóa hết",
+      tray_copy: "Sao chép",
+      tray_zalo: "Gửi Zalo",
+      pay_title: "Thanh toán đơn hàng",
+      pay_tab_qr: "Chuyển khoản QR",
+      pay_tab_cash: "Thanh toán tại quầy",
+      pay_amount: "Số tiền",
+      pay_order_code: "Mã đơn",
+      pay_mode: "Hình thức",
+      pay_confirm_zalo: "Đã chuyển khoản — Gửi bill qua Zalo",
+      pay_copy_receipt: "Sao chép chi tiết hóa đơn",
+      cash_title: "Thanh toán tại quầy thu ngân",
+      cash_desc:
+        "Quý khách có thể thanh toán tiền mặt, thẻ hoặc quét QR trực tiếp tại quầy sau bữa ăn. Bấm nút bên dưới để gửi order trước cho nhân viên qua Zalo.",
+      cash_send_zalo: "Gửi order qua Zalo",
+      back_top: "Lên đầu trang",
+      add_btn: "+ Chọn món",
+      empty_search: "Không tìm thấy món phù hợp."
+    },
+    jp: {
+      nav_original: "原本メニュー",
+      nav_reserve: "席予約",
+      nav_menu: "メニュー",
+      hero_subline: "新鮮な刺身・寿司・A5和牛・日本料理",
+      hero_desc:
+        "ダナン187 Đường 30 Tháng 4の日本料理店。QRコード決済でのご注文・Zaloでの席予約に対応しています。",
+      hero_cta_menu: "メニューを見る",
+      hero_cta_reserve: "Zaloで予約する",
+      hero_cta_pages: "原本メニュー20ページ",
+      fact_hours_lbl: "営業時間",
+      fact_hotline_lbl: "Zalo・電話",
+      fact_pay_lbl: "お支払い",
+      fact_pay_val: "QR決済・レジ",
+      menu_title: "メニュー",
+      search_placeholder: "料理を検索 (刺身, 和牛, 寿司, うどん...)",
+      btn_qr_quick: "QR決済",
+      tab_all: "すべて",
+      tab_appetizers: "前菜",
+      tab_sashimi: "刺身 & セット",
+      tab_sushi_rolls: "寿司・巻物・握り",
+      tab_japa_bowl: "丼・ご飯・麺",
+      tab_wagyu_grill: "和牛・焼肉・串焼き",
+      tab_hotpot: "鍋・おつまみ",
+      tab_salad_dessert: "サラダ・デザート",
+      res_title: "Zalo席予約",
+      res_sub:
+        "必要事項をご入力いただくと、予約内容（事前注文含む）を自動作成し、Zaloへ送信できます。",
+      res_addr_label: "住所",
+      res_hours_label: "営業時間",
+      res_zalo_label: "Zalo・電話",
+      res_open_zalo_direct: "Zaloを開く (0357 752 290)",
+      form_name: "お名前 *",
+      form_phone: "電話番号 *",
+      form_date: "ご来店日 *",
+      form_time: "ご来店時間 *",
+      form_guests: "人数 *",
+      form_area: "ご希望のお席",
+      form_note: "備考",
+      form_submit_zalo: "Zaloで予約を送信",
+      res_ready_title: "予約内容をコピーしました",
+      res_ready_hint: "開いたZaloチャットに貼り付けて送信してください。",
+      btn_copy_msg: "再コピー",
+      btn_open_zalo: "Zaloを開く",
+      orig_title: "原本メニュー（20ページ）",
+      orig_sub: "クリックすると拡大表示されます。",
+      orig_open_viewer: "全画面で見る",
+      tray_btn: "注文リスト",
+      tray_title: "ご注文内容",
+      tray_sub: "ご注文の確認・QR決済",
+      mode_dinein: "店内",
+      mode_takeaway: "お持ち帰り",
+      mode_delivery: "デリバリー",
+      tray_est_total: "合計",
+      vat_short: "表示価格にはVATが含まれない場合があります。",
+      tray_pay_qr: "QRコードで支払う",
+      tray_clear: "クリア",
+      tray_copy: "コピー",
+      tray_zalo: "Zalo送信",
+      pay_title: "お支払い",
+      pay_tab_qr: "QR振込",
+      pay_tab_cash: "レジでお支払い",
+      pay_amount: "金額",
+      pay_order_code: "注文番号",
+      pay_mode: "ご利用形態",
+      pay_confirm_zalo: "振込完了 — Zaloで連絡",
+      pay_copy_receipt: "明細をコピー",
+      cash_title: "レジでのお支払い",
+      cash_desc: "お食事後にレジにて現金・カード・QRでお支払いいただけます。",
+      cash_send_zalo: "Zaloで注文を送信",
+      back_top: "トップへ",
+      add_btn: "+ 追加",
+      empty_search: "該当する料理が見つかりません。"
+    },
+    en: {
+      nav_original: "Original menu",
+      nav_reserve: "Reserve",
+      nav_menu: "Menu",
+      hero_subline: "Fresh Sashimi, Sushi, A5 Wagyu & Japanese Grill",
+      hero_desc:
+        "Browse our full menu with prices, pay at your table via QR code, or book a table directly on Zalo.",
+      hero_cta_menu: "View menu",
+      hero_cta_reserve: "Book via Zalo",
+      hero_cta_pages: "20 original pages",
+      fact_hours_lbl: "Hours",
+      fact_hotline_lbl: "Hotline & Zalo",
+      fact_pay_lbl: "Payment",
+      fact_pay_val: "Table QR & Counter",
+      menu_title: "JAPA Menu",
+      search_placeholder: "Search dishes (sashimi, wagyu, roll, udon...)",
+      btn_qr_quick: "Payment QR",
+      tab_all: "All",
+      tab_appetizers: "Appetizers",
+      tab_sashimi: "Sashimi & Sets",
+      tab_sushi_rolls: "Sushi, Rolls & Nigiri",
+      tab_japa_bowl: "Japa Bowl & Noodles",
+      tab_wagyu_grill: "Wagyu, BBQ & Skewers",
+      tab_hotpot: "Hotpot & Izakaya",
+      tab_salad_dessert: "Salad & Dessert",
+      res_title: "Reserve via Zalo",
+      res_sub:
+        "Fill in your booking details to format a reservation message (including any selected dishes) and open JAPA Restaurant's Zalo.",
+      res_addr_label: "Address",
+      res_hours_label: "Hours",
+      res_zalo_label: "Zalo & Phone",
+      res_open_zalo_direct: "Open Zalo (0357 752 290)",
+      form_name: "Full name *",
+      form_phone: "Phone number *",
+      form_date: "Date *",
+      form_time: "Time *",
+      form_guests: "Guests *",
+      form_area: "Seating",
+      form_note: "Notes",
+      form_submit_zalo: "Send booking to Zalo",
+      res_ready_title: "Booking details copied",
+      res_ready_hint: "Paste the message below into the Zalo chat to confirm.",
+      btn_copy_msg: "Copy again",
+      btn_open_zalo: "Open Zalo",
+      orig_title: "Original menu (20 pages)",
+      orig_sub: "Click any page to view the full original layout.",
+      orig_open_viewer: "Fullscreen view",
+      tray_btn: "Order",
+      tray_title: "Your order",
+      tray_sub: "Review selected dishes and pay via QR",
+      mode_dinein: "Dine-in",
+      mode_takeaway: "Takeaway",
+      mode_delivery: "Delivery",
+      tray_est_total: "Total",
+      vat_short: "Prices may exclude VAT.",
+      tray_pay_qr: "Pay via QR code",
+      tray_clear: "Clear",
+      tray_copy: "Copy",
+      tray_zalo: "Send Zalo",
+      pay_title: "Checkout",
+      pay_tab_qr: "QR transfer",
+      pay_tab_cash: "Pay at counter",
+      pay_amount: "Amount",
+      pay_order_code: "Order ID",
+      pay_mode: "Mode",
+      pay_confirm_zalo: "Transferred — Notify on Zalo",
+      pay_copy_receipt: "Copy receipt",
+      cash_title: "Pay at cashier counter",
+      cash_desc: "Pay by cash, card, or QR at the counter after your meal.",
+      cash_send_zalo: "Send order via Zalo",
+      back_top: "Back to top",
+      add_btn: "+ Add",
+      empty_search: "No matching dishes found."
+    }
+  };
+
+  // =========================================================================
+  // TOÀN BỘ DỮ LIỆU THỰC ĐƠN JAPA (TRÍCH XUẤT ĐẦY ĐỦ TỪ 20 TRANG MENU GỐC)
+  // =========================================================================
+  const MENU_GROUPS = [
+    {
+      id: "cat-appetizers",
+      tab: "appetizers",
+      title: { vi: "Khai Vị", jp: "前菜 · Appetizers", en: "Appetizers" },
+      sub: {
+        vi: "Món khai vị nhẹ nhàng đánh thức vị giác chuẩn Nhật",
+        jp: "お食事の始まりにぴったりの前菜メニュー",
+        en: "Light Japanese starters, soups, gyoza & crispy bites"
+      },
+      cols: 3,
+      items: [
+        { id: "j6", code: "06", vi: "Cánh Gà Rán", en: "Fried Chicken Wings", jp: "手羽先の唐揚げ", price: 69000, image: "./assets/dishes/canh-ga-ran.jpg" },
+        { id: "j7", code: "07", vi: "Bánh Xếp Nhật", en: "Dumplings (Gyoza)", jp: "餃子", price: 45000, image: "./assets/dishes/banh-xep-nhat.jpg" },
+        { id: "j8", code: "08", vi: "Rong Biển Trứng Cá Chuồn", en: "Seaweed With Tobiko", jp: "とびこのせ海藻サラダ", price: 40000, image: "./assets/dishes/rong-bien-tobiko.jpg" },
+        { id: "j4", code: "04", vi: "Đậu Nành Nhật Luộc", en: "Edamame", jp: "枝豆", price: 40000, image: "./assets/dishes/edamame.jpg" },
+        { id: "j5", code: "05", vi: "Mực Chiên Mắm", en: "Fried Squid with Fish Sauce", jp: "イカのヌクマム揚げ", price: 150000, image: "./assets/dishes/muc-chien-mam.jpg" },
+        { id: "j1", code: "01", vi: "Canh Miso", en: "Miso Soup", jp: "味噌汁", price: 25000, image: "./assets/dishes/canh-miso.jpg" }
+      ],
+      compactItems: [
+        { id: "j2", code: "02", vi: "Canh Chua Tôm", en: "Sour Shrimp Soup", jp: "エビの酸味スープ", price: 35000, image: "./assets/dishes/canh-miso.jpg" },
+        { id: "j3", code: "03", vi: "Canh Chua Cá Hồi", en: "Sour Salmon Soup", jp: "サーモンの酸味スープ", price: 35000, image: "./assets/dishes/canh-miso.jpg" },
+        { id: "j9", code: "09", vi: "Há Cảo Tôm", en: "Shrimp Dumplings", jp: "エビ蒸し餃子", price: 40000, image: "./assets/dishes/banh-xep-nhat.jpg" },
+        { id: "j10", code: "10", vi: "Kim Chi", en: "Kimchi", jp: "キムチ", price: 30000, image: "./assets/dishes/kim-chi-lau.jpg" },
+        { id: "j11", code: "11", vi: "Khoai Chiên", en: "French Fries", jp: "フライドポテト", price: 40000 },
+        { id: "j12", code: "12", vi: "Tôm Chiên Cốm", en: "Shrimp Tempura", jp: "エビフライ", price: 110000 },
+        { id: "j13", code: "13", vi: "Sụn Gà Chiên Mắm", en: "Fried Chicken Cartilage", jp: "鶏軟骨のナンプラー揚げ", price: 89000 }
+      ]
+    },
+    {
+      id: "cat-sashimi",
+      tab: "sashimi",
+      title: { vi: "Sashimi Tươi Sống (6pcs) & Set Sashimi", jp: "刺身・刺身盛り合わせ", en: "Fresh Sashimi & Sashimi Sets" },
+      sub: {
+        vi: "Cá hồi, bụng cá hồi, cá ngừ, hàu Nhật & các thuyền Sashimi đặc biệt",
+        jp: "毎日新鮮なサーモン・マグロ・ホタテ・豪華刺身盛り",
+        en: "Daily fresh cuts & signature Sashimi boat platters"
+      },
+      banner: {
+        image: "./assets/dishes/banner-sashimi.jpg",
+        strong: "SASHIMI 6PCS & SET",
+        text: "Phi lê tươi mỗi ngày bởi đầu bếp JAPA Restaurant"
+      },
+      cols: 3,
+      items: [
+        { id: "j20", code: "20", vi: "Sashimi Cá Hồi (6pcs)", en: "Salmon Sashimi", jp: "サーモンの刺身", price: 125000, image: "./assets/dishes/sashimi-ca-hoi.jpg" },
+        { id: "j21", code: "21", vi: "Bụng Cá Hồi (6pcs)", en: "Salmon Belly Sashimi", jp: "サーモンハラス刺身", price: 125000, image: "./assets/dishes/bung-ca-hoi.jpg" },
+        { id: "j22", code: "22", vi: "Sashimi Cá Ngừ (6pcs)", en: "Tuna Sashimi", jp: "マグロの刺身", price: 120000, image: "./assets/dishes/sashimi-ca-ngu.jpg" },
+        { id: "j23", code: "23", vi: "Sashimi Cá Trích (6pcs)", en: "Herring Sashimi", jp: "ニシンの刺身", price: 125000, image: "./assets/dishes/sashimi-ca-trich.jpg" },
+        { id: "j24", code: "24", vi: "Sashimi Hàu Nhật (2pcs)", en: "Japanese Oyster Sashimi", jp: "生牡蠣の刺身 2個", price: 180000, image: "./assets/dishes/sashimi-hau-nhat.jpg" },
+        { id: "j25", code: "25", vi: "Sashimi Bạch Tuộc (6pcs)", en: "Octopus Sashimi", jp: "タコの刺身", price: 139000, image: "./assets/dishes/sashimi-bach-tuoc.jpg" },
+        { id: "j26", code: "26", vi: "Sashimi Sò Đỏ (6pcs)", en: "Ark Shell Sashimi", jp: "赤貝の刺身", price: 135000, image: "./assets/dishes/sashimi-so-do.jpg" },
+        { id: "j27", code: "27", vi: "Sò Điệp Nhật (6pcs)", en: "Japanese Scallop Sashimi", jp: "ホタテの刺身", price: 149000, image: "./assets/dishes/so-diep-nhat.jpg" },
+        {
+          id: "j28",
+          code: "28",
+          vi: "Set Sashimi 1 — 18PC",
+          en: "Sashimi Set 1 (18pcs)",
+          jp: "刺身セット1 (18切れ)",
+          desc: { vi: "Cá hồi 6pc, Bụng cá hồi 6pc, Cá trích 6pc, Rong biển", jp: "サーモン6・ハラス6・ニシン6・海藻サラダ", en: "Salmon 6pc, Salmon belly 6pc, Herring 6pc, Seaweed salad" },
+          price: 520000,
+          image: "./assets/dishes/set-sashimi-1.jpg"
+        },
+        {
+          id: "j29",
+          code: "29",
+          vi: "Set Sashimi 2 — 9PC",
+          en: "Sashimi Set 2 (9pcs)",
+          jp: "刺身セット2 (9切れ)",
+          desc: { vi: "Cá hồi 3pc, Cá ngừ 3pc, Cá trích 3pc", jp: "サーモン3・マグロ3・ニシン3", en: "Salmon 3pc, Tuna 3pc, Herring 3pc" },
+          price: 249000,
+          image: "./assets/dishes/set-sashimi-2.jpg"
+        },
+        {
+          id: "j30",
+          code: "30",
+          vi: "Set Sashimi 3 — 9PC",
+          en: "Sashimi Set 3 (9pcs)",
+          jp: "刺身セット3 (9切れ)",
+          desc: { vi: "Cá hồi 3pc, Bụng cá hồi 3pc, Cá ngừ 3pc", jp: "サーモン3・ハラス3・マグロ3", en: "Salmon 3pc, Salmon belly 3pc, Tuna 3pc" },
+          price: 290000,
+          image: "./assets/dishes/set-sashimi-3.jpg"
+        },
+        {
+          id: "j31",
+          code: "31",
+          vi: "Set Sashimi 4 — 12PC",
+          en: "Sashimi Set 4 (12pcs)",
+          jp: "刺身セット4 (12切れ)",
+          desc: { vi: "Cá hồi 3pc, Bụng cá hồi 3pc, Cá ngừ 3pc, Sò đỏ 3pc", jp: "サーモン3・ハラス3・マグロ3・赤貝3", en: "Salmon 3pc, Salmon belly 3pc, Tuna 3pc, Ark Shell 3pc" },
+          price: 390000,
+          image: "./assets/dishes/set-sashimi-4.jpg"
+        },
+        {
+          id: "j32",
+          code: "32",
+          vi: "Set Sashimi 5 — 15PC",
+          en: "Sashimi Set 5 (15pcs)",
+          jp: "刺身セット5 (15切れ)",
+          desc: { vi: "Cá hồi 3pc, Cá ngừ 3pc, Cá trích 3pc, Sò đỏ 3pc, Bạch tuộc 3pc", jp: "サーモン3・マグロ3・ニシン3・赤貝3・タコ3", en: "Salmon, Tuna, Herring, Ark Shell, Octopus (3pc each)" },
+          price: 420000,
+          image: "./assets/dishes/set-sashimi-5.jpg"
+        },
+        {
+          id: "j33",
+          code: "33",
+          badge: "PREMIUM",
+          badgeType: "premium",
+          vi: "Set Sashimi Đặc Biệt",
+          en: "Special Sashimi Platter",
+          jp: "特選刺身盛り合わせ",
+          desc: { vi: "Cá hồi, Cá ngừ, Bụng cá hồi, Cá trích, Sò đỏ, Bạch tuộc, Sò điệp (mỗi loại 3pc), Hàu 2pc & Trứng cá hồi", jp: "豪華9種盛り合わせ（サーモン・マグロ・ホタテ・生牡蠣・いくら等）", en: "Salmon, Tuna, Belly, Herring, Ark Shell, Octopus, Scallop (3pc each), 2pc Oyster & Salmon Roe" },
+          price: 1200000,
+          image: "./assets/dishes/set-sashimi-dac-biet.jpg"
+        }
+      ]
+    },
+    {
+      id: "cat-sushi-rolls",
+      tab: "sushi-rolls",
+      title: { vi: "Combo Sushi, Cuộn Inside, Gunkan, Nigiri & Maki", jp: "寿司コンボ・裏巻き・軍艦・握り・細巻", en: "Sushi Combos, Rolls, Gunkan, Nigiri & Maki" },
+      sub: {
+        vi: "Đầy đủ các set sushi kết hợp, cuộn đặc biệt, gunkan, nigiri và cuộn chiên tempura",
+        jp: "人気のジャパ特製ロールから定番の握り・軍艦・天ぷらロールまで",
+        en: "Signature inside-out rolls, hand-pressed nigiri, gunkan & crispy tempura rolls"
+      },
+      cols: 3,
+      items: [
+        {
+          id: "j34",
+          code: "34",
+          vi: "Combo Sushi 2 Người",
+          en: "Sushi Combo for 2",
+          jp: "寿司コンボ（2名様）",
+          desc: { vi: "Cuộn tôm phủ cá hồi, Cuộn cá ngừ, Sashimi cá trích, Sashimi cá hồi, Salad thanh cua", jp: "サーモンえびロール・ツナロール・ニシン刺身・サーモン刺身・カニカマサラダ", en: "Salmon-Topped Shrimp Roll, Tuna Roll, Herring & Salmon Sashimi, Crab Stick Salad" },
+          price: 420000,
+          image: "./assets/dishes/combo-2-nguoi.jpg"
+        },
+        {
+          id: "j35",
+          code: "35",
+          vi: "Combo 1 (10pcs)",
+          en: "Sushi Combo 1",
+          jp: "寿司コンボ 1",
+          desc: { vi: "Salmon Nigiri 6pcs, Gunkan Cá Hồi 4pcs", jp: "サーモン握り 6貫・サーモン軍艦 4貫", en: "6pcs Salmon Nigiri & 4pcs Salmon Gunkan" },
+          price: 270000,
+          image: "./assets/dishes/combo-1.jpg"
+        },
+        {
+          id: "j36",
+          code: "36",
+          badge: "BEST SELLER",
+          badgeType: "bestseller",
+          vi: "Combo Tiger",
+          en: "Combo Tiger",
+          jp: "タイガーコンボ",
+          desc: { vi: "Cuộn tôm phủ cá hồi, Cá hồi 3pc, Cá ngừ 3pc", jp: "サーモンのせエビロール・サーモン3切れ・マグロ3切れ", en: "Salmon-Topped Shrimp Roll, Salmon 3pc, Tuna 3pc" },
+          price: 195000,
+          image: "./assets/dishes/combo-tiger.jpg"
+        },
+        {
+          id: "j50",
+          code: "50",
+          badge: "BEST SELLER",
+          badgeType: "bestseller",
+          vi: "Cuộn Japa Đặc Biệt",
+          en: "I.O. Japa Freestyle",
+          jp: "JAPA特製裏巻き",
+          desc: { vi: "Cuộn đặc trưng nhà JAPA phủ lươn Nhật & bơ béo ngậy", jp: "JAPAオリジナル特製裏巻きロール", en: "JAPA Restaurant signature freestyle inside-out roll" },
+          price: 190000,
+          image: "./assets/dishes/cuon-japa-dac-biet.jpg"
+        },
+        { id: "j51", code: "51", vi: "California Roll", en: "I.O. Crab Stick with Avocado", jp: "カニカマとアボカドの裏巻き", price: 99000, image: "./assets/dishes/california-roll.jpg" },
+        { id: "j52", code: "52", vi: "Cuộn Cá Ngừ", en: "I.O. Tuna Spicy", jp: "スパイシーツナ裏巻き", price: 125000, image: "./assets/dishes/cuon-ca-ngu.jpg" },
+        { id: "j53", code: "53", vi: "Cuộn Cá Hồi", en: "I.O. Alaska Salmon", jp: "アラスカロール", price: 129000, image: "./assets/dishes/cuon-ca-hoi.jpg" },
+        { id: "j54", code: "54", vi: "Japa Kings", en: "Surimi Roll Topped with Salmon Belly", jp: "サーモンハラスのせエビロール", price: 220000, image: "./assets/dishes/japa-kings.jpg" },
+        { id: "j55", code: "55", badge: "BEST SELLER", badgeType: "bestseller", vi: "Cuộn Crispy Tiger", en: "Flame-Seared Salmon & Shrimp Roll", jp: "クリスピータイガーロール", price: 149000, image: "./assets/dishes/cuon-crispy-tiger.jpg" },
+        { id: "j56", code: "56", vi: "Cuộn Phủ Lươn", en: "I.O. Anago", jp: "アナゴのせ裏巻き", price: 175000, image: "./assets/dishes/cuon-phu-luon.jpg" },
+        { id: "j60", code: "60", vi: "Set Tartar (4pcs)", en: "Roll Tartar 4pcs", jp: "タルタルロール 4個", price: 120000, image: "./assets/dishes/set-tartar.jpg" },
+        { id: "j61", code: "61", vi: "Gunkan Cá Hồi Trộn", en: "Mixed Salmon Gunkan", jp: "サーモン和え軍艦", price: 45000, image: "./assets/dishes/gunkan-ca-hoi-tron.jpg" },
+        { id: "j62", code: "62", vi: "Set Gunkan Aburi", en: "Set Tuna and Salmon Aburi", jp: "マグロとサーモンの和え物", price: 129000, image: "./assets/dishes/set-gunkan-aburi.jpg" },
+        { id: "j63", code: "63", vi: "Gunkan Cá Ngừ Trộn", en: "Spicy Bluefin Tuna Gunkan", jp: "スパイシーマグロ軍艦", price: 39000, image: "./assets/dishes/gunkan-ca-ngu-tron.jpg" },
+        { id: "j64", code: "64", vi: "Gunkan Aburi Cá Hồi", en: "Seared Salmon Gunkan", jp: "炙りサーモン軍艦", price: 75000, image: "./assets/dishes/gunkan-aburi-ca-hoi.jpg" },
+        { id: "j65", code: "65", vi: "Gunkan Trứng Cá Chuồn", en: "Tobiko Gunkan", jp: "とびこ軍艦", price: 65000, image: "./assets/dishes/gunkan-trung-ca-chuon.jpg" },
+        { id: "j66", code: "66", vi: "Gunkan Aburi Cá Ngừ", en: "Seared Tuna Gunkan", jp: "炙りマグロ軍艦", price: 75000, image: "./assets/dishes/gunkan-aburi-ca-ngu.jpg" },
+        { id: "j67", code: "67", vi: "Gunkan Rong Biển", en: "Seaweed Gunkan", jp: "海藻軍艦", price: 35000, image: "./assets/dishes/gunkan-rong-bien.jpg" },
+        { id: "j68", code: "68", vi: "Gunkan Trứng Cá Hồi", en: "Salmon Roe Gunkan", jp: "いくら軍艦", price: 190000, image: "./assets/dishes/gunkan-trung-ca-hoi.jpg" },
+        { id: "j70", code: "70", vi: "Tamago Trứng Nhật", en: "Tamago Nigiri", jp: "玉子握り", price: 35000, image: "./assets/dishes/tamago-trung-nhat.jpg" },
+        { id: "j71", code: "71", vi: "Nigiri Cá Ngừ", en: "Tuna Nigiri", jp: "マグロ握り", price: 39000, image: "./assets/dishes/nigiri-ca-ngu.jpg" },
+        { id: "j72", code: "72", vi: "Nigiri Tôm", en: "Ebi Nigiri", jp: "エビ握り", price: 45000, image: "./assets/dishes/nigiri-tom.jpg" },
+        { id: "j73", code: "73", vi: "Nigiri Cá Hồi Khò", en: "Aburi Salmon Nigiri", jp: "炙りサーモン握り", price: 49000, image: "./assets/dishes/nigiri-ca-hoi-kho.jpg" },
+        { id: "j74", code: "74", vi: "Nigiri Lươn", en: "Unagi Nigiri", jp: "うなぎ握り", price: 45000, image: "./assets/dishes/nigiri-luon.jpg" },
+        { id: "j75", code: "75", vi: "Nigiri Cá Hồi", en: "Salmon Nigiri", jp: "サーモン握り", price: 39000, image: "./assets/dishes/nigiri-ca-hoi.jpg" },
+        { id: "j76", code: "76", vi: "Cá Trích Ép Trứng", en: "Herring Roe Nigiri", jp: "数の子ニシン握り", price: 39000, image: "./assets/dishes/ca-trich-ep-trung.jpg" },
+        { id: "j77", code: "77", vi: "Nigiri Bạch Tuộc", en: "Octopus Nigiri", jp: "タコ握り", price: 45000, image: "./assets/dishes/nigiri-bach-tuoc.jpg" },
+        { id: "j78", code: "78", vi: "Nigiri Sò Điệp Nhật", en: "Scallop Nigiri", jp: "ホタテ握り", price: 89000, image: "./assets/dishes/nigiri-so-diep-nhat.jpg" },
+        { id: "j80", code: "80", vi: "Cá Ngừ Maki", en: "Tuna Maki", jp: "鉄火巻き", price: 49000, image: "./assets/dishes/ca-ngu-maki.jpg" },
+        { id: "j81", code: "81", vi: "Bơ Maki", en: "Avocado Maki", jp: "アボカド巻き", price: 39000, image: "./assets/dishes/bo-maki.jpg" },
+        { id: "j82", code: "82", vi: "Tamago Maki", en: "Japanese Egg Maki", jp: "玉子焼き", price: 39000, image: "./assets/dishes/tamago-maki.jpg" },
+        { id: "j83", code: "83", vi: "Thịt Cua Maki", en: "Surimi Maki", jp: "カニカマ巻き", price: 45000, image: "./assets/dishes/thit-cua-maki.jpg" },
+        { id: "j84", code: "84", vi: "Tôm Maki", en: "Ebi Maki", jp: "エビ巻き", price: 55000, image: "./assets/dishes/tom-maki.jpg" },
+        { id: "j85", code: "85", vi: "Cá Hồi Maki", en: "Sake Maki", jp: "サーモン巻き", price: 49000, image: "./assets/dishes/ca-hoi-maki.jpg" },
+        { id: "j86", code: "86", vi: "Cuộn Chiên Cá Ngừ (5pcs)", en: "Fried Tuna Roll", jp: "マグロの揚げロール", price: 80000, image: "./assets/dishes/cuon-chien-tempura.jpg" },
+        { id: "j87", code: "87", vi: "Cuộn Chiên Đặc Biệt (5pcs)", en: "Special Fried Roll", jp: "特製揚げロール", price: 110000, image: "./assets/dishes/cuon-chien-tempura.jpg" },
+        { id: "j88", code: "88", vi: "Cuộn Chiên Cá Hồi (5pcs)", en: "Fried Salmon Roll", jp: "サーモンの揚げロール", price: 90000, image: "./assets/dishes/cuon-chien-tempura.jpg" },
+        { id: "j89", code: "89", vi: "Cuộn Chiên Tôm (5pcs)", en: "Fried Shrimp Roll", jp: "エビの揚げロール", price: 90000, image: "./assets/dishes/cuon-chien-tempura.jpg" }
+      ]
+    },
+    {
+      id: "cat-japa-bowl",
+      tab: "japa-bowl",
+      title: { vi: "Japa Bowl, Cơm Nhật & Mỳ Udon / Ramen", jp: "ジャパンボウル・ご飯・麺", en: "Japa Bowls, Rice & Noodles" },
+      sub: {
+        vi: "Cơm hải sản tươi sống, cơm lươn Unadon, Teriyaki và các món mỳ Nhật nóng hổi",
+        jp: "贅沢な海鮮丼・うな重・照り焼き丼・うどん・ラーメン",
+        en: "Signature sashimi rice bowls, grilled eel donburi, udon & ramen"
+      },
+      cols: 3,
+      items: [
+        {
+          id: "j40",
+          code: "40",
+          badge: "BEST SELLER",
+          badgeType: "bestseller",
+          vi: "Natsu Bowl",
+          en: "Natsu Bowl",
+          jp: "うなぎ蒲焼き・サーモン・マグロ・アボカド",
+          desc: { vi: "Lươn nướng, cá hồi, cá ngừ, bơ, trứng cá", jp: "うなぎ蒲焼き・サーモン・マグロ・アボカド", en: "Grilled eel, salmon, tuna, avocado & roe" },
+          price: 290000,
+          image: "./assets/dishes/natsu-bowl.jpg"
+        },
+        { id: "j41", code: "41", vi: "Salmon Bowl", en: "Salmon & Avocado Bowl", jp: "サーモンとアボカド", desc: { vi: "Cá hồi trộn bơ & trứng cá", jp: "サーモンとアボカド丼", en: "Diced salmon & fresh avocado" }, price: 220000, image: "./assets/dishes/salmon-bowl.jpg" },
+        { id: "j42", code: "42", vi: "Aki Bowl", en: "Aki Bowl", jp: "うなぎ蒲焼き・マグロ・炙りサーモン", desc: { vi: "Lươn nướng, cá ngừ, cá hồi khò lửa", jp: "うなぎ・マグロ・炙りサーモン", en: "Grilled eel, tuna & seared salmon" }, price: 250000, image: "./assets/dishes/aki-bowl.jpg" },
+        { id: "j43", code: "43", vi: "Haru Bowl", en: "Haru Bowl", jp: "サーモン・うなぎ・ホタテ", desc: { vi: "Cá hồi, lươn, sò điệp", jp: "サーモン・うなぎ・ホタテ", en: "Salmon, grilled eel & Japanese scallop" }, price: 250000, image: "./assets/dishes/haru-bowl.jpg" },
+        { id: "j44", code: "44", vi: "Samurai Bowl", en: "Samurai Bowl", jp: "マグロ・牛肉・卵焼き", desc: { vi: "Cá ngừ, thịt bò, trứng cuộn", jp: "マグロ・牛肉・卵焼き", en: "Tuna, seasoned beef & rolled egg" }, price: 150000, image: "./assets/dishes/samurai-bowl.jpg" },
+        { id: "j45", code: "45", vi: "Tuna Bowl", en: "Seared Tuna Bowl", jp: "炙りマグロ", desc: { vi: "Cá ngừ khò tái", jp: "炙りマグロ丼", en: "Flame-seared tuna rice bowl" }, price: 150000, image: "./assets/dishes/tuna-bowl.jpg" },
+        { id: "j140", code: "140", vi: "Cơm Lươn Nướng", en: "Grilled Eel With Rice", jp: "うな重", price: 220000, image: "./assets/dishes/com-luon-nuong.jpg" },
+        { id: "j147", code: "147", vi: "Cơm Cá Hồi Sốt Teriyaki", en: "Salmon Teriyaki Rice", jp: "サーモン照り焼き丼", price: 139000, image: "./assets/dishes/com-ca-hoi-teriyaki.jpg" },
+        { id: "j148", code: "148", vi: "Cơm Gà Sốt Teriyaki", en: "Teriyaki Chicken Rice", jp: "鶏照り焼き丼", price: 99000, image: "./assets/dishes/com-ga-teriyaki.jpg" }
+      ],
+      compactItems: [
+        { id: "j141", code: "141", vi: "Mỳ Udon Soup", en: "Udon Noodles Soup", jp: "うどん", price: 120000 },
+        { id: "j142", code: "142", vi: "Mỳ Ramen Soup", en: "Ramen Noodles Soup", jp: "ラーメン", price: 120000 },
+        { id: "j143", code: "143", vi: "Mỳ Udon Xào Bò", en: "Beef Stir-Fried Udon Noodles", jp: "牛肉焼きうどん", price: 120000 },
+        { id: "j144", code: "144", vi: "Mỳ Udon Xào Hải Sản", en: "Seafood Stir-Fried Udon", jp: "海鮮焼きうどん", price: 125000 },
+        { id: "j145a", code: "145a", vi: "Cơm Rang Hải Sản", en: "Seafood Fried Rice", jp: "海鮮チャーハン", price: 110000 },
+        { id: "j145b", code: "145b", vi: "Cơm Rang Cá Hồi", en: "Salmon Fried Rice", jp: "サーモンチャーハン", price: 110000 },
+        { id: "j145c", code: "145c", vi: "Cơm Rang Bò", en: "Beef Fried Rice", jp: "牛肉チャーハン", price: 110000 },
+        { id: "j146", code: "146", vi: "Cơm Bò Xào Kiểu Nhật", en: "Stir-Fried Beef With Rice", jp: "和風牛肉炒めご飯", price: 110000 }
+      ]
+    },
+    {
+      id: "cat-wagyu-grill",
+      tab: "wagyu-grill",
+      title: { vi: "Top Blade Wagyu A5, Combo Nướng & Xiên Nướng", jp: "A5和牛・焼肉コンボ・焼き串", en: "Wagyu A5, BBQ Platters & Yakitori Skewers" },
+      sub: {
+        vi: "Bò Wagyu A5 Nhật Bản, bò Aukobe, hải sản nướng & xiên nướng than kiểu Nhật",
+        jp: "日本が誇るA5和牛ステーキ、オークベ牛、豪華焼肉コンボ＆串焼き",
+        en: "Renowned Japanese A5 Wagyu cuts, BBQ platters, grilled seafood & skewers"
+      },
+      banner: {
+        image: "./assets/dishes/banner-wagyu.jpg",
+        strong: "TOP BLADE WAGYU A5",
+        text: "Vân mỡ cẩm thạch tinh tế · Từng thớ thịt mềm tan thượng hạng"
+      },
+      cols: 3,
+      items: [
+        {
+          id: "j90",
+          code: "90",
+          badge: "PREMIUM",
+          badgeType: "premium",
+          vi: "Wagyu A5 Steak (200g)",
+          en: "Wagyu A5 Steak (200g)",
+          jp: "A5和牛ステーキ (200g)",
+          desc: { vi: "Thăn lưng thượng hạng với vân mỡ cẩm thạch tuyệt đẹp, kết cấu mềm tan", jp: "美しい霜降りととろけるような柔らかさ", en: "Prime marbling, melt-in-your-mouth texture & buttery umami" },
+          price: 890000,
+          image: "./assets/dishes/wagyu-a5-steak.jpg"
+        },
+        {
+          id: "j91",
+          code: "91",
+          badge: "PREMIUM",
+          badgeType: "premium",
+          vi: "Sườn Rút Xương Wagyu A5 (200g)",
+          en: "A5 Boneless Wagyu Short Ribs (200g)",
+          jp: "A5和牛骨なしカルビ (200g)",
+          desc: { vi: "Rib cap Wagyu A5 Nhật Bản không xương, thơm béo tự nhiên", jp: "日本産A5和牛の贅沢な骨なしカルビ", en: "Japanese A5 boneless rib cap with rich natural aroma" },
+          price: 750000,
+          image: "./assets/dishes/suon-rut-xuong-wagyu.jpg"
+        },
+        {
+          id: "j95",
+          code: "95",
+          vi: "Combo Nướng 2 Người",
+          en: "BBQ Combo for 2",
+          jp: "焼肉コンボ（2名様）",
+          desc: { vi: "Ba chỉ heo nướng 150g, Ba chỉ bò nướng 150g, Tôm sú, Xúc xích Đức", jp: "豚バラ150g・牛バラ150g・ブラックタイガーエビ・ソーセージ", en: "Grilled pork belly 150g, beef belly 150g, tiger shrimp, sausage" },
+          price: 345000,
+          image: "./assets/dishes/combo-nuong-2-nguoi.jpg"
+        },
+        {
+          id: "j96",
+          code: "96",
+          badge: "BEST SELLER",
+          badgeType: "bestseller",
+          vi: "Combo Nướng Hoàng Gia",
+          en: "Royal BBQ Combo",
+          jp: "ロイヤル焼肉コンボ",
+          desc: { vi: "Bò Aukobe 150g, Ba chỉ heo 150g, Dẻ sườn bò 120g, Tôm sú 120g", jp: "オークベ牛150g・豚バラ150g・牛カルビ120g・ブラックタイガー120g", en: "Aukobe beef 150g, pork belly 150g, beef rib fingers 120g, tiger shrimp 120g" },
+          price: 590000,
+          image: "./assets/dishes/combo-nuong-hoang-gia.jpg"
+        },
+        { id: "j101", code: "101", badge: "BEST SELLER", badgeType: "bestseller", vi: "Bò Aukobe Steak (200g)", en: "Aukobe Beef Steak 200g", jp: "Aukobe牛ステーキ", price: 250000, image: "./assets/dishes/bo-aukobe-steak.jpg" },
+        { id: "j97", code: "97", vi: "Ba Chỉ Heo", en: "Pork Belly", jp: "豚バラ肉", price: 99000, image: "./assets/dishes/ba-chi-heo.jpg" },
+        { id: "j98", code: "98", vi: "Nọng Má Heo", en: "Pork Jowl", jp: "豚トントロ", price: 110000, image: "./assets/dishes/nong-ma-heo.jpg" },
+        { id: "j99", code: "99", vi: "Dẻ Sườn Bò Mỹ", en: "American Beef Short Ribs", jp: "アメリカ産牛中落ちカルビ", price: 145000, image: "./assets/dishes/de-suon-bo-my.jpg" },
+        { id: "j100", code: "100", vi: "Ba Chỉ Bò Mỹ", en: "US Beef Belly", jp: "アメリカ産牛バラ肉", price: 120000, image: "./assets/dishes/ba-chi-bo-my.jpg" },
+        { id: "j102", code: "102", vi: "Cá Hồi Nướng", en: "Grilled Salmon", jp: "焼きサーモン", price: 149000, image: "./assets/dishes/ca-hoi-nuong.jpg" },
+        { id: "j103", code: "103", vi: "Sò Điệp Nhật Nướng", en: "Grilled Japanese Scallops", jp: "ホタテ焼き", price: 290000, image: "./assets/dishes/so-diep-nhat-nuong.jpg" },
+        { id: "j104", code: "104", vi: "Râu Bạch Tuộc Nướng", en: "Grilled Octopus Tentacles", jp: "タコ足焼き", price: 220000, image: "./assets/dishes/rau-bach-tuoc-nuong.jpg" },
+        {
+          id: "j120",
+          code: "120",
+          vi: "Combo Xiên Nướng",
+          en: "Grilled Skewer Combo",
+          jp: "焼き串盛り合わせ",
+          desc: { vi: "Xiên bò, Xiên heo, Xúc xích, Cà tím", jp: "牛串・豚串・ソーセージ・なす", en: "Beef skewer, Pork skewer, Sausage & Eggplant" },
+          price: 120000,
+          image: "./assets/dishes/combo-xien-nuong.jpg"
+        },
+        { id: "j121", code: "121", vi: "Tôm Sú Xiên Nướng", en: "Grilled Tiger Prawns", jp: "ブラックタイガーエビ串焼き", price: 120000, image: "./assets/dishes/tom-su-xien-nuong.jpg" },
+        { id: "j122", code: "122", vi: "Xiên Mực", en: "Grilled Squid Skewers", jp: "イカ串焼き", price: 40000, image: "./assets/dishes/xien-muc.jpg" },
+        { id: "j123", code: "123", vi: "Cà Tím Nướng", en: "Grilled Eggplant", jp: "焼きナス", price: 27000, image: "./assets/dishes/ca-tim-nuong.jpg" },
+        { id: "j124", code: "124", vi: "Sò Điệp Xiên", en: "Scallop Skewers", jp: "ホタテ串焼き", price: 40000, image: "./assets/dishes/so-diep-xien.jpg" },
+        { id: "j125", code: "125", vi: "Bò Cuộn Măng Tây (3pcs)", en: "Asparagus Beef Rolls", jp: "牛肉のアスパラ巻き 3個", price: 60000, image: "./assets/dishes/bo-cuon-mang-tay.jpg" },
+        { id: "j126", code: "126", vi: "Xiên Heo", en: "Grilled Pork Skewers", jp: "豚串焼き", price: 29000, image: "./assets/dishes/xien-heo.jpg" },
+        { id: "j127", code: "127", vi: "Đùi Gà Xiên Nướng", en: "Grilled Chicken Thigh Skewers", jp: "鶏もも串焼き", price: 29000, image: "./assets/dishes/dui-ga-xien-nuong.jpg" },
+        { id: "j128", code: "128", vi: "Xiên Bò", en: "Grilled Beef Skewers", jp: "牛串焼き", price: 39000, image: "./assets/dishes/xien-bo.jpg" },
+        { id: "j129", code: "129", vi: "Bò Cuốn Nấm Kiểu Nhật (3pcs)", en: "Japanese Beef & Mushroom Rolls", jp: "和風牛肉のきのこ巻き 3個", price: 75000, image: "./assets/dishes/bo-cuon-nam.jpg" },
+        { id: "j130", code: "130", vi: "Xúc Xích Đức Nướng", en: "Grilled German Sausage", jp: "ドイツソーセージ焼き", price: 75000, image: "./assets/dishes/xuc-xich-duc-nuong.jpg" }
+      ]
+    },
+    {
+      id: "cat-hotpot-izakaya",
+      tab: "hotpot-izakaya",
+      title: { vi: "Món Lẩu & Món Nhậu Kiểu Nhật", jp: "鍋料理・和風おつまみ", en: "Japanese Hotpot & Izakaya Dishes" },
+      sub: {
+        vi: "Lẩu cá hồi, lẩu bò, lẩu hải sản & các món nhậu chuẩn vị Izakaya",
+        jp: "熱々の鍋料理と特製うなぎ蒲焼き・牡蠣チーズ焼きなど",
+        en: "Warm Japanese hotpots and classic Izakaya drinking snacks"
+      },
+      cols: 3,
+      items: [
+        {
+          id: "j110",
+          code: "110",
+          vi: "Lẩu Cá Hồi",
+          en: "Salmon Hotpot",
+          jp: "サーモン鍋",
+          desc: { vi: "Cá hồi sashimi, đầu cá hồi, rau, đậu hũ, bún", jp: "サーモン刺身・鮭の頭・野菜・豆腐・春雨", en: "Salmon sashimi, salmon head, vegetables, tofu, vermicelli" },
+          price: 450000,
+          image: "./assets/dishes/lau-ca-hoi.jpg"
+        },
+        {
+          id: "j111",
+          code: "111",
+          vi: "Lẩu Bò",
+          en: "Beef Hotpot",
+          jp: "牛鍋",
+          desc: { vi: "Thịt bò, xương bò, mì udon, rau, nước lẩu", jp: "牛肉・牛骨・うどん・野菜・鍋スープ", en: "Beef, beef bones, udon noodles, vegetables, hotpot broth" },
+          price: 350000,
+          image: "./assets/dishes/lau-bo.jpg"
+        },
+        {
+          id: "j112",
+          code: "112",
+          vi: "Lẩu Hải Sản",
+          en: "Seafood Hotpot",
+          jp: "海鮮鍋",
+          desc: { vi: "Cá hồi, mực, tôm, rau, cá viên", jp: "サーモン・イカ・エビ・野菜・つみれ", en: "Salmon, squid, shrimp, vegetables, fish balls" },
+          price: 390000,
+          image: "./assets/dishes/lau-hai-san.jpg"
+        },
+        { id: "j115", code: "115", vi: "Lươn Nướng (Kabayaki)", en: "Grilled Eel Kabayaki", jp: "うなぎの蒲焼", price: 190000, image: "./assets/dishes/luon-nuong.jpg" },
+        { id: "j116", code: "116", vi: "Cá Thu Đao Nhật Nướng", en: "Grilled Salted Pacific Saury", jp: "サンマ塩焼き", price: 95000, image: "./assets/dishes/ca-thu-dao-nuong.jpg" },
+        { id: "j117", code: "117", badge: "BEST SELLER", badgeType: "bestseller", vi: "Lườn Ngỗng Nướng", en: "Grilled Goose Breast", jp: "ガチョウ胸肉のグリル", price: 120000, image: "./assets/dishes/luon-ngong-nuong.jpg" },
+        { id: "j118", code: "118", vi: "Đầu Cá Hồi Nướng", en: "Grilled Salmon Head", jp: "鮭の兜焼き", price: 90000, image: "./assets/dishes/dau-ca-hoi-nuong.jpg" },
+        { id: "j119", code: "119", vi: "Hàu Nướng Phô Mai (2pcs)", en: "Grilled Oysters with Cheese", jp: "牡蠣のチーズ焼き 2個", price: 90000, image: "./assets/dishes/hau-nuong-pho-mai.jpg" }
+      ],
+      compactItems: [
+        { id: "j113a", code: "Lẩu+", vi: "Lá Rong Biển (Ăn kèm lẩu)", en: "Seaweed Sheet", jp: "焼き海苔", price: 20000, image: "./assets/dishes/la-rong-bien.jpg" },
+        { id: "j113b", code: "Lẩu+", vi: "Kim Chi (Ăn kèm lẩu)", en: "Kimchi", jp: "キムチ", price: 25000, image: "./assets/dishes/kim-chi-lau.jpg" },
+        { id: "j113c", code: "Lẩu+", vi: "Rau Cải (Ăn kèm lẩu)", en: "Mustard Greens", jp: "からし菜", price: 20000, image: "./assets/dishes/rau-cai.jpg" }
+      ]
+    },
+    {
+      id: "cat-salad-dessert",
+      tab: "salad-dessert",
+      title: { vi: "Salad Tươi & Món Tráng Miệng", jp: "サラダ・デザート", en: "Salads & Desserts" },
+      sub: {
+        vi: "Salad thanh mát khai vị & kem chiên, trái cây tráng miệng",
+        jp: "新鮮な魚介サラダと揚げアイスクリーム・フルーツ",
+        en: "Crisp Japanese salads and warm fried ice cream desserts"
+      },
+      cols: 4,
+      items: [
+        { id: "j135", code: "135", vi: "Salad Da Cá Chiên Giòn", en: "Crispy Fish Skin Salad", jp: "魚皮のパリパリ揚げサラダ", price: 120000, image: "./assets/dishes/salad-da-ca.jpg" },
+        { id: "j136", code: "136", vi: "Salad Gà Sốt Teriyaki", en: "Teriyaki Chicken Salad", jp: "照り焼きチキンサラダ", price: 99000, image: "./assets/dishes/salad-ga-teriyaki.jpg" },
+        { id: "j137", code: "137", vi: "Salad Trộn Cá Ngừ", en: "Tuna Salad", jp: "ツナサラダ", price: 110000, image: "./assets/dishes/salad-ca-ngu.jpg" },
+        { id: "j138", code: "138", vi: "Salad Trộn Cá Hồi", en: "Salmon Salad", jp: "サーモンサラダ", price: 120000, image: "./assets/dishes/salad-ca-hoi.jpg" },
+        { id: "j150", code: "150", vi: "Kem Chiên", en: "Fried Ice Cream", jp: "揚げアイスクリーム", price: 39000, image: "./assets/dishes/kem-chien.jpg" },
+        { id: "j151", code: "151", vi: "Chuối Chiên", en: "Fried Bananas", jp: "揚げバナナ", price: 35000, image: "./assets/dishes/chuoi-chien.jpg" },
+        { id: "j152", code: "152", vi: "Dứa Chiên", en: "Fried Pineapple", jp: "揚げパイナップル", price: 35000, image: "./assets/dishes/dua-chien.jpg" },
+        { id: "j153", code: "153", vi: "Trái Cây", en: "Fresh Fruit Platter", jp: "フルーツ盛り合わせ", price: 79000, image: "./assets/dishes/trai-cay.jpg" }
+      ]
+    }
+  ];
+
+  const ORIGINAL_PAGES = [
+    { src: "./assets/menu-pages/page-01-khai-vi.jpg", label: "01 · Khai Vị (Appetizers)" },
+    { src: "./assets/menu-pages/page-02-sashimi-1.jpg", label: "02 · Sashimi 6pcs (Phần 1)" },
+    { src: "./assets/menu-pages/page-03-sashimi-2.jpg", label: "03 · Sashimi 6pcs (Phần 2)" },
+    { src: "./assets/menu-pages/page-04-set-sashimi-1.jpg", label: "04 · Set Sashimi (Phần 1)" },
+    { src: "./assets/menu-pages/page-05-set-sashimi-2.jpg", label: "05 · Set Sashimi (Phần 2)" },
+    { src: "./assets/menu-pages/page-06-combo-sushi.jpg", label: "06 · Combo Sushi" },
+    { src: "./assets/menu-pages/page-07-japa-bowl.jpg", label: "07 · Japa Bowl" },
+    { src: "./assets/menu-pages/page-08-cuon-inside.jpg", label: "08 · Cuộn Inside" },
+    { src: "./assets/menu-pages/page-09-gunkan.jpg", label: "09 · Gunkan" },
+    { src: "./assets/menu-pages/page-10-nigiri.jpg", label: "10 · Nigiri" },
+    { src: "./assets/menu-pages/page-11-maki.jpg", label: "11 · Maki & Tempura" },
+    { src: "./assets/menu-pages/page-12-wagyu.jpg", label: "12 · Top Blade Wagyu A5" },
+    { src: "./assets/menu-pages/page-13-combo-nuong.jpg", label: "13 · Combo Nướng" },
+    { src: "./assets/menu-pages/page-14-steak-seafood.jpg", label: "14 · Steak & Hải Sản Nướng" },
+    { src: "./assets/menu-pages/page-15-lau.jpg", label: "15 · Món Lẩu (Hotpot)" },
+    { src: "./assets/menu-pages/page-16-mon-nhau.jpg", label: "16 · Món Nhậu Kiểu Nhật" },
+    { src: "./assets/menu-pages/page-17-xien-nuong.jpg", label: "17 · Xiên Nướng" },
+    { src: "./assets/menu-pages/page-18-salad.jpg", label: "18 · Salad" },
+    { src: "./assets/menu-pages/page-19-noodles-rice.jpg", label: "19 · Mỳ & Cơm Nhật" },
+    { src: "./assets/menu-pages/page-20-dessert.jpg", label: "20 · Món Tráng Miệng" }
+  ];
+
+  // =========================================================================
+  // STATE
+  // =========================================================================
+  let currentLang = "vi";
+  let activeCategory = "all";
+  let searchQuery = "";
+  let lightboxIndex = 0;
+  let diningMode = "dinein";
+  let currentOrderCode = generateOrderCode();
+  const tray = new Map(); // id -> { id, code, name, price, qty }
+
+  // DOM refs
+  const menuContainer = document.getElementById("menuContainer");
+  const searchInput = document.getElementById("menuSearchInput");
+  const originalPagesGrid = document.getElementById("originalPagesGrid");
+  const trayToggleBtn = document.getElementById("trayToggleBtn");
+  const trayCountBadge = document.getElementById("trayCountBadge");
+  const trayTotalBadge = document.getElementById("trayTotalBadge");
+  const trayDrawer = document.getElementById("trayDrawer");
+  const trayItemsList = document.getElementById("trayItemsList");
+  const trayPanelTotal = document.getElementById("trayPanelTotal");
+  const trayCopyBtn = document.getElementById("trayCopyBtn");
+  const orderTableOrAddr = document.getElementById("orderTableOrAddr");
+  const orderCustomerName = document.getElementById("orderCustomerName");
+  const orderCustomerPhone = document.getElementById("orderCustomerPhone");
+  const orderNoteInput = document.getElementById("orderNoteInput");
+
+  // Payment modal refs
+  const paymentModal = document.getElementById("paymentModal");
+  const qrDisplayFrame = document.getElementById("qrDisplayFrame");
+  const qrStatusNote = document.getElementById("qrStatusNote");
+  const payAmountDisplay = document.getElementById("payAmountDisplay");
+  const cashAmountDisplay = document.getElementById("cashAmountDisplay");
+  const payOrderCode = document.getElementById("payOrderCode");
+  const payModeDisplay = document.getElementById("payModeDisplay");
+  const payItemsSummary = document.getElementById("payItemsSummary");
+  const bankNameDisplay = document.getElementById("bankNameDisplay");
+  const bankAccountDisplay = document.getElementById("bankAccountDisplay");
+  const bankOwnerDisplay = document.getElementById("bankOwnerDisplay");
+  const transferNoteDisplay = document.getElementById("transferNoteDisplay");
+
+  // Reservation refs
+  const resForm = document.getElementById("reservationForm");
+  const resDateInput = document.getElementById("resDate");
+  const resGuestsInput = document.getElementById("resGuests");
+  const resIncludeCartWrap = document.getElementById("resIncludeCartWrap");
+  const resIncludeCart = document.getElementById("resIncludeCart");
+  const resIncludeCartLabel = document.getElementById("resIncludeCartLabel");
+  const resResultBox = document.getElementById("resResultBox");
+  const resPreviewText = document.getElementById("resPreviewText");
+  const resOpenZaloBtn = document.getElementById("resOpenZaloBtn");
+  const directZaloLink = document.getElementById("directZaloLink");
+  const resZaloDisplay = document.getElementById("resZaloDisplay");
+
+  // Lightbox refs
+  const lightbox = document.getElementById("menuLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCounter = document.getElementById("lightboxCounter");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxThumbs = document.getElementById("lightboxThumbs");
+  const toastEl = document.getElementById("toastEl");
+
+  // =========================================================================
+  // HELPERS
+  // =========================================================================
+  const formatVnd = (n) => Number(n || 0).toLocaleString("en-US") + "đ";
+  const t = (key) => (UI_TEXT[currentLang] && UI_TEXT[currentLang][key]) || UI_TEXT.vi[key] || key;
+
+  function escapeAttr(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function generateOrderCode() {
+    const num = Math.floor(1000 + Math.random() * 9000);
+    return `JAPA-${num}`;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  async function copyText(text, successMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      if (successMsg) showToast(successMsg);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function getZaloDigits() {
+    return (restaurantConfig.zaloPhone || "0357752290").replace(/\D/g, "") || "0357752290";
+  }
+
+  function getZaloUrl() {
+    return `https://zalo.me/${getZaloDigits()}`;
+  }
+
+  function syncZaloLinks() {
+    const url = getZaloUrl();
+    const raw = restaurantConfig.zaloPhone || "0357 752 290";
+    if (directZaloLink) directZaloLink.href = url;
+    if (resOpenZaloBtn) resOpenZaloBtn.href = url;
+    if (resZaloDisplay) resZaloDisplay.textContent = raw;
+  }
+
+  function dishName(item) {
+    if (currentLang === "jp") return item.jp || item.vi;
+    if (currentLang === "en") return item.en || item.vi;
+    return item.vi;
+  }
+
+  function dishSecondary(item) {
+    if (currentLang === "jp") return item.vi;
+    if (currentLang === "en") return item.jp || item.vi;
+    return `${item.en}${item.jp ? " · " + item.jp : ""}`;
+  }
+
+  function matchesSearch(item) {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.trim().toLowerCase();
+    const fields = [
+      item.code,
+      item.vi,
+      item.en,
+      item.jp,
+      item.desc && item.desc.vi,
+      item.desc && item.desc.en,
+      item.desc && item.desc.jp
+    ];
+    return fields.some((f) => (f || "").toLowerCase().includes(q));
+  }
+
+  function applyStaticI18n() {
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      el.textContent = t(key);
+    });
+    if (searchInput) {
+      searchInput.placeholder = t("search_placeholder");
+    }
+    const allCount = MENU_GROUPS.reduce(
+      (sum, g) => sum + g.items.length + (g.compactItems ? g.compactItems.length : 0),
+      0
+    );
+    const allTab = document.querySelector('.cat-tab[data-category="all"]');
+    if (allTab) {
+      allTab.textContent = `${t("tab_all")} (${allCount})`;
+    }
+  }
+
+  // =========================================================================
+  // RENDER MENU
+  // =========================================================================
+  function renderCard(item) {
+    const qtyInCart = tray.get(item.id)?.qty || 0;
+    const badgeHtml =
+      item.badge === "PREMIUM"
+        ? `<span class="dish-badge dish-badge-premium">PREMIUM</span>`
+        : item.badge === "BEST SELLER"
+        ? `<span class="dish-badge dish-badge-bestseller">BEST SELLER</span>`
+        : "";
+    const descHtml =
+      item.desc && (item.desc[currentLang] || item.desc.vi)
+        ? `<p class="dish-desc">${escapeHtml(item.desc[currentLang] || item.desc.vi)}</p>`
+        : `<p class="dish-desc">${escapeHtml(dishSecondary(item))}</p>`;
+
+    return `
+      <article class="dish-card">
+        <div class="dish-media">
+          <img src="${item.image}" alt="${escapeAttr(item.vi)}" loading="lazy" />
+          ${badgeHtml}
+        </div>
+        <div class="dish-body">
+          <div class="dish-jp">${escapeHtml(item.jp || "")}</div>
+          <h4 class="dish-title">${escapeHtml(item.code)}. ${escapeHtml(dishName(item))}</h4>
+          ${descHtml}
+          <div class="dish-footer">
+            <div>
+              <span class="dish-price">${formatVnd(item.price)}</span>
+            </div>
+            <button
+              type="button"
+              class="btn-add ${qtyInCart > 0 ? "in-cart" : ""}"
+              data-add-id="${item.id}"
+              data-add-code="${escapeAttr(item.code)}"
+              data-add-name="${escapeAttr(item.code + ". " + dishName(item))}"
+              data-add-price="${item.price}"
+            >
+              ${qtyInCart > 0 ? `${t("add_btn")} (${qtyInCart})` : t("add_btn")}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderCompactRow(item) {
+    const qtyInCart = tray.get(item.id)?.qty || 0;
+    const thumbHtml = item.image
+      ? `<div class="compact-thumb"><img src="${item.image}" alt="${escapeAttr(item.vi)}" loading="lazy" /></div>`
+      : `<div class="compact-thumb" style="display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:800;font-size:0.85rem">#${escapeHtml(item.code)}</div>`;
+
+    return `
+      <div class="compact-row">
+        <div class="compact-left">
+          ${thumbHtml}
+          <div class="compact-info">
+            <div class="dish-jp">${escapeHtml(item.jp || "")}</div>
+            <h4>${escapeHtml(item.code)}. ${escapeHtml(dishName(item))}</h4>
+            <div class="compact-sub">${escapeHtml(dishSecondary(item))}</div>
+          </div>
+        </div>
+        <div class="compact-action">
+          <span class="compact-price">${formatVnd(item.price)}</span>
+          <button
+            type="button"
+            class="btn-add ${qtyInCart > 0 ? "in-cart" : ""}"
+            data-add-id="${item.id}"
+            data-add-code="${escapeAttr(item.code)}"
+            data-add-name="${escapeAttr(item.code + ". " + dishName(item))}"
+            data-add-price="${item.price}"
+          >
+            ${qtyInCart > 0 ? `${t("add_btn")} (${qtyInCart})` : t("add_btn")}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMenu() {
+    const sections = [];
+
+    MENU_GROUPS.forEach((group) => {
+      if (activeCategory !== "all" && activeCategory !== group.tab) return;
+
+      const visibleCards = group.items.filter(matchesSearch);
+      const visibleCompact = (group.compactItems || []).filter(matchesSearch);
+      if (!visibleCards.length && !visibleCompact.length) return;
+
+      const bannerHtml =
+        group.banner && !searchQuery.trim()
+          ? `
+            <div class="group-banner">
+              <img src="${group.banner.image}" alt="${escapeAttr(group.banner.strong)}" loading="lazy" />
+              <div class="group-banner-caption">
+                <strong>${escapeHtml(group.banner.strong)}</strong>
+                <span>${escapeHtml(group.banner.text)}</span>
+              </div>
+            </div>
+          `
+          : "";
+
+      const gridClass = group.cols === 2 ? "dish-grid-2" : "dish-grid-3";
+      const cardsHtml = visibleCards.length ? `<div class="${gridClass}">${visibleCards.map(renderCard).join("")}</div>` : "";
+      const compactHtml = visibleCompact.length
+        ? `<div class="compact-grid">${visibleCompact.map(renderCompactRow).join("")}</div>`
+        : "";
+
+      sections.push(`
+        <section class="menu-group" id="${group.id}">
+          <div class="menu-group-header">
+            <div>
+              <h3 class="menu-group-title">
+                ${escapeHtml(group.title[currentLang] || group.title.vi)}
+                <span class="menu-group-jp">${escapeHtml(group.title.jp)}</span>
+              </h3>
+              <p class="menu-group-sub">${escapeHtml(group.sub[currentLang] || group.sub.vi)}</p>
+            </div>
+          </div>
+          ${bannerHtml}
+          ${cardsHtml}
+          ${compactHtml}
+        </section>
+      `);
+    });
+
+    const html = sections.join("");
+    menuContainer.innerHTML = html || `<div class="empty-state">${t("empty_search")}</div>`;
+  }
+
+  // =========================================================================
+  // CART / TRAY LOGIC
+  // =========================================================================
+  function getCartSummary() {
+    let totalCount = 0;
+    let totalPrice = 0;
+    tray.forEach((entry) => {
+      totalCount += entry.qty;
+      totalPrice += entry.price * entry.qty;
+    });
+    return { totalCount, totalPrice };
+  }
+
+  function renderTray() {
+    const { totalCount, totalPrice } = getCartSummary();
+
+    trayCountBadge.textContent = String(totalCount);
+    trayTotalBadge.textContent = formatVnd(totalPrice);
+    trayPanelTotal.textContent = formatVnd(totalPrice);
+    trayToggleBtn.classList.toggle("hidden", totalCount === 0);
+
+    // Sync reservation pre-order checkbox
+    if (resIncludeCartWrap) {
+      resIncludeCartWrap.classList.toggle("hidden", totalCount === 0);
+      if (totalCount > 0 && resIncludeCartLabel) {
+        resIncludeCartLabel.textContent = `Đính kèm ${totalCount} món đang chọn (${formatVnd(totalPrice)}) để quán chuẩn bị trước`;
+      }
+    }
+
+    if (totalCount === 0) {
+      trayItemsList.innerHTML = `<div class="empty-state">${t("tray_sub")}</div>`;
+      return;
+    }
+
+    trayItemsList.innerHTML = Array.from(tray.values())
+      .map(
+        (entry) => `
+      <div class="tray-item-row">
+        <div>
+          <div class="tray-item-name">${escapeHtml(entry.name)}</div>
+          <div class="tray-item-price">${formatVnd(entry.price)} × ${entry.qty} = ${formatVnd(entry.price * entry.qty)}</div>
+        </div>
+        <div class="tray-qty">
+          <button type="button" class="qty-btn" data-qty-delta="-1" data-qty-id="${entry.id}">−</button>
+          <span>${entry.qty}</span>
+          <button type="button" class="qty-btn" data-qty-delta="1" data-qty-id="${entry.id}">+</button>
+        </div>
+      </div>
+    `
+      )
+      .join("");
+  }
+
+  function addToTray(id, code, name, price) {
+    const existing = tray.get(id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      tray.set(id, { id, code, name, price: Number(price), qty: 1 });
+    }
+    renderTray();
+    renderMenu();
+    showToast(`Đã thêm: ${name}`);
+  }
+
+  function openTray() {
+    trayDrawer.classList.add("open");
+    trayDrawer.setAttribute("aria-hidden", "false");
+  }
+
+  function closeTray() {
+    trayDrawer.classList.remove("open");
+    trayDrawer.setAttribute("aria-hidden", "true");
+  }
+
+  function getDiningModeLabel() {
+    const extra = (orderTableOrAddr.value || "").trim();
+    if (diningMode === "takeaway") return "Mang về (Takeaway)" + (extra ? ` — ${extra}` : "");
+    if (diningMode === "delivery") return "Giao tận nơi" + (extra ? ` — ${extra}` : "");
+    return "Dùng tại bàn" + (extra ? ` — ${extra}` : "");
+  }
+
+  function buildOrderMessage(isPaid = false) {
+    const { totalPrice } = getCartSummary();
+    const lines = [
+      isPaid ? "XÁC NHẬN CHUYỂN KHOẢN — JAPA RESTAURANT" : "ĐƠN GỌI MÓN — JAPA RESTAURANT ĐÀ NẴNG",
+      `- Mã đơn: ${currentOrderCode}`,
+      `- Hình thức: ${getDiningModeLabel()}`
+    ];
+    if (orderCustomerName.value.trim()) lines.push(`- Khách hàng: ${orderCustomerName.value.trim()}`);
+    if (orderCustomerPhone.value.trim()) lines.push(`- SĐT: ${orderCustomerPhone.value.trim()}`);
+    if (orderNoteInput.value.trim()) lines.push(`- Ghi chú: ${orderNoteInput.value.trim()}`);
+
+    if (tray.size > 0) {
+      lines.push("- Danh sách món:");
+      tray.forEach((entry) => {
+        lines.push(`  + ${entry.name} x${entry.qty} (${formatVnd(entry.price * entry.qty)})`);
+      });
+      lines.push(`- Tổng cộng: ${formatVnd(totalPrice)}`);
+    } else {
+      lines.push("- (Quét QR thanh toán trực tiếp tại quán)");
+    }
+
+    if (isPaid) {
+      lines.push("- Trạng thái: Đã chuyển khoản qua QR, nhờ nhà hàng kiểm tra giúp.");
+    }
+    return lines.join("\n");
+  }
+
+  // =========================================================================
+  // QR CODE RENDERING & PAYMENT MODAL
+  // =========================================================================
+  function getVietQrUrl(amount, addInfo) {
+    const bank = encodeURIComponent(restaurantConfig.bankId.trim());
+    const acc = encodeURIComponent(restaurantConfig.accountNo.trim());
+    const accName = encodeURIComponent((restaurantConfig.accountName || "JAPA RESTAURANT").trim());
+    const info = encodeURIComponent(addInfo);
+    const amtParam = amount > 0 ? `amount=${Math.round(amount)}&` : "";
+    return `https://img.vietqr.io/image/${bank}-${acc}-compact2.png?${amtParam}addInfo=${info}&accountName=${accName}`;
+  }
+
+  function buildFallbackQrSvg(labelText) {
+    // Decorative fallback badge when both VietQR and internet QR service are unavailable
+    return `
+      <div style="text-align:center;padding:12px;">
+        <svg viewBox="0 0 100 100" width="150" height="150" style="margin:0 auto 8px;display:block">
+          <rect width="100" height="100" fill="#fff"/>
+          <rect x="6" y="6" width="28" height="28" fill="none" stroke="#111" stroke-width="5"/>
+          <rect x="14" y="14" width="12" height="12" fill="#111"/>
+          <rect x="66" y="6" width="28" height="28" fill="none" stroke="#111" stroke-width="5"/>
+          <rect x="74" y="14" width="12" height="12" fill="#111"/>
+          <rect x="6" y="66" width="28" height="28" fill="none" stroke="#111" stroke-width="5"/>
+          <rect x="14" y="74" width="12" height="12" fill="#111"/>
+          <rect x="42" y="10" width="8" height="8" fill="#c8372d"/>
+          <rect x="42" y="24" width="16" height="8" fill="#111"/>
+          <rect x="42" y="42" width="16" height="16" fill="#c8372d"/>
+          <rect x="66" y="44" width="24" height="8" fill="#111"/>
+          <rect x="44" y="66" width="10" height="24" fill="#111"/>
+          <rect x="64" y="66" width="28" height="10" fill="#111"/>
+          <rect x="74" y="82" width="18" height="12" fill="#111"/>
+        </svg>
+        <div style="font-size:11px;font-weight:700;color:#111">${escapeHtml(labelText)}</div>
+      </div>
+    `;
+  }
+
+  function renderPaymentModal() {
+    const { totalPrice } = getCartSummary();
+    const transferNote = currentOrderCode.replace("-", "");
+
+    payAmountDisplay.textContent = formatVnd(totalPrice);
+    cashAmountDisplay.textContent = formatVnd(totalPrice);
+    payOrderCode.textContent = `#${currentOrderCode}`;
+    payModeDisplay.textContent = getDiningModeLabel();
+    transferNoteDisplay.textContent = transferNote;
+
+    if (tray.size === 0) {
+      payItemsSummary.innerHTML = `<span>Chưa chọn món — dùng để quét QR thanh toán trực tiếp tại quán.</span>`;
+    } else {
+      payItemsSummary.innerHTML = Array.from(tray.values())
+        .map((e) => `<div>• ${escapeHtml(e.name)} × ${e.qty} — <strong>${formatVnd(e.price * e.qty)}</strong></div>`)
+        .join("");
+    }
+
+    const hasCustomImg = Boolean(restaurantConfig.customQrDataUrl && restaurantConfig.customQrDataUrl.trim());
+    const hasVietQr = Boolean(restaurantConfig.bankId && restaurantConfig.accountNo);
+
+    if (hasVietQr) {
+      const bankLabel = BANK_LABELS[restaurantConfig.bankId] || restaurantConfig.bankId;
+      bankNameDisplay.textContent = bankLabel;
+      bankAccountDisplay.textContent = restaurantConfig.accountNo;
+      bankOwnerDisplay.textContent = restaurantConfig.accountName || "JAPA RESTAURANT";
+    } else {
+      bankNameDisplay.textContent = "Thanh toán tại quầy / Zalo";
+      bankAccountDisplay.textContent = restaurantConfig.zaloPhone || "0357752290";
+      bankOwnerDisplay.textContent = restaurantConfig.accountName || "JAPA RESTAURANT";
+    }
+
+    if (hasCustomImg) {
+      qrDisplayFrame.innerHTML = `<img src="${escapeAttr(restaurantConfig.customQrDataUrl)}" alt="Mã QR thanh toán JAPA Restaurant" />`;
+      qrStatusNote.textContent = "Quét mã QR để thanh toán đúng số tiền và ghi chú mã đơn.";
+    } else if (hasVietQr) {
+      const url = getVietQrUrl(totalPrice, transferNote);
+      qrDisplayFrame.innerHTML = `<img id="vietQrImg" src="${url}" alt="VietQR Techcombank CONG TY TNHH JAPA HOLDINGS" />`;
+      const img = document.getElementById("vietQrImg");
+      if (img) {
+        img.onerror = () => {
+          if (restaurantConfig.fallbackQrImage) {
+            qrDisplayFrame.innerHTML = `<img src="${escapeAttr(restaurantConfig.fallbackQrImage)}" alt="QR Techcombank JAPA Holdings" />`;
+          } else {
+            qrDisplayFrame.innerHTML = buildFallbackQrSvg(`VietQR: ${restaurantConfig.bankId} - ${restaurantConfig.accountNo}`);
+          }
+        };
+      }
+      qrStatusNote.textContent = "VietQR Techcombank tự động điền đúng số tiền & mã đơn hàng.";
+    } else {
+      const zaloQrData = encodeURIComponent(getZaloUrl());
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${zaloQrData}`;
+      qrDisplayFrame.innerHTML = `<img id="fallbackQrImg" src="${qrApi}" alt="QR Zalo JAPA Restaurant" />`;
+      const img = document.getElementById("fallbackQrImg");
+      if (img) {
+        img.onerror = () => {
+          qrDisplayFrame.innerHTML = buildFallbackQrSvg(`JAPA Zalo: ${getZaloDigits()}`);
+        };
+      }
+      qrStatusNote.textContent = "Quét mã để nhắn Zalo nhà hàng (0357 752 290) nhận QR chuyển khoản chính thức hoặc thanh toán tại quầy.";
+    }
+  }
+
+  function openPaymentModal() {
+    currentOrderCode = generateOrderCode();
+    renderPaymentModal();
+    closeTray();
+    paymentModal.classList.add("open");
+    paymentModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closePaymentModal() {
+    paymentModal.classList.remove("open");
+    paymentModal.setAttribute("aria-hidden", "true");
+  }
+
+  // =========================================================================
+  // ZALO RESERVATION LOGIC
+  // =========================================================================
+  function initReservationDefaults() {
+    if (resDateInput && !resDateInput.value) {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+      resDateInput.value = `${yyyy}-${mm}-${dd}`;
+      resDateInput.min = `${yyyy}-${mm}-${dd}`;
+    }
+  }
+
+  function formatDateDisplay(isoDate) {
+    if (!isoDate || !isoDate.includes("-")) return isoDate || "";
+    const [y, m, d] = isoDate.split("-");
+    return `${d}/${m}/${y}`;
+  }
+
+  function buildReservationMessage() {
+    const name = document.getElementById("resName").value.trim();
+    const phone = document.getElementById("resPhone").value.trim();
+    const date = formatDateDisplay(document.getElementById("resDate").value);
+    const time = document.getElementById("resTime").value;
+    const guests = document.getElementById("resGuests").value;
+    const area = document.getElementById("resArea").value;
+    const note = document.getElementById("resNote").value.trim();
+
+    const lines = [
+      "ĐẶT BÀN — JAPA RESTAURANT ĐÀ NẴNG",
+      `- Khách hàng: ${name}`,
+      `- SĐT: ${phone}`,
+      `- Thời gian: ${time} — Ngày ${date}`,
+      `- Số khách: ${guests} người`,
+      `- Khu vực: ${area}`
+    ];
+
+    if (note) {
+      lines.push(`- Ghi chú: ${note}`);
+    }
+
+    if (tray.size > 0 && resIncludeCart && resIncludeCart.checked) {
+      const { totalPrice } = getCartSummary();
+      lines.push("- Món đặt trước:");
+      tray.forEach((entry) => {
+        lines.push(`  + ${entry.name} x${entry.qty} (${formatVnd(entry.price * entry.qty)})`);
+      });
+      lines.push(`- Tạm tính món: ${formatVnd(totalPrice)}`);
+    }
+
+    lines.push("Nhờ nhà hàng xác nhận giúp mình.");
+    return lines.join("\n");
+  }
+
+  async function pushTextToZalo(text) {
+    await copyText(text);
+    const url = getZaloUrl();
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  // =========================================================================
+  // ORIGINAL MENU PAGES LIGHTBOX
+  // =========================================================================
+  function renderOriginalPagesStrip() {
+    originalPagesGrid.innerHTML = ORIGINAL_PAGES.map(
+      (page, idx) => `
+      <button type="button" class="page-thumb-btn" data-page-idx="${idx}">
+        <img src="${page.src}" alt="${escapeAttr(page.label)}" loading="lazy" />
+        <span class="page-thumb-label">${escapeHtml(page.label)}</span>
+      </button>
+    `
+    ).join("");
+
+    lightboxThumbs.innerHTML = ORIGINAL_PAGES.map(
+      (page, idx) => `
+      <button type="button" class="lightbox-thumb" data-lb-idx="${idx}" aria-label="${escapeAttr(page.label)}">
+        <img src="${page.src}" alt="${escapeAttr(page.label)}" />
+      </button>
+    `
+    ).join("");
+  }
+
+  function openLightbox(idx = 0) {
+    lightboxIndex = (idx + ORIGINAL_PAGES.length) % ORIGINAL_PAGES.length;
+    updateLightbox();
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function updateLightbox() {
+    const page = ORIGINAL_PAGES[lightboxIndex];
+    lightboxImg.src = page.src;
+    lightboxImg.alt = page.label;
+    lightboxCounter.textContent = `${lightboxIndex + 1} / ${ORIGINAL_PAGES.length}`;
+    lightboxCaption.textContent = page.label;
+    lightboxThumbs.querySelectorAll(".lightbox-thumb").forEach((el, i) => {
+      el.classList.toggle("active", i === lightboxIndex);
+      if (i === lightboxIndex) {
+        el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    });
+  }
+
+  // =========================================================================
+  // EVENT LISTENERS
+  // =========================================================================
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentLang = btn.dataset.lang;
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      applyStaticI18n();
+      renderMenu();
+    });
+  });
+
+  document.querySelectorAll(".cat-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activeCategory = tab.dataset.category;
+      document.querySelectorAll(".cat-tab").forEach((b) => b.classList.toggle("active", b === tab));
+      renderMenu();
+      const menuEl = document.getElementById("menu");
+      if (menuEl) {
+        const y = menuEl.getBoundingClientRect().top + window.scrollY - 68;
+        if (window.scrollY > y) {
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+      }
+    });
+  });
+
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderMenu();
+  });
+
+  menuContainer.addEventListener("click", (e) => {
+    const addBtn = e.target.closest("[data-add-id]");
+    if (!addBtn) return;
+    addToTray(addBtn.dataset.addId, addBtn.dataset.addCode, addBtn.dataset.addName, addBtn.dataset.addPrice);
+  });
+
+  // Tray & Checkout events
+  trayToggleBtn.addEventListener("click", openTray);
+  document.getElementById("trayCloseBtn").addEventListener("click", closeTray);
+  document.getElementById("trayBackdrop").addEventListener("click", closeTray);
+
+  document.getElementById("trayClearBtn").addEventListener("click", () => {
+    tray.clear();
+    renderTray();
+    renderMenu();
+    closeTray();
+  });
+
+  trayItemsList.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-qty-id]");
+    if (!btn) return;
+    const entry = tray.get(btn.dataset.qtyId);
+    if (!entry) return;
+    entry.qty += Number(btn.dataset.qtyDelta);
+    if (entry.qty <= 0) tray.delete(entry.id);
+    renderTray();
+    renderMenu();
+  });
+
+  document.querySelectorAll(".mode-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      diningMode = tab.dataset.mode;
+      document.querySelectorAll(".mode-tab").forEach((b) => b.classList.toggle("active", b === tab));
+      if (diningMode === "dinein") {
+        orderTableOrAddr.placeholder = "Số bàn (VD: Bàn 05) hoặc bỏ trống";
+      } else if (diningMode === "takeaway") {
+        orderTableOrAddr.placeholder = "Giờ dự kiến đến lấy món (VD: 18:30)";
+      } else {
+        orderTableOrAddr.placeholder = "Địa chỉ giao hàng tại Đà Nẵng";
+      }
+    });
+  });
+
+  trayCopyBtn.addEventListener("click", () => {
+    if (tray.size === 0) return;
+    copyText(buildOrderMessage(false), "Đã sao chép chi tiết đơn hàng!");
+  });
+
+  document.getElementById("traySendZaloBtn").addEventListener("click", () => {
+    if (tray.size === 0) return;
+    const msg = buildOrderMessage(false);
+    pushTextToZalo(msg);
+    showToast("Đã sao chép đơn & mở Zalo JAPA!");
+  });
+
+  document.getElementById("trayPayQrBtn").addEventListener("click", openPaymentModal);
+  document.getElementById("openQrQuickBtn").addEventListener("click", openPaymentModal);
+
+  // Payment modal events
+  document.getElementById("paymentCloseBtn").addEventListener("click", closePaymentModal);
+  document.getElementById("paymentBackdrop").addEventListener("click", closePaymentModal);
+
+  document.querySelectorAll(".pay-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const method = tab.dataset.payMethod;
+      document.querySelectorAll(".pay-tab").forEach((tEl) => tEl.classList.toggle("active", tEl === tab));
+      document.getElementById("paymentQrPane").classList.toggle("hidden", method !== "qr");
+      document.getElementById("paymentCashPane").classList.toggle("hidden", method !== "cash");
+    });
+  });
+
+  document.getElementById("copyStkBtn").addEventListener("click", () => {
+    copyText(bankAccountDisplay.textContent, "Đã sao chép số tài khoản!");
+  });
+
+  document.getElementById("copyNoteBtn").addEventListener("click", () => {
+    copyText(transferNoteDisplay.textContent, "Đã sao chép nội dung chuyển khoản!");
+  });
+
+  document.getElementById("copyFullReceiptBtn").addEventListener("click", () => {
+    copyText(buildOrderMessage(false), "Đã sao chép chi tiết hóa đơn!");
+  });
+
+  document.getElementById("confirmPaidZaloBtn").addEventListener("click", () => {
+    const msg = buildOrderMessage(true);
+    pushTextToZalo(msg);
+    showToast("Đã sao chép bill chuyển khoản & mở Zalo nhà hàng!");
+  });
+
+  document.getElementById("sendCashOrderZaloBtn").addEventListener("click", () => {
+    const msg = buildOrderMessage(false);
+    pushTextToZalo(msg);
+    showToast("Đã sao chép order & mở Zalo nhà hàng!");
+  });
+
+  // Reservation form events
+  document.getElementById("guestMinus").addEventListener("click", () => {
+    const val = Math.max(1, Number(resGuestsInput.value || 1) - 1);
+    resGuestsInput.value = String(val);
+  });
+
+  document.getElementById("guestPlus").addEventListener("click", () => {
+    const val = Math.min(50, Number(resGuestsInput.value || 1) + 1);
+    resGuestsInput.value = String(val);
+  });
+
+  resForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = buildReservationMessage();
+    resPreviewText.textContent = msg;
+    resResultBox.classList.remove("hidden");
+    await pushTextToZalo(msg);
+    showToast("Đã sao chép thông tin đặt bàn & mở Zalo JAPA!");
+  });
+
+  document.getElementById("resCopyAgainBtn").addEventListener("click", () => {
+    copyText(resPreviewText.textContent, "Đã sao chép lại nội dung đặt bàn!");
+  });
+
+  // Lightbox events
+  originalPagesGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-page-idx]");
+    if (!btn) return;
+    openLightbox(Number(btn.dataset.pageIdx));
+  });
+
+  lightboxThumbs.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-lb-idx]");
+    if (!btn) return;
+    lightboxIndex = Number(btn.dataset.lbIdx);
+    updateLightbox();
+  });
+
+  document.getElementById("openOriginalMenuBtn").addEventListener("click", () => openLightbox(0));
+  document.getElementById("heroOriginalBtn").addEventListener("click", () => openLightbox(0));
+  document.getElementById("stripOpenAllBtn").addEventListener("click", () => openLightbox(0));
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  document.getElementById("lightboxBackdrop").addEventListener("click", closeLightbox);
+  document.getElementById("lightboxPrev").addEventListener("click", () => {
+    lightboxIndex = (lightboxIndex - 1 + ORIGINAL_PAGES.length) % ORIGINAL_PAGES.length;
+    updateLightbox();
+  });
+  document.getElementById("lightboxNext").addEventListener("click", () => {
+    lightboxIndex = (lightboxIndex + 1) % ORIGINAL_PAGES.length;
+    updateLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (paymentModal.classList.contains("open")) closePaymentModal();
+      else if (lightbox.classList.contains("open")) closeLightbox();
+      else if (trayDrawer.classList.contains("open")) closeTray();
+    }
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "ArrowLeft") {
+      lightboxIndex = (lightboxIndex - 1 + ORIGINAL_PAGES.length) % ORIGINAL_PAGES.length;
+      updateLightbox();
+    }
+    if (e.key === "ArrowRight") {
+      lightboxIndex = (lightboxIndex + 1) % ORIGINAL_PAGES.length;
+      updateLightbox();
+    }
+  });
+
+  // =========================================================================
+  // INITIAL RENDER
+  // =========================================================================
+  initReservationDefaults();
+  syncZaloLinks();
+  applyStaticI18n();
+  renderMenu();
+  renderOriginalPagesStrip();
+  renderTray();
+})();
