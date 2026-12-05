@@ -57,19 +57,7 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand-lockup" aria-label="JAPA Restaurant">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 44 44" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="22" cy="22" r="20.5" stroke="#d7b46a" stroke-width="1.2" />
-            <circle cx="22" cy="22" r="17" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" />
-            <circle cx="22" cy="14.5" r="4.2" fill="#b82921" />
-            <path d="M10.5 27.5 L18 18 L22 22.5 L26 18.5 L33.5 27.5" stroke="#f3ede0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M12 31.5 H32" stroke="#d7b46a" stroke-width="1" stroke-linecap="round" opacity="0.7" />
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">JAPA</span>
-          <span class="brand-sub">Japanese Kitchen · Da Nang</span>
-        </span>
+        <img src="./assets/logo-japa.png" alt="JAPA Restaurant" class="brand-logo-img" />
       </a>
 
       <nav class="header-actions" aria-label="Điều hướng chính">
@@ -78,6 +66,7 @@
           <button type="button" class="lang-btn" data-lang="jp">JP</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
+        <a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm" id="headerFanpageBtn">Fanpage</a>
         <button type="button" class="btn btn-text btn-sm" id="openOriginalMenuBtn" data-i18n="nav_original">Menu ảnh gốc</button>
         <a href="#reservation" class="btn btn-outline btn-sm" id="headerReserveBtn" data-i18n="nav_reserve">Đặt bàn</a>
         <a href="#menu" class="btn btn-primary btn-sm" id="headerMenuCta" data-i18n="nav_menu">Thực đơn</a>
@@ -108,7 +97,7 @@
           <div class="hero-ctas">
             <a href="#menu" class="btn btn-primary btn-lg" id="heroMenuBtn" data-i18n="hero_cta_menu">Xem thực đơn</a>
             <a href="#reservation" class="btn btn-zalo btn-lg" id="heroReserveBtn" data-i18n="hero_cta_reserve">Đặt bàn qua Zalo</a>
-            <button type="button" class="btn btn-outline btn-lg" id="heroOriginalBtn" data-i18n="hero_cta_pages">20 trang menu gốc</button>
+            <button type="button" class="btn btn-outline btn-lg" id="heroOriginalBtn" data-i18n="hero_cta_pages">24 trang menu gốc</button>
           </div>
 
           <div class="hero-facts">
@@ -124,19 +113,23 @@
               <span class="fact-label" data-i18n="fact_pay_lbl">Thanh toán</span>
               <strong class="fact-val" data-i18n="fact_pay_val">QR tại bàn &amp; Quầy</strong>
             </div>
+            <div class="fact-item">
+              <span class="fact-label">Fanpage</span>
+              <a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer" class="fact-val fact-link">Facebook JAPA</a>
+            </div>
           </div>
         </div>
 
         <!-- Editorial Food Collage -->
         <div class="hero-gallery" aria-label="Món đặc trưng JAPA Restaurant">
-          <a href="#cat-sashimi" class="gallery-main">
-            <img src="./assets/dishes/set-sashimi-dac-biet.jpg" alt="Set Sashimi Đặc Biệt - JAPA Restaurant Đà Nẵng" loading="eager" fetchpriority="high" width="770" height="871" />
+          <a href="#cat-sushi-rolls" class="gallery-main">
+            <img src="./assets/dishes/hero-sushi-garden.jpg" alt="Combo Sushi &amp; Sashimi JAPA Restaurant" loading="eager" fetchpriority="high" />
             <div class="gallery-caption">
               <div>
-                <span class="cap-jp" lang="ja">特選刺身盛り合わせ</span>
-                <strong>33. Set Sashimi Đặc Biệt</strong>
+                <span class="cap-jp" lang="ja">特選寿司コンボ</span>
+                <strong>Combo Sushi &amp; Sashimi</strong>
               </div>
-              <span class="cap-price">1,200,000đ</span>
+              <span class="cap-price">420,000đ</span>
             </div>
           </a>
           <div class="gallery-side">
@@ -150,14 +143,14 @@
                 <span class="cap-price">890,000đ</span>
               </div>
             </a>
-            <a href="#cat-sushi-rolls" class="gallery-item">
-              <img src="./assets/dishes/cuon-japa-dac-biet.jpg" alt="Cuộn Japa Đặc Biệt - Sushi roll JAPA" loading="eager" />
+            <a href="#reservation" class="gallery-item">
+              <img src="./assets/dishes/sushi-bar-chefs.jpg" alt="Quầy Sushi Bar JAPA Restaurant Đà Nẵng" loading="eager" />
               <div class="gallery-caption">
                 <div>
-                  <span class="cap-jp" lang="ja">特製裏巻き</span>
-                  <strong>50. Cuộn Japa Đặc Biệt</strong>
+                  <span class="cap-jp" lang="ja">お任せカウンター</span>
+                  <strong>Quầy Sushi Bar JAPA</strong>
                 </div>
-                <span class="cap-price">190,000đ</span>
+                <span class="cap-price">10:00 – 23:00</span>
               </div>
             </a>
           </div>
@@ -197,6 +190,7 @@
             <button type="button" class="cat-tab" data-category="wagyu-grill" data-i18n="tab_wagyu_grill">Wagyu, Nướng &amp; Xiên</button>
             <button type="button" class="cat-tab" data-category="hotpot-izakaya" data-i18n="tab_hotpot">Lẩu &amp; Món nhậu</button>
             <button type="button" class="cat-tab" data-category="salad-dessert" data-i18n="tab_salad_dessert">Salad &amp; Tráng miệng</button>
+            <button type="button" class="cat-tab" data-category="drinks" data-i18n="tab_drinks">Đồ uống &amp; Rượu</button>
           </div>
         </div>
       </div>
@@ -483,12 +477,12 @@
       <div class="strip-header">
         <div>
           <span class="menu-jp-label" lang="ja">原本メニュー</span>
-          <h3 class="strip-title" data-i18n="orig_title">Quyển menu ảnh gốc (20 trang)</h3>
+          <h3 class="strip-title" data-i18n="orig_title">Quyển menu ảnh gốc (24 trang)</h3>
           <p class="strip-sub" data-i18n="orig_sub">Nhấn vào mép trang hoặc nút điều hướng để lật xem từng trang như menu thật.</p>
         </div>
         <div class="flipbook-toolbar">
           <button type="button" class="btn btn-outline btn-sm" id="bookPrevBtn" aria-label="Trang trước">‹ <span data-i18n="book_prev">Trang trước</span></button>
-          <span class="book-page-indicator" id="bookIndicator">Trang 1 – 2 / 20</span>
+          <span class="book-page-indicator" id="bookIndicator">Trang 1 – 2 / 24</span>
           <button type="button" class="btn btn-outline btn-sm" id="bookNextBtn" aria-label="Trang sau"><span data-i18n="book_next">Trang sau</span> ›</button>
           <button type="button" class="btn btn-primary btn-sm" id="stripOpenAllBtn" data-i18n="orig_open_viewer">Phóng to</button>
         </div>
@@ -520,7 +514,7 @@
         </div>
       </div>
 
-      <div class="flipbook-thumbs" id="originalPagesGrid" aria-label="Mục lục 20 trang menu"></div>
+      <div class="flipbook-thumbs" id="originalPagesGrid" aria-label="Mục lục 24 trang menu"></div>
     </section>
   <!-- Giới thiệu nhà hàng (SEO) -->
 <section class="about-japa container" id="gioi-thieu" aria-labelledby="aboutTitle">
@@ -698,7 +692,7 @@
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
     <div class="lightbox-dialog">
       <div class="lightbox-topbar">
-        <span class="lightbox-counter" id="lightboxCounter">1 / 20</span>
+        <span class="lightbox-counter" id="lightboxCounter">1 / 24</span>
         <span class="lightbox-caption" id="lightboxCaption">Khai Vị</span>
         <button type="button" class="icon-close" id="lightboxClose" aria-label="Đóng">✕</button>
       </div>

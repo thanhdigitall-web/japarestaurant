@@ -62,7 +62,7 @@
         "Xem thực đơn đầy đủ kèm giá, chọn món thanh toán bằng mã QR tại bàn hoặc đặt bàn trực tiếp qua Zalo của nhà hàng.",
       hero_cta_menu: "Xem thực đơn",
       hero_cta_reserve: "Đặt bàn qua Zalo",
-      hero_cta_pages: "20 trang menu gốc",
+      hero_cta_pages: "24 trang menu gốc",
       fact_hours_lbl: "Giờ mở cửa",
       fact_hotline_lbl: "Hotline & Zalo",
       fact_pay_lbl: "Thanh toán",
@@ -78,6 +78,7 @@
       tab_wagyu_grill: "Wagyu, Nướng & Xiên",
       tab_hotpot: "Lẩu & Món nhậu",
       tab_salad_dessert: "Salad & Tráng miệng",
+      tab_drinks: "Đồ uống & Rượu",
       res_title: "Đặt bàn qua Zalo",
       res_sub:
         "Nhập thông tin bên cạnh để tạo nội dung đặt bàn (kèm danh sách món đặt trước nếu có) và gửi trực tiếp đến Zalo của JAPA Restaurant.",
@@ -97,7 +98,7 @@
       res_ready_hint: "Dán nội dung bên dưới vào khung chat Zalo vừa mở để gửi cho nhà hàng.",
       btn_copy_msg: "Sao chép lại",
       btn_open_zalo: "Mở Zalo nhà hàng",
-      orig_title: "Quyển menu ảnh gốc (20 trang)",
+      orig_title: "Quyển menu ảnh gốc (24 trang)",
       orig_sub: "Nhấn vào mép trang hoặc nút điều hướng để lật xem từng trang như menu thật.",
       orig_open_viewer: "Phóng to",
       book_prev: "Trang trước",
@@ -139,7 +140,7 @@
         "ダナン187 Đường 30 Tháng 4の日本料理店。QRコード決済でのご注文・Zaloでの席予約に対応しています。",
       hero_cta_menu: "メニューを見る",
       hero_cta_reserve: "Zaloで予約する",
-      hero_cta_pages: "原本メニュー20ページ",
+      hero_cta_pages: "原本メニュー24ページ",
       fact_hours_lbl: "営業時間",
       fact_hotline_lbl: "Zalo・電話",
       fact_pay_lbl: "お支払い",
@@ -155,6 +156,7 @@
       tab_wagyu_grill: "和牛・焼肉・串焼き",
       tab_hotpot: "鍋・おつまみ",
       tab_salad_dessert: "サラダ・デザート",
+      tab_drinks: "ドリンク・お酒",
       res_title: "Zalo席予約",
       res_sub:
         "必要事項をご入力いただくと、予約内容（事前注文含む）を自動作成し、Zaloへ送信できます。",
@@ -174,7 +176,7 @@
       res_ready_hint: "開いたZaloチャットに貼り付けて送信してください。",
       btn_copy_msg: "再コピー",
       btn_open_zalo: "Zaloを開く",
-      orig_title: "原本メニューブック（20ページ）",
+      orig_title: "原本メニューブック（24ページ）",
       orig_sub: "ページをクリックまたはボタン操作で、本のようにめくってご覧いただけます。",
       orig_open_viewer: "拡大表示",
       book_prev: "前のページ",
@@ -215,7 +217,7 @@
         "Browse our full menu with prices, pay at your table via QR code, or book a table directly on Zalo.",
       hero_cta_menu: "View menu",
       hero_cta_reserve: "Book via Zalo",
-      hero_cta_pages: "20 original pages",
+      hero_cta_pages: "24 original pages",
       fact_hours_lbl: "Hours",
       fact_hotline_lbl: "Hotline & Zalo",
       fact_pay_lbl: "Payment",
@@ -231,6 +233,7 @@
       tab_wagyu_grill: "Wagyu, BBQ & Skewers",
       tab_hotpot: "Hotpot & Izakaya",
       tab_salad_dessert: "Salad & Dessert",
+      tab_drinks: "Drinks & Sake",
       res_title: "Reserve via Zalo",
       res_sub:
         "Fill in your booking details to format a reservation message (including any selected dishes) and open JAPA Restaurant's Zalo.",
@@ -250,7 +253,7 @@
       res_ready_hint: "Paste the message below into the Zalo chat to confirm.",
       btn_copy_msg: "Copy again",
       btn_open_zalo: "Open Zalo",
-      orig_title: "Original menu book (20 pages)",
+      orig_title: "Original menu book (24 pages)",
       orig_sub: "Click a page edge or use the controls to flip through the menu like a real book.",
       orig_open_viewer: "Zoom",
       book_prev: "Prev page",
@@ -304,16 +307,16 @@
         { id: "j8", code: "08", vi: "Rong Biển Trứng Cá Chuồn", en: "Seaweed With Tobiko", jp: "とびこのせ海藻サラダ", price: 40000, image: "./assets/dishes/rong-bien-tobiko.jpg" },
         { id: "j4", code: "04", vi: "Đậu Nành Nhật Luộc", en: "Edamame", jp: "枝豆", price: 40000, image: "./assets/dishes/edamame.jpg" },
         { id: "j5", code: "05", vi: "Mực Chiên Mắm", en: "Fried Squid with Fish Sauce", jp: "イカのヌクマム揚げ", price: 150000, image: "./assets/dishes/muc-chien-mam.jpg" },
-        { id: "j1", code: "01", vi: "Canh Miso", en: "Miso Soup", jp: "味噌汁", price: 25000, image: "./assets/dishes/canh-miso.jpg" }
+        { id: "j1", code: "01", vi: "Canh Miso", en: "Miso Soup", jp: "味噌汁", price: 25000, image: "./assets/dishes/canh-miso.jpg" },
+        { id: "j11", code: "11", vi: "Khoai Chiên", en: "French Fries", jp: "フライドポテト", price: 40000, image: "./assets/dishes/khoai-chien.jpg" },
+        { id: "j12", code: "12", vi: "Tôm Chiên Cốm", en: "Shrimp Tempura", jp: "エビフライ", price: 110000, image: "./assets/dishes/tom-chien-com.jpg" },
+        { id: "j13", code: "13", vi: "Sụn Gà Chiên Mắm", en: "Fried Chicken Cartilage", jp: "鶏軟骨のナンプラー揚げ", price: 89000, image: "./assets/dishes/sun-ga-chien-mam.jpg" }
       ],
       compactItems: [
         { id: "j2", code: "02", vi: "Canh Chua Tôm", en: "Sour Shrimp Soup", jp: "エビの酸味スープ", price: 35000, image: "./assets/dishes/canh-miso.jpg" },
         { id: "j3", code: "03", vi: "Canh Chua Cá Hồi", en: "Sour Salmon Soup", jp: "サーモンの酸味スープ", price: 35000, image: "./assets/dishes/canh-miso.jpg" },
         { id: "j9", code: "09", vi: "Há Cảo Tôm", en: "Shrimp Dumplings", jp: "エビ蒸し餃子", price: 40000, image: "./assets/dishes/banh-xep-nhat.jpg" },
-        { id: "j10", code: "10", vi: "Kim Chi", en: "Kimchi", jp: "キムチ", price: 30000, image: "./assets/dishes/kim-chi-lau.jpg" },
-        { id: "j11", code: "11", vi: "Khoai Chiên", en: "French Fries", jp: "フライドポテト", price: 40000 },
-        { id: "j12", code: "12", vi: "Tôm Chiên Cốm", en: "Shrimp Tempura", jp: "エビフライ", price: 110000 },
-        { id: "j13", code: "13", vi: "Sụn Gà Chiên Mắm", en: "Fried Chicken Cartilage", jp: "鶏軟骨のナンプラー揚げ", price: 89000 }
+        { id: "j10", code: "10", vi: "Kim Chi", en: "Kimchi", jp: "キムチ", price: 30000, image: "./assets/dishes/kim-chi-lau.jpg" }
       ]
     },
     {
@@ -703,6 +706,62 @@
         { id: "j152", code: "152", vi: "Dứa Chiên", en: "Fried Pineapple", jp: "揚げパイナップル", price: 35000, image: "./assets/dishes/dua-chien.jpg" },
         { id: "j153", code: "153", vi: "Trái Cây", en: "Fresh Fruit Platter", jp: "フルーツ盛り合わせ", price: 79000, image: "./assets/dishes/trai-cay.jpg" }
       ]
+    },
+    {
+      id: "cat-drinks",
+      tab: "drinks",
+      title: { vi: "Đồ Uống, Cocktail, Bia & Rượu Sake", jp: "ドリンク・カクテル・ビール・日本酒", en: "Cocktails, Beer, Wine & Sake" },
+      sub: {
+        vi: "Cocktail pha chế đặc trưng, Mocktail, Soda, Bia tươi Sapporo, Soju & Rượu Sake Nhật",
+        jp: "オリジナルカクテル・モクテル・生ビール・焼酎・厳選日本酒＆ワイン",
+        en: "Signature cocktails, mocktails, draft beer, Korean soju, wine & Japanese sake"
+      },
+      cols: 3,
+      items: [
+        { id: "j154", code: "154", vi: "Cocktail Aviation", en: "Aviation (Gin, Violet, Maraschino, Lime)", jp: "アビエーション", price: 99000, image: "./assets/dishes/drink-aviation.jpg" },
+        { id: "j155", code: "155", vi: "Cocktail Rosa Fuego", en: "Rosa Fuego (Tequila, Grapefruit, Lime)", jp: "ロサ・フエゴ", price: 79000, image: "./assets/dishes/drink-rosa-fuego.jpg" },
+        { id: "j156", code: "156", badge: "BEST SELLER", badgeType: "bestseller", vi: "Cocktail Japa Sunset", en: "Japa Sunset (Rum, Malibu, Pineapple, Grenadine)", jp: "ジャパ・サンセット", price: 89000, image: "./assets/dishes/drink-japa-sunset.jpg" },
+        { id: "j157", code: "157", vi: "Mocktail Ginger Mojito", en: "Ginger Mojito (Ginger, Mint, Lime, Soda)", jp: "ジンジャーモヒート", price: 39000, image: "./assets/dishes/drink-ginger-mojito.jpg" },
+        { id: "j158", code: "158", badge: "BEST SELLER", badgeType: "bestseller", vi: "Mocktail Blue Tropical", en: "Blue Tropical (Orange, Pineapple, Coconut)", jp: "ブルートロピカル", price: 42000, image: "./assets/dishes/drink-blue-tropical.jpg" },
+        { id: "j159", code: "159", vi: "Mocktail Salted Plum Lime", en: "Salted Plum Lime", jp: "梅塩ライム", price: 42000, image: "./assets/dishes/drink-salted-plum.jpg" },
+        { id: "j160", code: "160", badge: "BEST SELLER", badgeType: "bestseller", vi: "Mocktail Japa Kyoto", en: "Japa Kyoto (Orange, Pineapple, Grenadine)", jp: "ジャパ京都", price: 42000, image: "./assets/dishes/drink-japa-kyoto.jpg" },
+        { id: "j161", code: "161", vi: "Mocktail Japa Garden", en: "Japa Garden (Orange, Green Apple, Mint)", jp: "ジャパガーデン", price: 42000, image: "./assets/dishes/drink-japa-garden.jpg" },
+        { id: "j162", code: "162", vi: "Soda Green Mint", en: "Green Mint Soda", jp: "グリーンミントソーダ", price: 37000, image: "./assets/dishes/drink-green-mint.jpg" },
+        { id: "j163a", code: "163", vi: "Soda Mango Blue", en: "Mango Blue Soda", jp: "マンゴーブルーソーダ", price: 37000, image: "./assets/dishes/drink-mango-blue.jpg" },
+        { id: "j163b", code: "163b", vi: "Soda Grapefruit", en: "Grapefruit Soda", jp: "グレープフルーツソーダ", price: 37000, image: "./assets/dishes/drink-grapefruit.jpg" },
+        { id: "j164", code: "164", vi: "Tháp Bia", en: "Beer Tower", jp: "ビアタワー", price: 390000, image: "./assets/dishes/drink-beer-tower.jpg" },
+        { id: "j165", code: "165", vi: "Bia Tươi Sapporo", en: "Sapporo Draft Beer", jp: "サッポロ生ビール", price: 42000, image: "./assets/dishes/drink-sapporo-draft.jpg" },
+        { id: "j170", code: "170", vi: "Rượu Soju Hàn (Nho / Dâu / Truyền thống)", en: "Korean Soju", jp: "韓国焼酎", price: 110000, image: "./assets/dishes/drink-soju.jpg" },
+        { id: "j186", code: "186", vi: "Rượu Sake Nihonsakari (Hũ 240ml)", en: "Nihonsakari Sake 240ml", jp: "日本盛 (240ml)", price: 270000, image: "./assets/dishes/drink-sake.jpg" },
+        { id: "j180", code: "180", vi: "Ambal Méthode Traditionnelle (750ml)", en: "Sparkling Wine 750ml", jp: "スパークリングワイン", price: 759000, image: "./assets/dishes/drink-sparkling.jpg" }
+      ],
+      compactItems: [
+        { id: "j166", code: "166", vi: "Bia Tiger", en: "Tiger Beer", jp: "タイガービール", price: 29000 },
+        { id: "j167", code: "167", vi: "Bia Heineken", en: "Heineken Beer", jp: "ハイネケン", price: 35000 },
+        { id: "j168", code: "168", vi: "Bia Sapporo Chai", en: "Sapporo Bottle", jp: "サッポロ瓶", price: 37000 },
+        { id: "j169", code: "169", vi: "Bia Asahi", en: "Asahi Beer", jp: "アサヒスーパードライ", price: 55000 },
+        { id: "j171", code: "171", vi: "Redbull", en: "Redbull", jp: "レッドブル", price: 25000 },
+        { id: "j172", code: "172", vi: "Cocacola", en: "Cocacola", jp: "コカ・コーラ", price: 20000 },
+        { id: "j173", code: "173", vi: "Cocacola Light", en: "Cocacola Light", jp: "コカ・コーラ ライト", price: 20000 },
+        { id: "j174", code: "174", vi: "Nước suối", en: "Mineral Water", jp: "ミネラルウォーター", price: 20000 },
+        { id: "j175", code: "175", vi: "Aquarius", en: "Aquarius", jp: "アクエリアス", price: 20000 },
+        { id: "j176", code: "176", vi: "Sprite", en: "Sprite", jp: "スプライト", price: 20000 },
+        { id: "j177", code: "177", vi: "Soda Schweppes", en: "Schweppes Soda", jp: "シュウェップス", price: 25000 },
+        { id: "j181", code: "181", vi: "Freixenet Italian Rosé (750ml)", en: "Sparkling Rosé", jp: "フレシネ ロゼ", price: 890000 },
+        { id: "j182", code: "182", vi: "Gladstone Brut (750ml)", en: "Sparkling Brut", jp: "グラッドストーン", price: 1200000 },
+        { id: "j183", code: "183", vi: "Louis Latour Ardèche Chardonnay (750ml)", en: "White Wine", jp: "白ワイン", price: 799000 },
+        { id: "j184a", code: "184", vi: "Château Lamothe Castéra (Ly)", en: "Red Wine (Glass)", jp: "赤ワイン (グラス)", price: 149000 },
+        { id: "j184b", code: "184b", vi: "Château Lamothe Castéra (Chai 750ml)", en: "Red Wine (750ml)", jp: "赤ワイン (750ml)", price: 690000 },
+        { id: "j185", code: "185", vi: "Talò Negroamaro (Chai 750ml)", en: "Red Wine 750ml", jp: "タロ ネグロアマーロ", price: 1150000 },
+        { id: "j186b", code: "186b", vi: "Nihonsakari Sake (Chai 1.8L)", en: "Nihonsakari 1.8L", jp: "日本盛 (1.8L)", price: 1200000 },
+        { id: "j187", code: "187", vi: "Sake Deluxe Sawanotsuru (720ml)", en: "Sawanotsuru 720ml", jp: "沢の鶴 デラックス", price: 890000 },
+        { id: "j188", code: "188", vi: "Hokkan Sake (300ml)", en: "Hokkan Sake 300ml", jp: "北冠 (300ml)", price: 250000 },
+        { id: "j189a", code: "189a", vi: "Shochikubai Sake (300ml)", en: "Shochikubai 300ml", jp: "松竹梅 (300ml)", price: 420000 },
+        { id: "j189b", code: "189b", vi: "Shochikubai Sake (720ml)", en: "Shochikubai 720ml", jp: "松竹梅 (720ml)", price: 850000 },
+        { id: "j189c", code: "189c", vi: "Shochikubai Sake (1800ml)", en: "Shochikubai 1.8L", jp: "松竹梅 (1.8L)", price: 1550000 },
+        { id: "j190", code: "190", vi: "Kubota Junmai Sake (720ml)", en: "Kubota Junmai 720ml", jp: "久保田 純米 (720ml)", price: 1600000 },
+        { id: "j191", code: "191", vi: "Kagatobi Sake (720ml)", en: "Kagatobi Sake 720ml", jp: "加賀鳶 (720ml)", price: 1500000 }
+      ]
     }
   ];
 
@@ -726,7 +785,11 @@
     { src: "./assets/menu-pages/page-17-xien-nuong.jpg", label: "17 · Xiên Nướng" },
     { src: "./assets/menu-pages/page-18-salad.jpg", label: "18 · Salad" },
     { src: "./assets/menu-pages/page-19-noodles-rice.jpg", label: "19 · Mỳ & Cơm Nhật" },
-    { src: "./assets/menu-pages/page-20-dessert.jpg", label: "20 · Món Tráng Miệng" }
+    { src: "./assets/menu-pages/page-20-dessert.jpg", label: "20 · Món Tráng Miệng" },
+    { src: "./assets/menu-pages/page-21-cocktails.jpg", label: "21 · Cocktail, Mocktail & Soda" },
+    { src: "./assets/menu-pages/page-22-beer-drinks.jpg", label: "22 · Bia & Nước Ngọt" },
+    { src: "./assets/menu-pages/page-23-wine-sake.jpg", label: "23 · Rượu Vang & Sake" },
+    { src: "./assets/dishes/sushi-bar-chefs.jpg", label: "24 · Quầy Sushi Bar JAPA" }
   ];
 
   // =========================================================================
