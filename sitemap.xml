@@ -5,13 +5,15 @@
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/edamame.jpg</image:loc><image:title>Đậu Nành Nhật Luộc - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/muc-chien-mam.jpg</image:loc><image:title>Mực Chiên Mắm - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/canh-ga-ran.jpg</image:loc><image:title>Cánh Gà Rán - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/banh-xep-nhat.jpg</image:loc><image:title>Bánh Xếp Nhật - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/rong-bien-tobiko.jpg</image:loc><image:title>Rong Biển Trứng Cá Chuồn - JAPA Restaurant Đà Nẵng</image:title></image:image>
-    <image:image><image:loc>https://japadanang.com/assets/dishes/edamame.jpg</image:loc><image:title>Đậu Nành Nhật Luộc - JAPA Restaurant Đà Nẵng</image:title></image:image>
-    <image:image><image:loc>https://japadanang.com/assets/dishes/muc-chien-mam.jpg</image:loc><image:title>Mực Chiên Mắm - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/khoai-chien.jpg</image:loc><image:title>Khoai Chiên - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/tom-chien-com.jpg</image:loc><image:title>Tôm Chiên Cốm - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/sun-ga-chien-mam.jpg</image:loc><image:title>Sụn Gà Chiên Mắm - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/canh-miso.jpg</image:loc><image:title>Canh Miso - JAPA Restaurant Đà Nẵng</image:title></image:image>
-    <image:image><image:loc>https://japadanang.com/assets/dishes/kim-chi-lau.jpg</image:loc><image:title>Kim Chi - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/sashimi-ca-hoi.jpg</image:loc><image:title>Sashimi Cá Hồi (6pcs) - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/bung-ca-hoi.jpg</image:loc><image:title>Bụng Cá Hồi (6pcs) - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/sashimi-ca-ngu.jpg</image:loc><image:title>Sashimi Cá Ngừ (6pcs) - JAPA Restaurant Đà Nẵng</image:title></image:image>
@@ -60,7 +62,6 @@
     <image:image><image:loc>https://japadanang.com/assets/dishes/thit-cua-maki.jpg</image:loc><image:title>Thịt Cua Maki - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/tom-maki.jpg</image:loc><image:title>Tôm Maki - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/ca-hoi-maki.jpg</image:loc><image:title>Cá Hồi Maki - JAPA Restaurant Đà Nẵng</image:title></image:image>
-    <image:image><image:loc>https://japadanang.com/assets/dishes/cuon-chien-tempura.jpg</image:loc><image:title>Cuộn Chiên Cá Ngừ (5pcs) - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/natsu-bowl.jpg</image:loc><image:title>Natsu Bowl - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/salmon-bowl.jpg</image:loc><image:title>Salmon Bowl - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/aki-bowl.jpg</image:loc><image:title>Aki Bowl - JAPA Restaurant Đà Nẵng</image:title></image:image>
@@ -72,9 +73,9 @@
     <image:image><image:loc>https://japadanang.com/assets/dishes/com-ga-teriyaki.jpg</image:loc><image:title>Cơm Gà Sốt Teriyaki - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/wagyu-a5-steak.jpg</image:loc><image:title>Wagyu A5 Steak (200g) - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/suon-rut-xuong-wagyu.jpg</image:loc><image:title>Sườn Rút Xương Wagyu A5 (200g) - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/bo-aukobe-steak.jpg</image:loc><image:title>Bò Aukobe Steak (200g) - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/combo-nuong-2-nguoi.jpg</image:loc><image:title>Combo Nướng 2 Người - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/combo-nuong-hoang-gia.jpg</image:loc><image:title>Combo Nướng Hoàng Gia - JAPA Restaurant Đà Nẵng</image:title></image:image>
-    <image:image><image:loc>https://japadanang.com/assets/dishes/bo-aukobe-steak.jpg</image:loc><image:title>Bò Aukobe Steak (200g) - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/ba-chi-heo.jpg</image:loc><image:title>Ba Chỉ Heo - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/nong-ma-heo.jpg</image:loc><image:title>Nọng Má Heo - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/de-suon-bo-my.jpg</image:loc><image:title>Dẻ Sườn Bò Mỹ - JAPA Restaurant Đà Nẵng</image:title></image:image>
@@ -96,13 +97,14 @@
     <image:image><image:loc>https://japadanang.com/assets/dishes/lau-ca-hoi.jpg</image:loc><image:title>Lẩu Cá Hồi - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/lau-bo.jpg</image:loc><image:title>Lẩu Bò - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/lau-hai-san.jpg</image:loc><image:title>Lẩu Hải Sản - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/la-rong-bien.jpg</image:loc><image:title>Lá Rong Biển (Ăn kèm lẩu) - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/kim-chi-lau.jpg</image:loc><image:title>Kim Chi (Ăn kèm lẩu) - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/rau-cai.jpg</image:loc><image:title>Rau Cải (Ăn kèm lẩu) - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/luon-nuong.jpg</image:loc><image:title>Lươn Nướng (Kabayaki) - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/ca-thu-dao-nuong.jpg</image:loc><image:title>Cá Thu Đao Nhật Nướng - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/luon-ngong-nuong.jpg</image:loc><image:title>Lườn Ngỗng Nướng - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/dau-ca-hoi-nuong.jpg</image:loc><image:title>Đầu Cá Hồi Nướng - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/hau-nuong-pho-mai.jpg</image:loc><image:title>Hàu Nướng Phô Mai (2pcs) - JAPA Restaurant Đà Nẵng</image:title></image:image>
-    <image:image><image:loc>https://japadanang.com/assets/dishes/la-rong-bien.jpg</image:loc><image:title>Lá Rong Biển (Ăn kèm lẩu) - JAPA Restaurant Đà Nẵng</image:title></image:image>
-    <image:image><image:loc>https://japadanang.com/assets/dishes/rau-cai.jpg</image:loc><image:title>Rau Cải (Ăn kèm lẩu) - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/salad-da-ca.jpg</image:loc><image:title>Salad Da Cá Chiên Giòn - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/salad-ga-teriyaki.jpg</image:loc><image:title>Salad Gà Sốt Teriyaki - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/salad-ca-ngu.jpg</image:loc><image:title>Salad Trộn Cá Ngừ - JAPA Restaurant Đà Nẵng</image:title></image:image>
@@ -111,5 +113,21 @@
     <image:image><image:loc>https://japadanang.com/assets/dishes/chuoi-chien.jpg</image:loc><image:title>Chuối Chiên - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/dua-chien.jpg</image:loc><image:title>Dứa Chiên - JAPA Restaurant Đà Nẵng</image:title></image:image>
     <image:image><image:loc>https://japadanang.com/assets/dishes/trai-cay.jpg</image:loc><image:title>Trái Cây - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-aviation.jpg</image:loc><image:title>Cocktail Aviation - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-rosa-fuego.jpg</image:loc><image:title>Cocktail Rosa Fuego - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-japa-sunset.jpg</image:loc><image:title>Cocktail Japa Sunset - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-ginger-mojito.jpg</image:loc><image:title>Mocktail Ginger Mojito - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-blue-tropical.jpg</image:loc><image:title>Mocktail Blue Tropical - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-salted-plum.jpg</image:loc><image:title>Mocktail Salted Plum Lime - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-japa-kyoto.jpg</image:loc><image:title>Mocktail Japa Kyoto - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-japa-garden.jpg</image:loc><image:title>Mocktail Japa Garden - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-green-mint.jpg</image:loc><image:title>Soda Green Mint - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-mango-blue.jpg</image:loc><image:title>Soda Mango Blue - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-grapefruit.jpg</image:loc><image:title>Soda Grapefruit - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-sapporo-draft.jpg</image:loc><image:title>Bia Tươi Sapporo - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-beer-tower.jpg</image:loc><image:title>Tháp Bia - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-sake.jpg</image:loc><image:title>Rượu Sake Nihonsakari (Hũ 240ml) - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-soju.jpg</image:loc><image:title>Rượu Soju Hàn (Nho / Dâu / Truyền thống) - JAPA Restaurant Đà Nẵng</image:title></image:image>
+    <image:image><image:loc>https://japadanang.com/assets/dishes/drink-sparkling.jpg</image:loc><image:title>Ambal Méthode Traditionnelle (750ml) - JAPA Restaurant Đà Nẵng</image:title></image:image>
   </url>
 </urlset>

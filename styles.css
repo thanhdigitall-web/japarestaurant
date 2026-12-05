@@ -2155,3 +2155,53 @@ button {
 .about-facts a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
 .seo-menu-list { margin: 10px 0 28px; padding-left: 18px; color: var(--text-secondary); columns: 2; column-gap: 32px; font-size: 0.9rem; line-height: 1.8; }
 @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } .seo-menu-list { columns: 1; } }
+
+/* ===== Bố cục menu v2 ===== */
+/* Nhóm con trong cùng một danh mục: khoảng cách đều, tiêu đề rõ */
+.menu-content .menu-group { margin-bottom: 44px; }
+.menu-content .menu-group:last-child { margin-bottom: 8px; }
+
+/* Ảnh món: nền tối trùng nền ảnh chụp để ảnh dạng khay dài và ly đứng hiển thị trọn vẹn */
+.dish-media { background: #070504; }
+
+/* Khay dài (Nigiri, Gunkan, Maki, Xiên): khung 2:1, hiển thị trọn khay, không cắt mất đầu đuôi */
+.media-wide .dish-media { aspect-ratio: 2 / 1; }
+.media-wide .dish-media img { object-fit: contain; }
+
+/* Đồ uống: khung đứng 4:5, hiển thị trọn ly và chai */
+.media-tall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.media-tall .dish-media { aspect-ratio: 4 / 5; background: radial-gradient(ellipse at 50% 60%, #2a1712 0%, #0b0706 70%); }
+.media-tall .dish-media img { object-fit: contain; padding: 6% 0 0; }
+.media-tall .dish-desc { -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Ảnh bìa cho nhóm món dạng dòng (VD: 4 loại cuộn chiên dùng chung 1 ảnh) */
+.compact-banner {
+  margin: 22px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+.compact-banner img { width: 260px; max-width: 45%; aspect-ratio: 2 / 1; object-fit: contain; border-radius: 6px; background: #070504; }
+.compact-banner figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; color: var(--text-secondary); }
+.compact-banner strong { color: var(--gold); font-family: var(--font-serif); font-size: 1.05rem; }
+
+/* Quyển menu lật trang đặt ngay sau phần mở đầu */
+.hero + .original-pages-strip { margin-top: 36px; margin-bottom: 8px; }
+
+@media (max-width: 1024px) {
+  .media-tall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .media-tall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .media-tall .dish-body { padding: 12px; }
+  .media-tall .dish-title { font-size: 0.95rem; }
+  .media-tall .dish-footer { flex-wrap: wrap; gap: 8px; }
+  .media-tall .dish-footer .btn-add { width: 100%; justify-content: center; }
+  .media-wide .dish-media { aspect-ratio: 2.2 / 1; }
+  .compact-banner img { width: 160px; }
+}
+/* ===== hết bố cục menu v2 ===== */
