@@ -10,6 +10,8 @@
     hours: "10:00 – 23:00",
     zaloPhone: "0357752290",
     facebookUrl: "https://www.facebook.com/japarestaurantdanang",
+    messengerUrl: "https://m.me/japarestaurantdanang",
+    webhookUrl: "", // Dán URL Web App từ Google Apps Script (xem file google-apps-script-webhook.gs) để tự lưu đơn & báo Telegram
     bankId: "TCB",
     bankName: "Techcombank",
     accountNo: "11007788",
@@ -36,6 +38,7 @@
   };
 
   const STORAGE_CFG_KEY = "japa_restaurant_config_v2";
+  const STORAGE_DRAFT_KEY = "japa_draft_state_v1";
 
   function loadConfig() {
     try {
@@ -86,6 +89,7 @@
       res_hours_label: "Giờ mở cửa",
       res_zalo_label: "Zalo & Điện thoại",
       res_open_zalo_direct: "Mở Zalo (0357 752 290)",
+      res_open_messenger_direct: "Mở Messenger",
       form_name: "Họ và tên *",
       form_phone: "Số điện thoại *",
       form_date: "Ngày đến *",
@@ -94,10 +98,13 @@
       form_area: "Khu vực bàn",
       form_note: "Ghi chú",
       form_submit_zalo: "Gửi đặt bàn qua Zalo",
-      res_ready_title: "Đã sao chép thông tin đặt bàn",
-      res_ready_hint: "Dán nội dung bên dưới vào khung chat Zalo vừa mở để gửi cho nhà hàng.",
+      form_submit_messenger: "Gửi qua Messenger",
+      res_ready_title: "Đã lưu & sao chép thông tin đặt bàn",
+      res_ready_hint: "Zalo/Messenger không tự điền sẵn chữ — hãy bấm Dán (Ctrl+V) vào khung chat vừa mở để gửi cho nhà hàng.",
       btn_copy_msg: "Sao chép lại",
-      btn_open_zalo: "Mở Zalo nhà hàng",
+      btn_share_app: "Chia sẻ sang app",
+      btn_open_zalo: "Mở Zalo",
+      btn_open_messenger: "Mở Messenger",
       orig_title: "Quyển menu ảnh gốc (24 trang)",
       orig_sub: "Nhấn vào mép trang hoặc nút điều hướng để lật xem từng trang như menu thật.",
       orig_open_viewer: "Phóng to",
@@ -115,6 +122,7 @@
       tray_clear: "Xóa hết",
       tray_copy: "Sao chép",
       tray_zalo: "Gửi Zalo",
+      tray_messenger: "Messenger",
       pay_title: "Thanh toán đơn hàng",
       pay_tab_qr: "Chuyển khoản QR",
       pay_tab_cash: "Thanh toán tại quầy",
@@ -122,11 +130,13 @@
       pay_order_code: "Mã đơn",
       pay_mode: "Hình thức",
       pay_confirm_zalo: "Đã chuyển khoản — Gửi bill qua Zalo",
+      pay_confirm_messenger: "Gửi bill qua Messenger",
       pay_copy_receipt: "Sao chép chi tiết hóa đơn",
       cash_title: "Thanh toán tại quầy thu ngân",
       cash_desc:
         "Quý khách có thể thanh toán tiền mặt, thẻ hoặc quét QR trực tiếp tại quầy sau bữa ăn. Bấm nút bên dưới để gửi order trước cho nhân viên qua Zalo.",
       cash_send_zalo: "Gửi order qua Zalo",
+      cash_send_messenger: "Gửi qua Messenger",
       back_top: "Lên đầu trang",
       add_btn: "+ Chọn món",
       empty_search: "Không tìm thấy món phù hợp."
@@ -164,6 +174,7 @@
       res_hours_label: "営業時間",
       res_zalo_label: "Zalo・電話",
       res_open_zalo_direct: "Zaloを開く (0357 752 290)",
+      res_open_messenger_direct: "Messengerを開く",
       form_name: "お名前 *",
       form_phone: "電話番号 *",
       form_date: "ご来店日 *",
@@ -172,10 +183,13 @@
       form_area: "ご希望のお席",
       form_note: "備考",
       form_submit_zalo: "Zaloで予約を送信",
-      res_ready_title: "予約内容をコピーしました",
-      res_ready_hint: "開いたZaloチャットに貼り付けて送信してください。",
+      form_submit_messenger: "Messengerで予約",
+      res_ready_title: "予約内容を保存・コピーしました",
+      res_ready_hint: "開いたZalo・Messengerチャットに貼り付けて送信してください。",
       btn_copy_msg: "再コピー",
+      btn_share_app: "アプリへ共有",
       btn_open_zalo: "Zaloを開く",
+      btn_open_messenger: "Messengerを開く",
       orig_title: "原本メニューブック（24ページ）",
       orig_sub: "ページをクリックまたはボタン操作で、本のようにめくってご覧いただけます。",
       orig_open_viewer: "拡大表示",
@@ -193,6 +207,7 @@
       tray_clear: "クリア",
       tray_copy: "コピー",
       tray_zalo: "Zalo送信",
+      tray_messenger: "Messenger",
       pay_title: "お支払い",
       pay_tab_qr: "QR振込",
       pay_tab_cash: "レジでお支払い",
@@ -200,10 +215,12 @@
       pay_order_code: "注文番号",
       pay_mode: "ご利用形態",
       pay_confirm_zalo: "振込完了 — Zaloで連絡",
+      pay_confirm_messenger: "Messengerで連絡",
       pay_copy_receipt: "明細をコピー",
       cash_title: "レジでのお支払い",
       cash_desc: "お食事後にレジにて現金・カード・QRでお支払いいただけます。",
       cash_send_zalo: "Zaloで注文を送信",
+      cash_send_messenger: "Messengerで送信",
       back_top: "トップへ",
       add_btn: "+ 追加",
       empty_search: "該当する料理が見つかりません。"
@@ -241,6 +258,7 @@
       res_hours_label: "Hours",
       res_zalo_label: "Zalo & Phone",
       res_open_zalo_direct: "Open Zalo (0357 752 290)",
+      res_open_messenger_direct: "Open Messenger",
       form_name: "Full name *",
       form_phone: "Phone number *",
       form_date: "Date *",
@@ -249,10 +267,13 @@
       form_area: "Seating",
       form_note: "Notes",
       form_submit_zalo: "Send booking to Zalo",
-      res_ready_title: "Booking details copied",
-      res_ready_hint: "Paste the message below into the Zalo chat to confirm.",
+      form_submit_messenger: "Send via Messenger",
+      res_ready_title: "Booking details saved & copied",
+      res_ready_hint: "Zalo/Messenger does not prefill text automatically — paste (Ctrl+V) into the chat window to send.",
       btn_copy_msg: "Copy again",
+      btn_share_app: "Share to app",
       btn_open_zalo: "Open Zalo",
+      btn_open_messenger: "Open Messenger",
       orig_title: "Original menu book (24 pages)",
       orig_sub: "Click a page edge or use the controls to flip through the menu like a real book.",
       orig_open_viewer: "Zoom",
@@ -270,6 +291,7 @@
       tray_clear: "Clear",
       tray_copy: "Copy",
       tray_zalo: "Send Zalo",
+      tray_messenger: "Messenger",
       pay_title: "Checkout",
       pay_tab_qr: "QR transfer",
       pay_tab_cash: "Pay at counter",
@@ -277,10 +299,12 @@
       pay_order_code: "Order ID",
       pay_mode: "Mode",
       pay_confirm_zalo: "Transferred — Notify on Zalo",
+      pay_confirm_messenger: "Notify on Messenger",
       pay_copy_receipt: "Copy receipt",
       cash_title: "Pay at cashier counter",
       cash_desc: "Pay by cash, card, or QR at the counter after your meal.",
       cash_send_zalo: "Send order via Zalo",
+      cash_send_messenger: "Send via Messenger",
       back_top: "Back to top",
       add_btn: "+ Add",
       empty_search: "No matching dishes found."
@@ -818,6 +842,9 @@
   const orderCustomerName = document.getElementById("orderCustomerName");
   const orderCustomerPhone = document.getElementById("orderCustomerPhone");
   const orderNoteInput = document.getElementById("orderNoteInput");
+  const traySentBanner = document.getElementById("traySentBanner");
+  const traySentText = document.getElementById("traySentText");
+  const trayShareAgainBtn = document.getElementById("trayShareAgainBtn");
 
   // Payment modal refs
   const paymentModal = document.getElementById("paymentModal");
@@ -835,16 +862,29 @@
 
   // Reservation refs
   const resForm = document.getElementById("reservationForm");
+  const resNameInput = document.getElementById("resName");
+  const resPhoneInput = document.getElementById("resPhone");
   const resDateInput = document.getElementById("resDate");
+  const resTimeInput = document.getElementById("resTime");
   const resGuestsInput = document.getElementById("resGuests");
+  const resAreaInput = document.getElementById("resArea");
+  const resNoteInput = document.getElementById("resNote");
   const resIncludeCartWrap = document.getElementById("resIncludeCartWrap");
   const resIncludeCart = document.getElementById("resIncludeCart");
   const resIncludeCartLabel = document.getElementById("resIncludeCartLabel");
   const resResultBox = document.getElementById("resResultBox");
+  const resWebhookBadge = document.getElementById("resWebhookBadge");
+  const resReadyTitle = document.getElementById("resReadyTitle");
   const resPreviewText = document.getElementById("resPreviewText");
+  const resShareBtn = document.getElementById("resShareBtn");
   const resOpenZaloBtn = document.getElementById("resOpenZaloBtn");
+  const resOpenMessengerBtn = document.getElementById("resOpenMessengerBtn");
   const directZaloLink = document.getElementById("directZaloLink");
+  const directMessengerLink = document.getElementById("directMessengerLink");
   const resZaloDisplay = document.getElementById("resZaloDisplay");
+  let lastReservationCode = "";
+  let lastOrderSentMessage = "";
+  let isRestoringDraft = false;
 
   // Lightbox refs
   const lightbox = document.getElementById("menuLightbox");
@@ -885,14 +925,48 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
   }
 
-  async function copyText(text, successMsg) {
+  function legacyCopySync(text) {
     try {
-      await navigator.clipboard.writeText(text);
-      if (successMsg) showToast(successMsg);
-      return true;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return Boolean(ok);
     } catch {
       return false;
     }
+  }
+
+  function copyTextSync(text, successMsg) {
+    const syncOk = legacyCopySync(text);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    if (syncOk && successMsg) showToast(successMsg);
+    return syncOk;
+  }
+
+  async function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        if (successMsg) showToast(successMsg);
+        return true;
+      } catch {
+        // Fallback below
+      }
+    }
+    const ok = legacyCopySync(text);
+    if (ok && successMsg) showToast(successMsg);
+    return ok;
   }
 
   function getZaloDigits() {
@@ -903,12 +977,58 @@
     return `https://zalo.me/${getZaloDigits()}`;
   }
 
+  function getMessengerUrl() {
+    return (restaurantConfig.messengerUrl || "https://m.me/japarestaurantdanang").trim();
+  }
+
   function syncZaloLinks() {
-    const url = getZaloUrl();
+    const zaloUrl = getZaloUrl();
+    const messengerUrl = getMessengerUrl();
     const raw = restaurantConfig.zaloPhone || "0357 752 290";
-    if (directZaloLink) directZaloLink.href = url;
-    if (resOpenZaloBtn) resOpenZaloBtn.href = url;
+    if (directZaloLink) directZaloLink.href = zaloUrl;
+    if (resOpenZaloBtn) resOpenZaloBtn.href = zaloUrl;
+    if (directMessengerLink) directMessengerLink.href = messengerUrl;
+    if (resOpenMessengerBtn) resOpenMessengerBtn.href = messengerUrl;
     if (resZaloDisplay) resZaloDisplay.textContent = raw;
+  }
+
+  function canNativeShare() {
+    return typeof navigator !== "undefined" && typeof navigator.share === "function";
+  }
+
+  async function shareTextNative(title, text) {
+    if (!canNativeShare()) return false;
+    try {
+      await navigator.share({ title, text });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function sendWebhook(payload) {
+    const url = (restaurantConfig.webhookUrl || "").trim();
+    if (!url) return { configured: false, sent: false };
+    const body = JSON.stringify(payload);
+    try {
+      if (typeof fetch === "function") {
+        fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body,
+          keepalive: true
+        }).catch(() => {});
+        return { configured: true, sent: true };
+      }
+      if (navigator.sendBeacon) {
+        const ok = navigator.sendBeacon(url, new Blob([body], { type: "text/plain;charset=utf-8" }));
+        return { configured: true, sent: ok };
+      }
+    } catch {
+      // Ignore network errors while opening chat app
+    }
+    return { configured: true, sent: false };
   }
 
   function dishName(item) {
@@ -940,6 +1060,7 @@
 
   function applyStaticI18n() {
     document.querySelectorAll("[data-i18n]").forEach((el) => {
+      if (el.id === "resReadyTitle" && lastReservationCode) return;
       const key = el.getAttribute("data-i18n");
       el.textContent = t(key);
     });
@@ -1117,6 +1238,9 @@
 
     if (totalCount === 0) {
       trayItemsList.innerHTML = `<div class="empty-state">${t("tray_sub")}</div>`;
+      if (traySentBanner) traySentBanner.classList.add("hidden");
+      lastOrderSentMessage = "";
+      saveDraftState();
       return;
     }
 
@@ -1137,6 +1261,7 @@
     `
       )
       .join("");
+    saveDraftState();
   }
 
   function addToTray(id, code, name, price) {
@@ -1309,16 +1434,165 @@
   }
 
   // =========================================================================
-  // ZALO RESERVATION LOGIC
+  // DRAFT PERSISTENCE (GIỮ THÔNG TIN KHI TẢI LẠI / CHUYỂN ZALO-MESSENGER)
+  // =========================================================================
+  function collectTrayItemsText() {
+    const parts = [];
+    tray.forEach((entry) => {
+      parts.push(`${entry.name} x${entry.qty} (${formatVnd(entry.price * entry.qty)})`);
+    });
+    return parts.join("; ");
+  }
+
+  function updateTrayModeUI(mode) {
+    diningMode = mode || "dinein";
+    document.querySelectorAll(".mode-tab").forEach((b) => b.classList.toggle("active", b.dataset.mode === diningMode));
+    if (diningMode === "dinein") {
+      orderTableOrAddr.placeholder = "Số bàn (VD: Bàn 05) hoặc bỏ trống";
+    } else if (diningMode === "takeaway") {
+      orderTableOrAddr.placeholder = "Giờ dự kiến đến lấy món (VD: 18:30)";
+    } else {
+      orderTableOrAddr.placeholder = "Địa chỉ giao hàng tại Đà Nẵng";
+    }
+  }
+
+  function saveDraftState() {
+    if (isRestoringDraft) return;
+    try {
+      const payload = {
+        tray: Array.from(tray.values()),
+        diningMode,
+        currentOrderCode,
+        orderMeta: {
+          tableOrAddr: orderTableOrAddr ? orderTableOrAddr.value : "",
+          customerName: orderCustomerName ? orderCustomerName.value : "",
+          customerPhone: orderCustomerPhone ? orderCustomerPhone.value : "",
+          note: orderNoteInput ? orderNoteInput.value : ""
+        },
+        resForm: {
+          name: resNameInput ? resNameInput.value : "",
+          phone: resPhoneInput ? resPhoneInput.value : "",
+          date: resDateInput ? resDateInput.value : "",
+          time: resTimeInput ? resTimeInput.value : "19:00",
+          guests: resGuestsInput ? resGuestsInput.value : "4",
+          area: resAreaInput ? resAreaInput.value : "",
+          note: resNoteInput ? resNoteInput.value : "",
+          includeCart: resIncludeCart ? Boolean(resIncludeCart.checked) : true
+        },
+        lastReservation: lastReservationCode && resPreviewText && !resResultBox.classList.contains("hidden")
+          ? {
+              code: lastReservationCode,
+              text: resPreviewText.textContent,
+              webhookSent: resWebhookBadge && !resWebhookBadge.classList.contains("hidden")
+                ? resWebhookBadge.textContent
+                : ""
+            }
+          : null,
+        lastOrderBanner: lastOrderSentMessage && traySentBanner && !traySentBanner.classList.contains("hidden")
+          ? {
+              html: traySentText ? traySentText.innerHTML : "",
+              text: lastOrderSentMessage
+            }
+          : null
+      };
+      localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota or private-mode restrictions
+    }
+  }
+
+  function loadDraftState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DRAFT_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== "object") return;
+
+      isRestoringDraft = true;
+      if (Array.isArray(saved.tray)) {
+        tray.clear();
+        saved.tray.forEach((entry) => {
+          if (entry && entry.id && Number(entry.qty) > 0) {
+            tray.set(String(entry.id), {
+              id: String(entry.id),
+              code: String(entry.code || ""),
+              name: String(entry.name || ""),
+              price: Number(entry.price || 0),
+              qty: Number(entry.qty || 1)
+            });
+          }
+        });
+      }
+      if (saved.currentOrderCode) currentOrderCode = String(saved.currentOrderCode);
+      if (saved.diningMode) updateTrayModeUI(saved.diningMode);
+
+      if (saved.orderMeta) {
+        if (orderTableOrAddr && saved.orderMeta.tableOrAddr) orderTableOrAddr.value = saved.orderMeta.tableOrAddr;
+        if (orderCustomerName && saved.orderMeta.customerName) orderCustomerName.value = saved.orderMeta.customerName;
+        if (orderCustomerPhone && saved.orderMeta.customerPhone) orderCustomerPhone.value = saved.orderMeta.customerPhone;
+        if (orderNoteInput && saved.orderMeta.note) orderNoteInput.value = saved.orderMeta.note;
+      }
+
+      if (saved.resForm) {
+        if (resNameInput && saved.resForm.name) resNameInput.value = saved.resForm.name;
+        if (resPhoneInput && saved.resForm.phone) resPhoneInput.value = saved.resForm.phone;
+        if (resDateInput && saved.resForm.date) resDateInput.value = saved.resForm.date;
+        if (resTimeInput && saved.resForm.time) resTimeInput.value = saved.resForm.time;
+        if (resGuestsInput && saved.resForm.guests) resGuestsInput.value = saved.resForm.guests;
+        if (resAreaInput && saved.resForm.area) resAreaInput.value = saved.resForm.area;
+        if (resNoteInput && saved.resForm.note) resNoteInput.value = saved.resForm.note;
+        if (resIncludeCart && typeof saved.resForm.includeCart === "boolean") {
+          resIncludeCart.checked = saved.resForm.includeCart;
+        }
+      }
+
+      if (saved.lastReservation && saved.lastReservation.text && resResultBox && resPreviewText) {
+        lastReservationCode = saved.lastReservation.code || "";
+        resPreviewText.textContent = saved.lastReservation.text;
+        resResultBox.classList.remove("hidden");
+        if (resWebhookBadge && saved.lastReservation.webhookSent) {
+          resWebhookBadge.textContent = saved.lastReservation.webhookSent;
+          resWebhookBadge.classList.remove("hidden");
+        }
+        if (resShareBtn) resShareBtn.classList.toggle("hidden", !canNativeShare());
+      }
+
+      if (saved.lastOrderBanner && saved.lastOrderBanner.text && tray.size > 0 && traySentBanner && traySentText) {
+        lastOrderSentMessage = saved.lastOrderBanner.text;
+        traySentText.innerHTML = saved.lastOrderBanner.html || "";
+        traySentBanner.classList.remove("hidden");
+        if (trayShareAgainBtn) trayShareAgainBtn.classList.toggle("hidden", !canNativeShare());
+      }
+    } catch {
+      // Ignore corrupt draft JSON
+    } finally {
+      isRestoringDraft = false;
+    }
+  }
+
+  function syncMirrorInput(sourceEl, targetEl) {
+    if (!sourceEl || !targetEl) return;
+    const val = sourceEl.value;
+    if (!targetEl.value.trim() || targetEl.dataset.autoSynced === "1") {
+      targetEl.value = val;
+      targetEl.dataset.autoSynced = val ? "1" : "";
+    }
+  }
+
+  // =========================================================================
+  // ZALO & MESSENGER RESERVATION / ORDER LOGIC
   // =========================================================================
   function initReservationDefaults() {
-    if (resDateInput && !resDateInput.value) {
-      const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, "0");
-      const dd = String(today.getDate()).padStart(2, "0");
-      resDateInput.value = `${yyyy}-${mm}-${dd}`;
-      resDateInput.min = `${yyyy}-${mm}-${dd}`;
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    const todayIso = `${yyyy}-${mm}-${dd}`;
+    if (resDateInput) {
+      resDateInput.min = todayIso;
+      if (!resDateInput.value || resDateInput.value < todayIso) {
+        resDateInput.value = todayIso;
+      }
     }
   }
 
@@ -1328,17 +1602,18 @@
     return `${d}/${m}/${y}`;
   }
 
-  function buildReservationMessage() {
-    const name = document.getElementById("resName").value.trim();
-    const phone = document.getElementById("resPhone").value.trim();
-    const date = formatDateDisplay(document.getElementById("resDate").value);
-    const time = document.getElementById("resTime").value;
-    const guests = document.getElementById("resGuests").value;
-    const area = document.getElementById("resArea").value;
-    const note = document.getElementById("resNote").value.trim();
+  function buildReservationMessage(bookingCode) {
+    const code = bookingCode || lastReservationCode || generateOrderCode();
+    const name = resNameInput.value.trim();
+    const phone = resPhoneInput.value.trim();
+    const date = formatDateDisplay(resDateInput.value);
+    const time = resTimeInput.value;
+    const guests = resGuestsInput.value;
+    const area = resAreaInput.value;
+    const note = resNoteInput.value.trim();
 
     const lines = [
-      "ĐẶT BÀN — JAPA RESTAURANT ĐÀ NẴNG",
+      `ĐẶT BÀN — JAPA RESTAURANT ĐÀ NẴNG (${code})`,
       `- Khách hàng: ${name}`,
       `- SĐT: ${phone}`,
       `- Thời gian: ${time} — Ngày ${date}`,
@@ -1363,10 +1638,115 @@
     return lines.join("\n");
   }
 
-  async function pushTextToZalo(text) {
-    await copyText(text);
-    const url = getZaloUrl();
-    window.open(url, "_blank", "noopener,noreferrer");
+  function buildReservationPayload(channel, code, message) {
+    const { totalPrice } = getCartSummary();
+    const hasCart = tray.size > 0 && resIncludeCart && resIncludeCart.checked;
+    return {
+      type: "reservation",
+      channel,
+      code,
+      customerName: resNameInput.value.trim(),
+      customerPhone: resPhoneInput.value.trim(),
+      date: formatDateDisplay(resDateInput.value),
+      time: resTimeInput.value,
+      guests: resGuestsInput.value,
+      area: resAreaInput.value,
+      note: resNoteInput.value.trim(),
+      itemsText: hasCart ? collectTrayItemsText() : "",
+      totalPrice: hasCart ? totalPrice : 0,
+      message
+    };
+  }
+
+  function buildOrderPayload(channel, type, message) {
+    const { totalPrice } = getCartSummary();
+    return {
+      type,
+      channel,
+      code: currentOrderCode,
+      diningModeLabel: getDiningModeLabel(),
+      tableOrAddr: orderTableOrAddr ? orderTableOrAddr.value.trim() : "",
+      customerName: orderCustomerName ? orderCustomerName.value.trim() : "",
+      customerPhone: orderCustomerPhone ? orderCustomerPhone.value.trim() : "",
+      note: orderNoteInput ? orderNoteInput.value.trim() : "",
+      itemsText: collectTrayItemsText(),
+      totalPrice,
+      message
+    };
+  }
+
+  function pushTextToChannel(channel, text, webhookPayload) {
+    const copied = copyTextSync(text);
+    const targetUrl = channel === "messenger" ? getMessengerUrl() : getZaloUrl();
+    const webhookRes = webhookPayload ? sendWebhook(webhookPayload) : { configured: false, sent: false };
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
+    return { copied, webhookRes, targetUrl };
+  }
+
+  function handleReservationSend(channel) {
+    if (!resForm.checkValidity()) {
+      resForm.reportValidity();
+      return;
+    }
+    const bookingCode = generateOrderCode();
+    lastReservationCode = bookingCode;
+    const msg = buildReservationMessage(bookingCode);
+    const payload = buildReservationPayload(channel, bookingCode, msg);
+    const { copied, webhookRes } = pushTextToChannel(channel, msg, payload);
+
+    resPreviewText.textContent = msg;
+    resResultBox.classList.remove("hidden");
+    if (resShareBtn) resShareBtn.classList.toggle("hidden", !canNativeShare());
+
+    if (resWebhookBadge) {
+      if (webhookRes.configured && webhookRes.sent) {
+        resWebhookBadge.textContent = `Đã lưu đơn ${bookingCode} về hệ thống quán`;
+        resWebhookBadge.classList.remove("hidden");
+      } else {
+        resWebhookBadge.classList.add("hidden");
+      }
+    }
+
+    if (resReadyTitle) {
+      resReadyTitle.textContent = webhookRes.configured && webhookRes.sent
+        ? `Mã ${bookingCode} — Đã gửi về hệ thống & sao chép tin nhắn`
+        : `Mã ${bookingCode} — Đã sao chép thông tin đặt bàn`;
+    }
+
+    saveDraftState();
+    const channelLabel = channel === "messenger" ? "Messenger" : "Zalo JAPA";
+    showToast(
+      copied
+        ? `Đã sao chép (${bookingCode}) & mở ${channelLabel} — hãy bấm Dán để gửi!`
+        : `Đã mở ${channelLabel} — hãy bấm Sao chép lại bên dưới nếu cần.`
+    );
+  }
+
+  function handleOrderSend(channel, type = "order") {
+    const isPaid = type === "paid_bill";
+    const msg = buildOrderMessage(isPaid);
+    lastOrderSentMessage = msg;
+    const payload = buildOrderPayload(channel, type, msg);
+    const { copied, webhookRes } = pushTextToChannel(channel, msg, payload);
+    const channelLabel = channel === "messenger" ? "Messenger" : "Zalo JAPA";
+
+    if (traySentBanner && traySentText && tray.size > 0) {
+      const savedNote = webhookRes.configured && webhookRes.sent
+        ? " &amp; đã lưu về hệ thống quán"
+        : "";
+      traySentText.innerHTML =
+        `Đã sao chép đơn <strong>${escapeHtml(currentOrderCode)}</strong>${savedNote}. ` +
+        `Trong khung chat ${channelLabel}, hãy bấm <strong>Dán (Ctrl+V)</strong> để gửi.`;
+      traySentBanner.classList.remove("hidden");
+      if (trayShareAgainBtn) trayShareAgainBtn.classList.toggle("hidden", !canNativeShare());
+    }
+
+    saveDraftState();
+    showToast(
+      copied
+        ? `Đã sao chép đơn ${currentOrderCode} & mở ${channelLabel}!`
+        : `Đã mở ${channelLabel} — vui lòng bấm Sao chép lại!`
+    );
   }
 
   // =========================================================================
@@ -1572,6 +1952,9 @@
 
   document.getElementById("trayClearBtn").addEventListener("click", () => {
     tray.clear();
+    currentOrderCode = generateOrderCode();
+    lastOrderSentMessage = "";
+    if (traySentBanner) traySentBanner.classList.add("hidden");
     renderTray();
     renderMenu();
     closeTray();
@@ -1590,29 +1973,60 @@
 
   document.querySelectorAll(".mode-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
-      diningMode = tab.dataset.mode;
-      document.querySelectorAll(".mode-tab").forEach((b) => b.classList.toggle("active", b === tab));
-      if (diningMode === "dinein") {
-        orderTableOrAddr.placeholder = "Số bàn (VD: Bàn 05) hoặc bỏ trống";
-      } else if (diningMode === "takeaway") {
-        orderTableOrAddr.placeholder = "Giờ dự kiến đến lấy món (VD: 18:30)";
-      } else {
-        orderTableOrAddr.placeholder = "Địa chỉ giao hàng tại Đà Nẵng";
+      updateTrayModeUI(tab.dataset.mode);
+      saveDraftState();
+    });
+  });
+
+  [orderTableOrAddr, orderCustomerName, orderCustomerPhone, orderNoteInput].forEach((el) => {
+    if (!el) return;
+    el.addEventListener("input", () => {
+      if (el === orderCustomerName) {
+        el.dataset.autoSynced = "";
+        syncMirrorInput(orderCustomerName, resNameInput);
+      } else if (el === orderCustomerPhone) {
+        el.dataset.autoSynced = "";
+        syncMirrorInput(orderCustomerPhone, resPhoneInput);
       }
+      saveDraftState();
     });
   });
 
   trayCopyBtn.addEventListener("click", () => {
     if (tray.size === 0) return;
-    copyText(buildOrderMessage(false), "Đã sao chép chi tiết đơn hàng!");
+    const msg = buildOrderMessage(false);
+    lastOrderSentMessage = msg;
+    copyTextSync(msg, "Đã sao chép chi tiết đơn hàng!");
+    saveDraftState();
   });
 
   document.getElementById("traySendZaloBtn").addEventListener("click", () => {
     if (tray.size === 0) return;
-    const msg = buildOrderMessage(false);
-    pushTextToZalo(msg);
-    showToast("Đã sao chép đơn & mở Zalo JAPA!");
+    handleOrderSend("zalo", "order");
   });
+
+  const traySendMessengerBtn = document.getElementById("traySendMessengerBtn");
+  if (traySendMessengerBtn) {
+    traySendMessengerBtn.addEventListener("click", () => {
+      if (tray.size === 0) return;
+      handleOrderSend("messenger", "order");
+    });
+  }
+
+  const trayCopyAgainBannerBtn = document.getElementById("trayCopyAgainBannerBtn");
+  if (trayCopyAgainBannerBtn) {
+    trayCopyAgainBannerBtn.addEventListener("click", () => {
+      const msg = lastOrderSentMessage || buildOrderMessage(false);
+      copyTextSync(msg, "Đã sao chép lại đơn hàng!");
+    });
+  }
+
+  if (trayShareAgainBtn) {
+    trayShareAgainBtn.addEventListener("click", () => {
+      const msg = lastOrderSentMessage || buildOrderMessage(false);
+      shareTextNative(`Đơn hàng JAPA ${currentOrderCode}`, msg);
+    });
+  }
 
   document.getElementById("trayPayQrBtn").addEventListener("click", openPaymentModal);
   document.getElementById("openQrQuickBtn").addEventListener("click", openPaymentModal);
@@ -1631,52 +2045,88 @@
   });
 
   document.getElementById("copyStkBtn").addEventListener("click", () => {
-    copyText(bankAccountDisplay.textContent, "Đã sao chép số tài khoản!");
+    copyTextSync(bankAccountDisplay.textContent, "Đã sao chép số tài khoản!");
   });
 
   document.getElementById("copyNoteBtn").addEventListener("click", () => {
-    copyText(transferNoteDisplay.textContent, "Đã sao chép nội dung chuyển khoản!");
+    copyTextSync(transferNoteDisplay.textContent, "Đã sao chép nội dung chuyển khoản!");
   });
 
   document.getElementById("copyFullReceiptBtn").addEventListener("click", () => {
-    copyText(buildOrderMessage(false), "Đã sao chép chi tiết hóa đơn!");
+    copyTextSync(buildOrderMessage(false), "Đã sao chép chi tiết hóa đơn!");
   });
 
   document.getElementById("confirmPaidZaloBtn").addEventListener("click", () => {
-    const msg = buildOrderMessage(true);
-    pushTextToZalo(msg);
-    showToast("Đã sao chép bill chuyển khoản & mở Zalo nhà hàng!");
+    handleOrderSend("zalo", "paid_bill");
   });
+
+  const confirmPaidMessengerBtn = document.getElementById("confirmPaidMessengerBtn");
+  if (confirmPaidMessengerBtn) {
+    confirmPaidMessengerBtn.addEventListener("click", () => {
+      handleOrderSend("messenger", "paid_bill");
+    });
+  }
 
   document.getElementById("sendCashOrderZaloBtn").addEventListener("click", () => {
-    const msg = buildOrderMessage(false);
-    pushTextToZalo(msg);
-    showToast("Đã sao chép order & mở Zalo nhà hàng!");
+    handleOrderSend("zalo", "order");
   });
 
+  const sendCashOrderMessengerBtn = document.getElementById("sendCashOrderMessengerBtn");
+  if (sendCashOrderMessengerBtn) {
+    sendCashOrderMessengerBtn.addEventListener("click", () => {
+      handleOrderSend("messenger", "order");
+    });
+  }
+
   // Reservation form events
+  [resNameInput, resPhoneInput, resDateInput, resTimeInput, resGuestsInput, resAreaInput, resNoteInput, resIncludeCart].forEach((el) => {
+    if (!el) return;
+    const evtName = el.tagName === "SELECT" || el.type === "checkbox" || el.type === "date" || el.type === "time" ? "change" : "input";
+    el.addEventListener(evtName, () => {
+      if (el === resNameInput) {
+        el.dataset.autoSynced = "";
+        syncMirrorInput(resNameInput, orderCustomerName);
+      } else if (el === resPhoneInput) {
+        el.dataset.autoSynced = "";
+        syncMirrorInput(resPhoneInput, orderCustomerPhone);
+      }
+      saveDraftState();
+    });
+  });
+
   document.getElementById("guestMinus").addEventListener("click", () => {
     const val = Math.max(1, Number(resGuestsInput.value || 1) - 1);
     resGuestsInput.value = String(val);
+    saveDraftState();
   });
 
   document.getElementById("guestPlus").addEventListener("click", () => {
     const val = Math.min(50, Number(resGuestsInput.value || 1) + 1);
     resGuestsInput.value = String(val);
+    saveDraftState();
   });
 
-  resForm.addEventListener("submit", async (e) => {
+  resForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const msg = buildReservationMessage();
-    resPreviewText.textContent = msg;
-    resResultBox.classList.remove("hidden");
-    await pushTextToZalo(msg);
-    showToast("Đã sao chép thông tin đặt bàn & mở Zalo JAPA!");
+    handleReservationSend("zalo");
   });
+
+  const resMessengerBtn = document.getElementById("resMessengerBtn");
+  if (resMessengerBtn) {
+    resMessengerBtn.addEventListener("click", () => {
+      handleReservationSend("messenger");
+    });
+  }
 
   document.getElementById("resCopyAgainBtn").addEventListener("click", () => {
-    copyText(resPreviewText.textContent, "Đã sao chép lại nội dung đặt bàn!");
+    copyTextSync(resPreviewText.textContent, "Đã sao chép lại nội dung đặt bàn!");
   });
+
+  if (resShareBtn) {
+    resShareBtn.addEventListener("click", () => {
+      shareTextNative(`Đặt bàn JAPA ${lastReservationCode || ""}`.trim(), resPreviewText.textContent);
+    });
+  }
 
   // Flipbook & Lightbox events
   bookPrevBtn.addEventListener("click", () => stepBook(-1));
@@ -1763,6 +2213,7 @@
   // =========================================================================
   // INITIAL RENDER
   // =========================================================================
+  loadDraftState();
   initReservationDefaults();
   syncZaloLinks();
   applyStaticI18n();

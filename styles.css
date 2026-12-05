@@ -17,6 +17,7 @@
   --gold-soft: rgba(215, 180, 106, 0.14);
   --crimson: #b82921;
   --zalo: #0068ff;
+  --messenger: #1877f2;
   --font-sans: "Be Vietnam Pro", "Noto Sans JP", system-ui, -apple-system, sans-serif;
   --font-serif: "Playfair Display", "Noto Sans JP", Georgia, serif;
   --font-jp: "Noto Sans JP", sans-serif;
@@ -206,6 +207,15 @@ button {
 
 .btn-zalo:hover {
   background: #1776ff;
+}
+
+.btn-messenger {
+  background: var(--messenger);
+  color: #ffffff;
+}
+
+.btn-messenger:hover {
+  background: #0d65d9;
 }
 
 .btn-outline {
@@ -989,9 +999,34 @@ button {
   cursor: pointer;
 }
 
+.res-submit-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
 .res-submit-btn {
   width: 100%;
-  margin-top: 4px;
+  margin-top: 0;
+}
+
+.res-webhook-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(24, 130, 82, 0.14);
+  color: #166534;
+  border: 1px solid rgba(24, 130, 82, 0.32);
+}
+
+@media (max-width: 540px) {
+  .res-submit-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .res-result-box {
@@ -1522,6 +1557,44 @@ button {
   color: var(--text-muted);
 }
 
+.tray-sent-banner {
+  margin-bottom: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(215, 180, 106, 0.1);
+  border: 1px solid var(--border-strong);
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.tray-sent-text strong {
+  color: var(--gold);
+}
+
+.tray-sent-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.btn-mini-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.btn-mini-link:hover {
+  color: var(--text);
+}
+
 .tray-actions-stack {
   display: flex;
   flex-direction: column;
@@ -1767,6 +1840,14 @@ button {
 .cash-total {
   font-size: 1rem;
   margin: 4px 0 8px;
+}
+
+.cash-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
 }
 
 .cash-total strong {
