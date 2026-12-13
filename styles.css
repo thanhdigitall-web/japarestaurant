@@ -86,11 +86,11 @@ button {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(14, 11, 10, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(25, 14, 12, 0.88);
+  backdrop-filter: blur(14px);
   border-top: 3px solid transparent;
   border-image: linear-gradient(90deg, #b82921, #d7b46a, #d13b2f, #d7b46a, #b82921) 1;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(215, 180, 106, 0.22);
 }
 
 .header-inner {
@@ -654,9 +654,11 @@ button {
   position: sticky;
   top: 66px;
   z-index: 40;
-  background: rgba(14, 11, 10, 0.95);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(36, 19, 16, 0.95) 0%, rgba(25, 14, 12, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(215, 180, 106, 0.24);
+  border-bottom: 1px solid rgba(209, 59, 47, 0.35);
+  box-shadow: 0 10px 28px rgba(10, 5, 4, 0.38);
   padding: 14px 0 12px;
 }
 
@@ -702,8 +704,8 @@ button {
 
 .menu-search {
   width: 100%;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  background: rgba(18, 11, 10, 0.72);
+  border: 1px solid rgba(215, 180, 106, 0.24);
   color: var(--text);
   border-radius: 6px;
   padding: 8px 12px;
@@ -718,12 +720,13 @@ button {
 
 .menu-search:focus {
   border-color: var(--gold);
+  background: rgba(24, 14, 12, 0.92);
 }
 
 .category-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
   padding-bottom: 2px;
   scrollbar-width: none;
 }
@@ -734,12 +737,12 @@ button {
 
 .cat-tab {
   flex: 0 0 auto;
-  border: 1px solid var(--border);
-  background: transparent;
+  border: 1px solid rgba(215, 180, 106, 0.2);
+  background: rgba(255, 244, 224, 0.03);
   color: var(--text-secondary);
-  padding: 6px 13px;
+  padding: 6px 12px;
   border-radius: 6px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 500;
   transition: all 0.15s ease;
 }
@@ -1325,11 +1328,13 @@ button {
 }
 
 .flipbook-wrap {
-  background: #0b0807;
-  border: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(209, 59, 47, 0.12), transparent 65%),
+    linear-gradient(160deg, #211411 0%, #140d0b 100%);
+  border: 1px solid rgba(215, 180, 106, 0.24);
   border-radius: var(--radius-lg);
   padding: clamp(14px, 2.5vw, 28px);
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
 }
 
 .flipbook-stage {
@@ -1504,7 +1509,27 @@ button {
   display: flex;
   gap: 10px;
   overflow-x: auto;
-  padding: 6px 2px 10px;
+  padding: 6px 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(215, 180, 106, 0.45) rgba(255, 255, 255, 0.05);
+}
+
+.flipbook-thumbs::-webkit-scrollbar {
+  height: 6px;
+}
+
+.flipbook-thumbs::-webkit-scrollbar-track {
+  background: rgba(255, 240, 220, 0.06);
+  border-radius: 999px;
+}
+
+.flipbook-thumbs::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, rgba(209, 59, 47, 0.72), rgba(215, 180, 106, 0.72));
+  border-radius: 999px;
+}
+
+.flipbook-thumbs::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
 }
 
 .page-thumb-btn {
@@ -2481,6 +2506,10 @@ button {
   }
   .menu-controls-right {
     flex: none;
+  }
+  .category-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
   }
   .dish-grid-2,
   .dish-grid-3,
