@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261205-4" />
+  <link rel="stylesheet" href="./styles.css?v=20261213-1" />
 </head>
 <body>
   <!-- Header -->
@@ -67,6 +67,7 @@
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
         <a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm" id="headerFanpageBtn">Fanpage</a>
+        <a href="#google-map" class="btn btn-text btn-sm" id="headerMapBtn" data-i18n="nav_map">Bản đồ</a>
         <button type="button" class="btn btn-text btn-sm" id="openOriginalMenuBtn" data-i18n="nav_original">Menu ảnh gốc</button>
         <a href="#reservation" class="btn btn-outline btn-sm" id="headerReserveBtn" data-i18n="nav_reserve">Đặt bàn</a>
         <a href="#menu" class="btn btn-primary btn-sm" id="headerMenuCta" data-i18n="nav_menu">Thực đơn</a>
@@ -77,12 +78,59 @@
   <main>
     <!-- Hero -->
     <section class="hero">
+      <div class="hero-jp-ambience" aria-hidden="true">
+        <svg class="lantern-svg lantern-left" viewBox="0 0 80 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="0" x2="40" y2="18" stroke="#d7b46a" stroke-width="2" />
+          <rect x="25" y="18" width="30" height="8" rx="3" fill="#2a1d17" stroke="#d7b46a" stroke-width="1.2" />
+          <ellipse cx="40" cy="70" rx="31" ry="44" fill="url(#lanternGlow)" stroke="#e05344" stroke-width="1.5" />
+          <path d="M13 54 Q40 60 67 54 M10 70 Q40 76 70 70 M13 86 Q40 92 67 86" stroke="rgba(40,12,10,0.45)" stroke-width="1.3" />
+          <rect x="26" y="112" width="28" height="8" rx="3" fill="#2a1d17" stroke="#d7b46a" stroke-width="1.2" />
+          <line x1="40" y1="120" x2="40" y2="146" stroke="#d7b46a" stroke-width="2" />
+          <text x="40" y="74" text-anchor="middle" fill="#fff3d6" font-size="14" font-weight="700" font-family="Noto Sans JP, sans-serif">和</text>
+          <defs>
+            <radialGradient id="lanternGlow" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#ff8a5b" />
+              <stop offset="55%" stop-color="#d43528" />
+              <stop offset="100%" stop-color="#7d1712" />
+            </radialGradient>
+          </defs>
+        </svg>
+        <svg class="sakura-svg" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 26 C26 12, 36 16, 30 30 C24 38, 12 34, 18 26 Z" fill="rgba(235, 156, 164, 0.34)" />
+          <path d="M96 18 C108 10, 114 20, 102 28 C94 32, 88 24, 96 18 Z" fill="rgba(235, 156, 164, 0.28)" />
+          <path d="M148 56 C160 48, 168 58, 156 66 C146 70, 140 62, 148 56 Z" fill="rgba(235, 156, 164, 0.32)" />
+          <path d="M58 84 C68 76, 76 86, 64 94 C56 98, 50 90, 58 84 Z" fill="rgba(215, 180, 106, 0.25)" />
+        </svg>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-eyebrow-row">
-            <span class="hero-jp-mark" lang="ja">和食 · ジャパ</span>
+            <span class="jp-hanko" aria-hidden="true" lang="ja">ジャパ</span>
+            <span class="hero-jp-mark" lang="ja">和食 · 本格日本料理</span>
             <span class="hero-divider-line" aria-hidden="true"></span>
-            <span class="hero-loc">187 Đường 30 Tháng 4, Đà Nẵng</span>
+            <a href="#google-map" class="hero-loc hero-loc-link">187 Đường 30 Tháng 4, Đà Nẵng · Bản đồ ↗</a>
+          </div>
+
+          <div class="hero-trust-row">
+            <a href="#google-map" class="hero-review-badge" id="heroReviewBadge" title="Xem bản đồ Google Maps & đánh giá JAPA Restaurant">
+              <span class="google-g-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16">
+                  <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z" />
+                  <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z" />
+                  <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.8-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.1 0 10 0 12s.6 3.9 1.6 5.6l3.7-2.8z" />
+                  <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z" />
+                </svg>
+              </span>
+              <span class="review-stars" aria-label="5 trên 5 sao">★★★★★</span>
+              <strong class="review-score" id="heroReviewScore">5.0</strong>
+              <span class="review-count-wrap"><strong id="heroReviewCount">320+</strong> <span data-i18n="hero_review_sub">đánh giá thực khách · Xem bản đồ</span></span>
+            </a>
+
+            <span class="open-status-pill">
+              <span class="status-pulse" aria-hidden="true"></span>
+              <span data-i18n="hero_open_status">Đang mở cửa · 10:00 – 23:00</span>
+            </span>
           </div>
 
           <h1 class="hero-headline">
@@ -100,6 +148,25 @@
             <button type="button" class="btn btn-outline btn-lg" id="heroOriginalBtn" data-i18n="hero_cta_pages">24 trang menu gốc</button>
           </div>
 
+          <div class="jp-craft-strip" aria-label="Tinh hoa ẩm thực Nhật Bản">
+            <div class="jp-craft-chip craft-red">
+              <span class="craft-kanji" lang="ja">鮮</span>
+              <span data-i18n="jp_craft_fresh">Tươi mỗi ngày</span>
+            </div>
+            <div class="jp-craft-chip craft-gold">
+              <span class="craft-kanji" lang="ja">焼</span>
+              <span data-i18n="jp_craft_grill">Than hoa &amp; Wagyu A5</span>
+            </div>
+            <div class="jp-craft-chip craft-indigo">
+              <span class="craft-kanji" lang="ja">酒</span>
+              <span data-i18n="jp_craft_sake">Sake &amp; Cocktail</span>
+            </div>
+            <div class="jp-craft-chip craft-matcha">
+              <span class="craft-kanji" lang="ja">和</span>
+              <span data-i18n="jp_craft_omotenashi">Hiếu khách chuẩn Nhật</span>
+            </div>
+          </div>
+
           <div class="hero-facts">
             <div class="fact-item">
               <span class="fact-label" data-i18n="fact_hours_lbl">Giờ mở cửa</span>
@@ -114,8 +181,12 @@
               <strong class="fact-val" data-i18n="fact_pay_val">QR tại bàn &amp; Quầy</strong>
             </div>
             <div class="fact-item">
-              <span class="fact-label">Fanpage</span>
-              <a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer" class="fact-val fact-link">Facebook JAPA</a>
+              <span class="fact-label">Google Maps &amp; FB</span>
+              <div class="fact-multi-links">
+                <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="fact-val fact-link" id="heroMapLink">Google Maps</a>
+                <span>·</span>
+                <a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer" class="fact-val fact-link">Facebook</a>
+              </div>
             </div>
           </div>
         </div>
@@ -574,6 +645,7 @@
               <a href="https://m.me/japarestaurantdanang" target="_blank" rel="noopener noreferrer" class="btn btn-messenger btn-sm" id="directMessengerLink" data-i18n="res_open_messenger_direct">
                 Mở Messenger
               </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-washi-outline btn-sm" id="resGoogleMapLink">Google Maps ↗</a>
               <a href="tel:0357752290" class="btn btn-washi-outline btn-sm">Gọi điện</a>
               <a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer" class="btn btn-washi-outline btn-sm">Facebook</a>
             </div>
@@ -655,6 +727,69 @@
               </div>
             </div>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Maps & Reviews Section -->
+    <section class="jp-map-section container" id="google-map" aria-labelledby="mapSectionTitle">
+      <div class="map-header">
+        <div>
+          <span class="menu-jp-label jp-accent-label" lang="ja" data-i18n="map_eyebrow">アクセス · GOOGLE MAPS &amp; ĐÁNH GIÁ</span>
+          <h2 class="strip-title" id="mapSectionTitle" data-i18n="map_title">Bản đồ &amp; Đánh giá thực khách</h2>
+          <p class="strip-sub" data-i18n="map_sub">Tọa lạc tại trung tâm Hải Châu, Đà Nẵng — dễ tìm, có chỗ đậu xe thuận tiện.</p>
+        </div>
+        <div class="map-header-actions">
+          <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="mapOpenExternalBtn" data-i18n="map_btn_directions">Chỉ đường trên Google Maps ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="mapReviewExternalBtn" data-i18n="map_btn_review">Xem đánh giá ↗</a>
+        </div>
+      </div>
+
+      <div class="map-grid">
+        <div class="map-rating-card">
+          <div class="map-score-row">
+            <div class="map-score-main">
+              <strong class="map-score-num" id="mapReviewScore">5.0</strong>
+              <div>
+                <div class="review-stars" aria-label="5 trên 5 sao">★★★★★</div>
+                <div class="map-review-meta">
+                  <strong id="mapReviewCount">320+</strong> <span data-i18n="hero_review_sub">đánh giá thực khách · Xem bản đồ</span>
+                </div>
+              </div>
+            </div>
+            <span class="jp-hanko jp-hanko-lg" aria-hidden="true" lang="ja">満点</span>
+          </div>
+
+          <ul class="map-highlights">
+            <li><span class="hl-kanji" lang="ja">鮮</span><span data-i18n="map_highlight_1">Sashimi cá hồi, cá ngừ &amp; sò điệp cắt tươi mỗi ngày</span></li>
+            <li><span class="hl-kanji" lang="ja">和</span><span data-i18n="map_highlight_2">Không gian ấm cúng đậm chất Nhật cho gia đình &amp; hẹn hò</span></li>
+            <li><span class="hl-kanji" lang="ja">心</span><span data-i18n="map_highlight_3">Phục vụ tận tâm theo tinh thần hiếu khách Omotenashi</span></li>
+          </ul>
+
+          <div class="map-address-box">
+            <p><strong>JAPA Restaurant Đà Nẵng</strong></p>
+            <p>187 Đường 30 Tháng 4, P. Hòa Cường Bắc, Q. Hải Châu, Đà Nẵng</p>
+            <p>10:00 – 23:00 · <a href="tel:0357752290">0357 752 290</a></p>
+          </div>
+        </div>
+
+        <div class="map-frame-card">
+          <div class="map-frame-bar">
+            <span class="noren-tag" lang="ja">店舗案内</span>
+            <span>JAPA Restaurant · 187 Đường 30 Tháng 4, Hải Châu</span>
+          </div>
+          <iframe
+            id="googleMapFrame"
+            title="Bản đồ Google Maps JAPA Restaurant - 187 Đường 30 Tháng 4, Đà Nẵng"
+            src="https://maps.google.com/maps?q=187+Duong+30+Thang+4,+Hoa+Cuong+Bac,+Hai+Chau,+Da+Nang&hl=vi&z=17&output=embed"
+            loading="eager"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <div class="map-frame-footer">
+            <span>187 Đường 30 Tháng 4, Hòa Cường Bắc, Hải Châu</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" id="mapFrameDirectLink">Mở Google Maps ↗</a>
+          </div>
         </div>
       </div>
     </section>
@@ -877,11 +1012,12 @@
         <a href="#top" data-i18n="back_top">Lên đầu trang</a>
         <a href="#menu" data-i18n="nav_menu">Thực đơn</a>
         <a href="#reservation" data-i18n="nav_reserve">Đặt bàn</a>
+        <a href="#google-map" id="footerMapLink" data-i18n="nav_map">Bản đồ</a>
         <a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer">Facebook</a>
       </div>
     </div>
   </footer>
 
-  <script src="./app.js?v=20261205-4"></script>
+  <script src="./app.js?v=20261213-1"></script>
 </body>
 </html>

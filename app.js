@@ -11,6 +11,10 @@
     zaloPhone: "0357752290",
     facebookUrl: "https://www.facebook.com/japarestaurantdanang",
     messengerUrl: "https://m.me/japarestaurantdanang",
+    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang",
+    googleMapsEmbedUrl: "https://maps.google.com/maps?q=187+Duong+30+Thang+4,+Hoa+Cuong+Bac,+Hai+Chau,+Da+Nang&hl=vi&z=17&output=embed",
+    reviewRating: "5.0",
+    reviewCountLabel: "320+",
     webhookUrl: "", // Dán URL Web App từ Google Apps Script (xem file google-apps-script-webhook.gs) để tự lưu đơn & báo Telegram
     bankId: "TCB",
     bankName: "Techcombank",
@@ -58,8 +62,23 @@
   const UI_TEXT = {
     vi: {
       nav_original: "Menu ảnh gốc",
+      nav_map: "Bản đồ",
       nav_reserve: "Đặt bàn",
       nav_menu: "Thực đơn",
+      hero_review_sub: "đánh giá thực khách · Xem bản đồ",
+      hero_open_status: "Đang mở cửa · 10:00 – 23:00",
+      jp_craft_fresh: "Tươi mỗi ngày",
+      jp_craft_grill: "Than hoa & Wagyu A5",
+      jp_craft_sake: "Sake & Cocktail",
+      jp_craft_omotenashi: "Hiếu khách chuẩn Nhật",
+      map_eyebrow: "アクセス · GOOGLE MAPS & ĐÁNH GIÁ",
+      map_title: "Bản đồ & Đánh giá thực khách",
+      map_sub: "Tọa lạc tại trung tâm Hải Châu, Đà Nẵng — dễ tìm, có chỗ đậu xe thuận tiện.",
+      map_btn_directions: "Chỉ đường trên Google Maps ↗",
+      map_btn_review: "Xem đánh giá ↗",
+      map_highlight_1: "Sashimi cá hồi, cá ngừ & sò điệp cắt tươi mỗi ngày",
+      map_highlight_2: "Không gian ấm cúng đậm chất Nhật cho gia đình & hẹn hò",
+      map_highlight_3: "Phục vụ tận tâm theo tinh thần hiếu khách Omotenashi",
       hero_subline: "Sushi, Sashimi tươi sống, Wagyu A5 & Món nướng Nhật Bản",
       hero_desc:
         "Xem thực đơn đầy đủ kèm giá, chọn món thanh toán bằng mã QR tại bàn hoặc đặt bàn trực tiếp qua Zalo của nhà hàng.",
@@ -143,8 +162,23 @@
     },
     jp: {
       nav_original: "原本メニュー",
+      nav_map: "アクセス",
       nav_reserve: "席予約",
       nav_menu: "メニュー",
+      hero_review_sub: "件の口コミ · マップを見る",
+      hero_open_status: "営業中 · 10:00 – 23:00",
+      jp_craft_fresh: "毎日直送",
+      jp_craft_grill: "炭火・A5和牛",
+      jp_craft_sake: "地酒・カクテル",
+      jp_craft_omotenashi: "おもてなし",
+      map_eyebrow: "アクセス · マップ＆評価",
+      map_title: "アクセス・お客様の声",
+      map_sub: "ダナン中心部ハイチャウ区、アクセス便利な好立地。",
+      map_btn_directions: "Googleマップでルート検索 ↗",
+      map_btn_review: "口コミを見る ↗",
+      map_highlight_1: "サーモン・マグロ・ホタテの鮮度抜群な刺身",
+      map_highlight_2: "ご家族やデートに最適な和のくつろぎ空間",
+      map_highlight_3: "真心込めたおもてなしの接客",
       hero_subline: "新鮮な刺身・寿司・A5和牛・日本料理",
       hero_desc:
         "ダナン187 Đường 30 Tháng 4の日本料理店。QRコード決済でのご注文・Zaloでの席予約に対応しています。",
@@ -227,8 +261,23 @@
     },
     en: {
       nav_original: "Original menu",
+      nav_map: "Map",
       nav_reserve: "Reserve",
       nav_menu: "Menu",
+      hero_review_sub: "guest reviews · View map",
+      hero_open_status: "Open daily · 10:00 – 23:00",
+      jp_craft_fresh: "Fresh daily",
+      jp_craft_grill: "Charcoal & A5 Wagyu",
+      jp_craft_sake: "Sake & Cocktails",
+      jp_craft_omotenashi: "Omotenashi",
+      map_eyebrow: "LOCATION · GOOGLE MAPS & REVIEWS",
+      map_title: "Directions & Guest Reviews",
+      map_sub: "Located in central Hai Chau, Da Nang — easy access & convenient parking.",
+      map_btn_directions: "Get Google Maps Directions ↗",
+      map_btn_review: "Read Reviews ↗",
+      map_highlight_1: "Daily fresh-cut Salmon, Tuna & Scallop Sashimi",
+      map_highlight_2: "Warm Japanese ambiance for family dinners & dates",
+      map_highlight_3: "Attentive Omotenashi hospitality",
       hero_subline: "Fresh Sashimi, Sushi, A5 Wagyu & Japanese Grill",
       hero_desc:
         "Browse our full menu with prices, pay at your table via QR code, or book a table directly on Zalo.",
@@ -904,6 +953,37 @@
     if (directMessengerLink) directMessengerLink.href = messengerUrl;
     if (resOpenMessengerBtn) resOpenMessengerBtn.href = messengerUrl;
     if (resZaloDisplay) resZaloDisplay.textContent = raw;
+  }
+
+  function syncGoogleInfo() {
+    const mapsUrl = (restaurantConfig.googleMapsUrl || DEFAULT_CONFIG.googleMapsUrl).trim();
+    const embedUrl = (restaurantConfig.googleMapsEmbedUrl || DEFAULT_CONFIG.googleMapsEmbedUrl).trim();
+    const rating = restaurantConfig.reviewRating || "5.0";
+    const countLabel = restaurantConfig.reviewCountLabel || "320+";
+
+    const heroScore = document.getElementById("heroReviewScore");
+    const heroCount = document.getElementById("heroReviewCount");
+    const mapScore = document.getElementById("mapReviewScore");
+    const mapCount = document.getElementById("mapReviewCount");
+    const heroMapLink = document.getElementById("heroMapLink");
+    const mapOpenExternalBtn = document.getElementById("mapOpenExternalBtn");
+    const mapReviewExternalBtn = document.getElementById("mapReviewExternalBtn");
+    const resGoogleMapLink = document.getElementById("resGoogleMapLink");
+    const mapFrameDirectLink = document.getElementById("mapFrameDirectLink");
+    const mapFrame = document.getElementById("googleMapFrame");
+
+    if (heroScore) heroScore.textContent = rating;
+    if (heroCount) heroCount.textContent = countLabel;
+    if (mapScore) mapScore.textContent = rating;
+    if (mapCount) mapCount.textContent = countLabel;
+    if (heroMapLink) heroMapLink.href = mapsUrl;
+    if (mapOpenExternalBtn) mapOpenExternalBtn.href = mapsUrl;
+    if (mapReviewExternalBtn) mapReviewExternalBtn.href = mapsUrl;
+    if (resGoogleMapLink) resGoogleMapLink.href = mapsUrl;
+    if (mapFrameDirectLink) mapFrameDirectLink.href = mapsUrl;
+    if (mapFrame && embedUrl && mapFrame.src !== embedUrl) {
+      mapFrame.src = embedUrl;
+    }
   }
 
   function canNativeShare() {
@@ -2133,6 +2213,7 @@
   loadDraftState();
   initReservationDefaults();
   syncZaloLinks();
+  syncGoogleInfo();
   applyStaticI18n();
   renderMenu();
   renderOriginalPagesStrip();
