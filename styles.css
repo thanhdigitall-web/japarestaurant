@@ -673,7 +673,15 @@ button {
 .menu-title-wrap {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.menu-vat-note {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--gold);
+  opacity: 0.92;
 }
 
 .menu-jp-label {
