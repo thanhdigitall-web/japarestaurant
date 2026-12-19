@@ -78,6 +78,7 @@
       nav_menu: "Thực đơn",
       hero_review_sub: "đánh giá thực khách · Xem bản đồ",
       hero_open_status: "Đang mở cửa · 10:00 – 23:00",
+      ny_2027_badge: "Chúc Mừng Năm Mới 2027 · 迎春",
       qr_google_btn: "Mã QR Đánh giá GG",
       qr_tripadvisor_btn: "Mã QR TripAdvisor",
       map_btn_qr_reviews: "Mã QR Đánh giá",
@@ -192,6 +193,7 @@
       nav_menu: "メニュー",
       hero_review_sub: "件の口コミ · マップを見る",
       hero_open_status: "営業中 · 10:00 – 23:00",
+      ny_2027_badge: "謹賀新年 2027 · 明けましておめでとう",
       qr_google_btn: "Google口コミQR",
       qr_tripadvisor_btn: "TripAdvisor QR",
       map_btn_qr_reviews: "口コミQRコード",
@@ -305,6 +307,7 @@
       nav_menu: "Menu",
       hero_review_sub: "guest reviews · View map",
       hero_open_status: "Open daily · 10:00 – 23:00",
+      ny_2027_badge: "Happy New Year 2027 · 迎春",
       qr_google_btn: "Google Review QR",
       qr_tripadvisor_btn: "TripAdvisor QR",
       map_btn_qr_reviews: "Review QR Codes",
@@ -2574,6 +2577,195 @@
   if (reviewQrBackdrop) reviewQrBackdrop.addEventListener("click", closeReviewQrModal);
 
   // =========================================================================
+  // HIỆU ỨNG MỪNG NĂM MỚI 2027 (KINPAKU GOLD DUST & HANABI)
+  // =========================================================================
+  function initNewYear2027Effect() {
+    const canvas = document.getElementById("ny2027Canvas");
+    const badge = document.getElementById("ny2027Badge");
+    if (!canvas || !canvas.getContext) return;
+    const prefersReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = 0;
+    let lastTs = 0;
+    let nextBurstAt = 450;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth || 1280;
+      height = window.innerHeight || 800;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    const motionScale = prefersReduced ? 0.2 : 1;
+    const motes = Array.from({ length: 28 }, (_, idx) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.1 + Math.random() * 1.9,
+      vy: -(0.14 + Math.random() * 0.24) * motionScale,
+      vx: (Math.random() - 0.5) * 0.14 * motionScale,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.22 + Math.random() * 0.26,
+      isStar: idx % 4 === 0,
+      isCrimson: idx % 7 === 0
+    }));
+
+    const bursts = [];
+
+    function spawnBurst(cx, cy, count, forceCrimson) {
+      const rays = count || 16;
+      const particles = [];
+      for (let i = 0; i < rays; i++) {
+        const angle = (Math.PI * 2 * i) / rays + (Math.random() - 0.5) * 0.16;
+        const speed = (0.75 + Math.random() * 1.05) * (prefersReduced ? 0.45 : 1);
+        particles.push({
+          x: cx,
+          y: cy,
+          px: cx,
+          py: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 1.1 + Math.random() * 1.0
+        });
+      }
+      bursts.push({
+        life: 0,
+        maxLife: prefersReduced ? 1100 : 1450,
+        particles,
+        isCrimson: typeof forceCrimson === "boolean" ? forceCrimson : Math.random() > 0.5
+      });
+    }
+
+    function drawFourPointStar(x, y, radius, fillStyle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = fillStyle;
+      ctx.beginPath();
+      const inner = radius * 0.28;
+      ctx.moveTo(0, -radius);
+      ctx.lineTo(inner, -inner);
+      ctx.lineTo(radius, 0);
+      ctx.lineTo(inner, inner);
+      ctx.lineTo(0, radius);
+      ctx.lineTo(-inner, inner);
+      ctx.lineTo(-radius, 0);
+      ctx.lineTo(-inner, -inner);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    if (badge) {
+      badge.addEventListener("click", () => {
+        const rect = badge.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 18, false);
+        spawnBurst(Math.min(width - 90, width * 0.78), Math.max(95, height * 0.2), 16, true);
+        const msg = currentLang === "jp"
+          ? "謹賀新年 2027 — JAPAより新年のご多幸をお祈り申し上げます。"
+          : currentLang === "en"
+            ? "Happy New Year 2027 from JAPA Restaurant Da Nang!"
+            : "Chúc Mừng Năm Mới 2027 — JAPA Restaurant kính chúc quý khách An Khang!";
+        showToast(msg);
+      });
+    }
+
+    function frame(ts) {
+      if (document.hidden) {
+        lastTs = ts;
+        rafId = requestAnimationFrame(frame);
+        return;
+      }
+      const dt = lastTs ? Math.min(48, ts - lastTs) : 16;
+      lastTs = ts;
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        m.phase += (prefersReduced ? 0.008 : 0.02) * (dt / 16);
+        m.x += m.vx * (dt / 16) + (prefersReduced ? 0 : Math.sin(m.phase) * 0.08);
+        m.y += m.vy * (dt / 16);
+        if (m.y < -12) {
+          m.y = height + 12;
+          m.x = Math.random() * width;
+        }
+        if (m.x < -12) m.x = width + 12;
+        if (m.x > width + 12) m.x = -12;
+
+        const twinkle = 0.65 + 0.35 * Math.sin(m.phase * 1.4);
+        const opacity = (m.alpha * twinkle).toFixed(3);
+        const color = m.isCrimson
+          ? `rgba(222, 62, 50, ${opacity})`
+          : `rgba(224, 190, 124, ${opacity})`;
+
+        if (m.isStar) {
+          drawFourPointStar(m.x, m.y, m.r * 2.3, color);
+        } else {
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
+      }
+
+      if (!prefersReduced && ts >= nextBurstAt) {
+        const bx = width * (0.14 + Math.random() * 0.72);
+        const by = height * (0.1 + Math.random() * 0.24);
+        spawnBurst(bx, by, 16);
+        nextBurstAt = ts + 3800 + Math.random() * 2400;
+      }
+
+      for (let b = bursts.length - 1; b >= 0; b--) {
+        const burst = bursts[b];
+        burst.life += dt;
+        const p = burst.life / burst.maxLife;
+        if (p >= 1) {
+          bursts.splice(b, 1);
+          continue;
+        }
+        const fade = p < 0.18 ? p / 0.18 : Math.pow(1 - (p - 0.18) / 0.82, 1.35);
+        for (let k = 0; k < burst.particles.length; k++) {
+          const pt = burst.particles[k];
+          pt.px = pt.x;
+          pt.py = pt.y;
+          pt.vx *= 0.985;
+          pt.vy = pt.vy * 0.985 + 0.008 * (dt / 16);
+          pt.x += pt.vx * (dt / 16);
+          pt.y += pt.vy * (dt / 16);
+
+          ctx.strokeStyle = burst.isCrimson
+            ? `rgba(220, 62, 50, ${(0.52 * fade).toFixed(3)})`
+            : `rgba(224, 190, 124, ${(0.5 * fade).toFixed(3)})`;
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.moveTo(pt.px, pt.py);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+
+          ctx.fillStyle = burst.isCrimson
+            ? `rgba(255, 206, 158, ${(0.64 * fade).toFixed(3)})`
+            : `rgba(250, 236, 206, ${(0.62 * fade).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    rafId = requestAnimationFrame(frame);
+  }
+
+  // =========================================================================
   // INITIAL RENDER
   // =========================================================================
   loadDraftState();
@@ -2585,4 +2777,5 @@
   renderOriginalPagesStrip();
   renderTray();
   initAnalytics();
+  initNewYear2027Effect();
 })();

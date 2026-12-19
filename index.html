@@ -7,7 +7,7 @@
   <meta name="description" content="Thực đơn JAPA Restaurant - nhà hàng Nhật tại 187 Đường 30 Tháng 4, Hải Châu, Đà Nẵng: 124 món Sushi, Sashimi, Wagyu A5, Lẩu, Xiên nướng và 41 đồ uống. Đặt bàn Zalo 0357 752 290." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://japadanang.com/" />
-  <meta name="theme-color" content="#0e0b0a" />
+  <meta name="theme-color" content="#060403" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="geo.region" content="VN-DN" />
   <meta name="geo.placename" content="Đà Nẵng" />
@@ -50,9 +50,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261219-4" />
+  <link rel="stylesheet" href="./styles.css?v=20261219-8" />
 </head>
 <body>
+  <canvas class="ny-2027-canvas" id="ny2027Canvas" aria-hidden="true"></canvas>
   <!-- Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -89,17 +90,17 @@
           <text x="40" y="74" text-anchor="middle" fill="#fff3d6" font-size="14" font-weight="700" font-family="Noto Sans JP, sans-serif">和</text>
           <defs>
             <radialGradient id="lanternGlow" cx="50%" cy="45%" r="55%">
-              <stop offset="0%" stop-color="#ff8a5b" />
-              <stop offset="55%" stop-color="#d43528" />
-              <stop offset="100%" stop-color="#7d1712" />
+              <stop offset="0%" stop-color="#ff7a4d" />
+              <stop offset="55%" stop-color="#cf2f26" />
+              <stop offset="100%" stop-color="#781510" />
             </radialGradient>
           </defs>
         </svg>
         <svg class="sakura-svg" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M18 26 C26 12, 36 16, 30 30 C24 38, 12 34, 18 26 Z" fill="rgba(235, 156, 164, 0.34)" />
-          <path d="M96 18 C108 10, 114 20, 102 28 C94 32, 88 24, 96 18 Z" fill="rgba(235, 156, 164, 0.28)" />
-          <path d="M148 56 C160 48, 168 58, 156 66 C146 70, 140 62, 148 56 Z" fill="rgba(235, 156, 164, 0.32)" />
-          <path d="M58 84 C68 76, 76 86, 64 94 C56 98, 50 90, 58 84 Z" fill="rgba(215, 180, 106, 0.25)" />
+          <path d="M18 26 C26 12, 36 16, 30 30 C24 38, 12 34, 18 26 Z" fill="rgba(201, 166, 103, 0.16)" />
+          <path d="M96 18 C108 10, 114 20, 102 28 C94 32, 88 24, 96 18 Z" fill="rgba(201, 166, 103, 0.12)" />
+          <path d="M148 56 C160 48, 168 58, 156 66 C146 70, 140 62, 148 56 Z" fill="rgba(201, 166, 103, 0.15)" />
+          <path d="M58 84 C68 76, 76 86, 64 94 C56 98, 50 90, 58 84 Z" fill="rgba(201, 166, 103, 0.11)" />
         </svg>
       </div>
 
@@ -131,6 +132,11 @@
               <span class="status-pulse" aria-hidden="true"></span>
               <span data-i18n="hero_open_status">Đang mở cửa · 10:00 – 23:00</span>
             </span>
+
+            <button type="button" class="ny-2027-pill" id="ny2027Badge" title="Chúc Mừng Năm Mới 2027">
+              <span class="ny-spark-mark" aria-hidden="true">✦</span>
+              <span data-i18n="ny_2027_badge">Chúc Mừng Năm Mới 2027 · 迎春</span>
+            </button>
 
             <div class="hero-review-qr-bar" aria-label="Mã QR đánh giá nhà hàng">
               <button type="button" class="review-qr-pill qr-pill-google" id="heroGoogleQrBtn" title="Mở mã QR đánh giá Google Maps">
@@ -1107,6 +1113,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261219-5"></script>
+  <script src="./app.js?v=20261219-8"></script>
 </body>
 </html>
