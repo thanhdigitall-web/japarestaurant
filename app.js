@@ -16,7 +16,7 @@
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang",
     googleMapsEmbedUrl: "https://maps.google.com/maps?q=187+Duong+30+Thang+4,+Hoa+Cuong+Bac,+Hai+Chau,+Da+Nang&hl=vi&z=17&output=embed",
     googleReviewUrl: "https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang", // Có thể dán trực tiếp link g.page/r/.../review từ Google Business Profile của quán
-    tripadvisorUrl: "https://www.tripadvisor.com/Search?q=JAPA+Restaurant+187+30+Thang+4+Da+Nang", // Dán link Restaurant_Review chính thức trên TripAdvisor khi quán có trang riêng
+    tripadvisorUrl: "https://www.tripadvisor.com/Restaurant_Review-g298085-d34668738-Reviews-JAPA_Restaurant_Sushi_Nu_ng-Da_Nang.html",
     reviewRating: "5.0",
     reviewCountLabel: "320+",
     webhookUrl: "", // Dán URL Web App từ Google Apps Script (file google-apps-script-webhook.gs) để lưu đơn + đo lường click về Sheet & báo cáo hàng tháng qua email
