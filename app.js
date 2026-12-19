@@ -15,6 +15,8 @@
     messengerUrl: "https://m.me/japarestaurantdanang",
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang",
     googleMapsEmbedUrl: "https://maps.google.com/maps?q=187+Duong+30+Thang+4,+Hoa+Cuong+Bac,+Hai+Chau,+Da+Nang&hl=vi&z=17&output=embed",
+    googleReviewUrl: "https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang", // Có thể dán trực tiếp link g.page/r/.../review từ Google Business Profile của quán
+    tripadvisorUrl: "https://www.tripadvisor.com/Search?q=JAPA+Restaurant+187+30+Thang+4+Da+Nang", // Dán link Restaurant_Review chính thức trên TripAdvisor khi quán có trang riêng
     reviewRating: "5.0",
     reviewCountLabel: "320+",
     webhookUrl: "", // Dán URL Web App từ Google Apps Script (file google-apps-script-webhook.gs) để lưu đơn + đo lường click về Sheet & báo cáo hàng tháng qua email
@@ -74,6 +76,16 @@
       nav_menu: "Thực đơn",
       hero_review_sub: "đánh giá thực khách · Xem bản đồ",
       hero_open_status: "Đang mở cửa · 10:00 – 23:00",
+      qr_google_btn: "Mã QR Đánh giá GG",
+      qr_tripadvisor_btn: "Mã QR TripAdvisor",
+      map_btn_qr_reviews: "Mã QR Đánh giá",
+      rev_qr_title: "Quét mã QR đánh giá JAPA Restaurant",
+      rev_qr_gg_title: "Đánh giá Google Maps",
+      rev_qr_gg_desc: "Quét mã QR bằng camera điện thoại để xem hoặc gửi đánh giá JAPA trên Google.",
+      rev_qr_ta_title: "Đánh giá TripAdvisor",
+      rev_qr_ta_desc: "Quét mã QR để tìm và gửi đánh giá JAPA Restaurant trên TripAdvisor.",
+      rev_qr_open_gg: "Mở đánh giá Google ↗",
+      rev_qr_open_ta: "Mở TripAdvisor ↗",
       jp_craft_fresh: "Tươi mỗi ngày",
       jp_craft_grill: "Than hoa & Wagyu A5",
       jp_craft_sake: "Sake & Cocktail",
@@ -176,6 +188,16 @@
       nav_menu: "メニュー",
       hero_review_sub: "件の口コミ · マップを見る",
       hero_open_status: "営業中 · 10:00 – 23:00",
+      qr_google_btn: "Google口コミQR",
+      qr_tripadvisor_btn: "TripAdvisor QR",
+      map_btn_qr_reviews: "口コミQRコード",
+      rev_qr_title: "JAPA Restaurant 口コミQRコード",
+      rev_qr_gg_title: "Googleマップで評価",
+      rev_qr_gg_desc: "スマホのカメラで読み取り、Googleマップの口コミ投稿・閲覧ができます。",
+      rev_qr_ta_title: "TripAdvisorで評価",
+      rev_qr_ta_desc: "QRコードを読み取り、TripAdvisorでJAPAを検索・評価できます。",
+      rev_qr_open_gg: "Googleを開く ↗",
+      rev_qr_open_ta: "TripAdvisorを開く ↗",
       jp_craft_fresh: "毎日直送",
       jp_craft_grill: "炭火・A5和牛",
       jp_craft_sake: "地酒・カクテル",
@@ -277,6 +299,16 @@
       nav_menu: "Menu",
       hero_review_sub: "guest reviews · View map",
       hero_open_status: "Open daily · 10:00 – 23:00",
+      qr_google_btn: "Google Review QR",
+      qr_tripadvisor_btn: "TripAdvisor QR",
+      map_btn_qr_reviews: "Review QR Codes",
+      rev_qr_title: "Scan QR to Review JAPA Restaurant",
+      rev_qr_gg_title: "Review on Google Maps",
+      rev_qr_gg_desc: "Scan with your phone camera to view or leave a Google review.",
+      rev_qr_ta_title: "Review on TripAdvisor",
+      rev_qr_ta_desc: "Scan to find and review JAPA Restaurant on TripAdvisor.",
+      rev_qr_open_gg: "Open Google Reviews ↗",
+      rev_qr_open_ta: "Open TripAdvisor ↗",
       jp_craft_fresh: "Fresh daily",
       jp_craft_grill: "Charcoal & A5 Wagyu",
       jp_craft_sake: "Sake & Cocktails",
@@ -978,6 +1010,8 @@
 
   function syncGoogleInfo() {
     const mapsUrl = (restaurantConfig.googleMapsUrl || DEFAULT_CONFIG.googleMapsUrl).trim();
+    const googleReviewUrl = (restaurantConfig.googleReviewUrl || mapsUrl).trim();
+    const tripadvisorUrl = (restaurantConfig.tripadvisorUrl || DEFAULT_CONFIG.tripadvisorUrl).trim();
     const embedUrl = (restaurantConfig.googleMapsEmbedUrl || DEFAULT_CONFIG.googleMapsEmbedUrl).trim();
     const rating = restaurantConfig.reviewRating || "5.0";
     const countLabel = restaurantConfig.reviewCountLabel || "320+";
@@ -991,6 +1025,8 @@
     const mapReviewExternalBtn = document.getElementById("mapReviewExternalBtn");
     const resGoogleMapLink = document.getElementById("resGoogleMapLink");
     const mapFrameDirectLink = document.getElementById("mapFrameDirectLink");
+    const googleReviewDirectLink = document.getElementById("googleReviewDirectLink");
+    const tripadvisorDirectLink = document.getElementById("tripadvisorDirectLink");
     const mapFrame = document.getElementById("googleMapFrame");
 
     if (heroScore) heroScore.textContent = rating;
@@ -999,12 +1035,62 @@
     if (mapCount) mapCount.textContent = countLabel;
     if (heroMapLink) heroMapLink.href = mapsUrl;
     if (mapOpenExternalBtn) mapOpenExternalBtn.href = mapsUrl;
-    if (mapReviewExternalBtn) mapReviewExternalBtn.href = mapsUrl;
+    if (mapReviewExternalBtn) mapReviewExternalBtn.href = googleReviewUrl;
     if (resGoogleMapLink) resGoogleMapLink.href = mapsUrl;
     if (mapFrameDirectLink) mapFrameDirectLink.href = mapsUrl;
+    if (googleReviewDirectLink) googleReviewDirectLink.href = googleReviewUrl;
+    if (tripadvisorDirectLink) tripadvisorDirectLink.href = tripadvisorUrl;
     if (mapFrame && embedUrl && mapFrame.src !== embedUrl) {
       mapFrame.src = embedUrl;
     }
+  }
+
+  function renderExternalQrFrame(frameEl, targetUrl, fallbackLabel, altText) {
+    if (!frameEl) return;
+    const apiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(targetUrl)}`;
+    frameEl.innerHTML = `<img src="${apiUrl}" alt="${escapeAttr(altText)}" loading="eager" />`;
+    const img = frameEl.querySelector("img");
+    if (img) {
+      img.onerror = () => {
+        frameEl.innerHTML = buildFallbackQrSvg(fallbackLabel);
+      };
+    }
+  }
+
+  const reviewQrModal = document.getElementById("reviewQrModal");
+
+  function openReviewQrModal(highlight = "") {
+    if (!reviewQrModal) return;
+    const mapsUrl = (restaurantConfig.googleMapsUrl || DEFAULT_CONFIG.googleMapsUrl).trim();
+    const googleReviewUrl = (restaurantConfig.googleReviewUrl || mapsUrl).trim();
+    const tripadvisorUrl = (restaurantConfig.tripadvisorUrl || DEFAULT_CONFIG.tripadvisorUrl).trim();
+
+    renderExternalQrFrame(
+      document.getElementById("googleReviewQrFrame"),
+      googleReviewUrl,
+      "Google Reviews JAPA",
+      "Mã QR đánh giá Google JAPA Restaurant"
+    );
+    renderExternalQrFrame(
+      document.getElementById("tripadvisorQrFrame"),
+      tripadvisorUrl,
+      "TripAdvisor JAPA",
+      "Mã QR đánh giá TripAdvisor JAPA Restaurant"
+    );
+
+    const ggCard = document.getElementById("reviewQrGoogleCard");
+    const taCard = document.getElementById("reviewQrTripadvisorCard");
+    if (ggCard) ggCard.classList.toggle("is-highlighted", highlight === "google");
+    if (taCard) taCard.classList.toggle("is-highlighted", highlight === "tripadvisor");
+
+    reviewQrModal.classList.add("open");
+    reviewQrModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeReviewQrModal() {
+    if (!reviewQrModal) return;
+    reviewQrModal.classList.remove("open");
+    reviewQrModal.setAttribute("aria-hidden", "true");
   }
 
   function canNativeShare() {
@@ -1181,6 +1267,17 @@
       }
       if (id === "openQrQuickBtn" || id === "trayPayQrBtn") {
         trackSiteEvent("click_open_qr", id);
+        return;
+      }
+      if (
+        id === "heroGoogleQrBtn" ||
+        id === "heroTripadvisorQrBtn" ||
+        id === "mapOpenReviewQrBtn" ||
+        id === "googleReviewDirectLink" ||
+        id === "tripadvisorDirectLink" ||
+        href.includes("tripadvisor.com")
+      ) {
+        trackSiteEvent("click_review_qr", id || href);
         return;
       }
       if (
@@ -2421,7 +2518,8 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (paymentModal.classList.contains("open")) closePaymentModal();
+      if (reviewQrModal && reviewQrModal.classList.contains("open")) closeReviewQrModal();
+      else if (paymentModal.classList.contains("open")) closePaymentModal();
       else if (lightbox.classList.contains("open")) closeLightbox();
       else if (trayDrawer.classList.contains("open")) closeTray();
     }
@@ -2435,6 +2533,17 @@
       updateLightbox();
     }
   });
+
+  const heroGoogleQrBtn = document.getElementById("heroGoogleQrBtn");
+  const heroTripadvisorQrBtn = document.getElementById("heroTripadvisorQrBtn");
+  const mapOpenReviewQrBtn = document.getElementById("mapOpenReviewQrBtn");
+  const reviewQrCloseBtn = document.getElementById("reviewQrCloseBtn");
+  const reviewQrBackdrop = document.getElementById("reviewQrBackdrop");
+  if (heroGoogleQrBtn) heroGoogleQrBtn.addEventListener("click", () => openReviewQrModal("google"));
+  if (heroTripadvisorQrBtn) heroTripadvisorQrBtn.addEventListener("click", () => openReviewQrModal("tripadvisor"));
+  if (mapOpenReviewQrBtn) mapOpenReviewQrBtn.addEventListener("click", () => openReviewQrModal(""));
+  if (reviewQrCloseBtn) reviewQrCloseBtn.addEventListener("click", closeReviewQrModal);
+  if (reviewQrBackdrop) reviewQrBackdrop.addEventListener("click", closeReviewQrModal);
 
   // =========================================================================
   // INITIAL RENDER

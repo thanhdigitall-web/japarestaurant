@@ -408,6 +408,62 @@ button {
   font-weight: 600;
 }
 
+.hero-review-qr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.review-qr-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(25, 18, 16, 0.85);
+  border: 1px solid var(--border-strong);
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.review-qr-pill:hover {
+  transform: translateY(-1px);
+}
+
+.qr-pill-google {
+  border-color: rgba(215, 180, 106, 0.45);
+  background: rgba(215, 180, 106, 0.12);
+}
+
+.qr-pill-google:hover {
+  border-color: var(--gold);
+  background: rgba(215, 180, 106, 0.2);
+}
+
+.qr-mini-icon {
+  display: inline-flex;
+  color: var(--gold);
+}
+
+.qr-pill-tripadvisor {
+  border-color: rgba(0, 170, 108, 0.48);
+  background: rgba(0, 170, 108, 0.14);
+  color: #baf5db;
+}
+
+.qr-pill-tripadvisor:hover {
+  border-color: #34e0a1;
+  background: rgba(0, 170, 108, 0.24);
+}
+
+.ta-owl-mark {
+  display: inline-flex;
+  color: #34e0a1;
+}
+
 .status-pulse {
   width: 7px;
   height: 7px;
@@ -2704,6 +2760,93 @@ button {
   font-size: 0.66rem;
   letter-spacing: 0.01em;
   line-height: 1.05;
+}
+
+/* Review QR Modal (Google Maps & TripAdvisor) */
+.modal-review-qr {
+  width: min(680px, 100%);
+}
+
+.review-qr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.review-qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 18px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.review-qr-card.is-highlighted {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(215, 180, 106, 0.4);
+}
+
+.review-qr-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+}
+
+.ta-owl-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #00aa6c;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.qr-frame-sm {
+  width: 184px;
+  min-height: 184px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-frame-sm img {
+  width: 164px;
+  height: 164px;
+  display: block;
+}
+
+.review-qr-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.btn-tripadvisor {
+  background: #00aa6c;
+  color: #ffffff;
+}
+
+.btn-tripadvisor:hover {
+  background: #00925c;
+}
+
+@media (max-width: 600px) {
+  .review-qr-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ===== SEO: giới thiệu nhà hàng & menu tĩnh ===== */

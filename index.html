@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261219-2" />
+  <link rel="stylesheet" href="./styles.css?v=20261219-3" />
 </head>
 <body>
   <!-- Header -->
@@ -131,6 +131,21 @@
               <span class="status-pulse" aria-hidden="true"></span>
               <span data-i18n="hero_open_status">Đang mở cửa · 10:00 – 23:00</span>
             </span>
+
+            <div class="hero-review-qr-bar" aria-label="Mã QR đánh giá nhà hàng">
+              <button type="button" class="review-qr-pill qr-pill-google" id="heroGoogleQrBtn" title="Mở mã QR đánh giá Google Maps">
+                <span class="qr-mini-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14v7M14 21h7"/></svg>
+                </span>
+                <span data-i18n="qr_google_btn">Mã QR Đánh giá GG</span>
+              </button>
+              <button type="button" class="review-qr-pill qr-pill-tripadvisor" id="heroTripadvisorQrBtn" title="Mở mã QR TripAdvisor">
+                <span class="ta-owl-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="13.5" r="4"/><circle cx="16.5" cy="13.5" r="4"/><circle cx="7.5" cy="13.5" r="1.2" fill="currentColor"/><circle cx="16.5" cy="13.5" r="1.2" fill="currentColor"/><path d="M4 9c2.5-2 5.2-2.5 8-2.5S17.5 7 20 9"/><path d="M12 13.5l-1.5 2.5h3L12 13.5z"/></svg>
+                </span>
+                <span data-i18n="qr_tripadvisor_btn">Mã QR TripAdvisor</span>
+              </button>
+            </div>
           </div>
 
           <h1 class="hero-headline">
@@ -286,6 +301,7 @@
         <div class="map-header-actions">
           <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="mapOpenExternalBtn" data-i18n="map_btn_directions">Chỉ đường trên Google Maps ↗</a>
           <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="mapReviewExternalBtn" data-i18n="map_btn_review">Xem đánh giá ↗</a>
+          <button type="button" class="btn btn-outline btn-sm" id="mapOpenReviewQrBtn" data-i18n="map_btn_qr_reviews">Mã QR Đánh giá</button>
         </div>
       </div>
 
@@ -1004,6 +1020,52 @@
     </div>
   </div>
 
+  <!-- Review QR Modal (Google Maps & TripAdvisor) -->
+  <div class="modal" id="reviewQrModal" aria-hidden="true" role="dialog" aria-labelledby="reviewQrModalTitle">
+    <div class="modal-backdrop" id="reviewQrBackdrop"></div>
+    <div class="modal-dialog modal-review-qr">
+      <div class="modal-header">
+        <div>
+          <span class="pay-jp-sub" lang="ja">お客様の声 · REVIEWS</span>
+          <h3 id="reviewQrModalTitle" data-i18n="rev_qr_title">Quét mã QR đánh giá JAPA Restaurant</h3>
+        </div>
+        <button type="button" class="icon-close" id="reviewQrCloseBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="review-qr-grid">
+          <div class="review-qr-card" id="reviewQrGoogleCard">
+            <div class="review-qr-brand">
+              <span class="google-g-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16">
+                  <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z" />
+                  <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z" />
+                  <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.8-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.1 0 10 0 12s.6 3.9 1.6 5.6l3.7-2.8z" />
+                  <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z" />
+                </svg>
+              </span>
+              <strong data-i18n="rev_qr_gg_title">Đánh giá Google Maps</strong>
+            </div>
+            <div class="qr-frame qr-frame-sm" id="googleReviewQrFrame"></div>
+            <p class="review-qr-desc" data-i18n="rev_qr_gg_desc">Quét mã QR bằng camera điện thoại để xem hoặc gửi đánh giá JAPA trên Google.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="googleReviewDirectLink" data-i18n="rev_qr_open_gg">Mở đánh giá Google ↗</a>
+          </div>
+
+          <div class="review-qr-card" id="reviewQrTripadvisorCard">
+            <div class="review-qr-brand">
+              <span class="ta-owl-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="13.5" r="4"/><circle cx="16.5" cy="13.5" r="4"/><circle cx="7.5" cy="13.5" r="1.2" fill="currentColor"/><circle cx="16.5" cy="13.5" r="1.2" fill="currentColor"/><path d="M4 9c2.5-2 5.2-2.5 8-2.5S17.5 7 20 9"/><path d="M12 13.5l-1.5 2.5h3L12 13.5z"/></svg>
+              </span>
+              <strong data-i18n="rev_qr_ta_title">Đánh giá TripAdvisor</strong>
+            </div>
+            <div class="qr-frame qr-frame-sm" id="tripadvisorQrFrame"></div>
+            <p class="review-qr-desc" data-i18n="rev_qr_ta_desc">Quét mã QR để tìm và gửi đánh giá JAPA Restaurant trên TripAdvisor.</p>
+            <a href="https://www.tripadvisor.com/Search?q=JAPA+Restaurant+187+30+Thang+4+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-tripadvisor btn-sm" id="tripadvisorDirectLink" data-i18n="rev_qr_open_ta">Mở TripAdvisor ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Original Menu Image Lightbox -->
   <div class="lightbox" id="menuLightbox" aria-hidden="true" role="dialog" aria-label="Trình xem ảnh menu gốc">
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
@@ -1040,6 +1102,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261219-2"></script>
+  <script src="./app.js?v=20261219-3"></script>
 </body>
 </html>

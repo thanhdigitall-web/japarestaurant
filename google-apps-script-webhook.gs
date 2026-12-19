@@ -184,10 +184,11 @@ function ensureMonthlySheet_(ss) {
       "Click Gọi điện",
       "Click Chọn món",
       "Click Mở QR",
+      "Click Mã Đánh giá (GG/TA)",
       "Click Lật menu / Tab",
       "Đơn hàng & Đặt bàn"
     ]);
-    sheet.getRange(1, 1, 1, 12).setFontWeight("bold");
+    sheet.getRange(1, 1, 1, 13).setFontWeight("bold");
     sheet.setFrozenRows(1);
   }
   return sheet;
@@ -205,9 +206,10 @@ function incrementMonthlyColumn_(ss, monthKey, evtName) {
     click_call: 8,
     click_add_dish: 9,
     click_open_qr: 10,
-    click_flipbook: 11,
-    click_menu_tab: 11,
-    orders_bookings: 12
+    click_review_qr: 11,
+    click_flipbook: 12,
+    click_menu_tab: 12,
+    orders_bookings: 13
   };
   var col = colMap[evtName];
   if (!col) return;
@@ -228,7 +230,7 @@ function incrementMonthlyColumn_(ss, monthKey, evtName) {
       }
     }
     if (targetRow === -1) {
-      sheet.appendRow([monthKey, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+      sheet.appendRow([monthKey, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
       targetRow = sheet.getLastRow();
     }
     var cell = sheet.getRange(targetRow, col);
@@ -291,6 +293,7 @@ function sendReportForMonth_(monthKey) {
     callClicks: 0,
     addDishClicks: 0,
     qrClicks: 0,
+    reviewQrClicks: 0,
     menuFlipClicks: 0,
     ordersBookings: 0
   };
@@ -323,6 +326,7 @@ function sendReportForMonth_(monthKey) {
         else if (evt === "click_call") stats.callClicks++;
         else if (evt === "click_add_dish") stats.addDishClicks++;
         else if (evt === "click_open_qr") stats.qrClicks++;
+        else if (evt === "click_review_qr") stats.reviewQrClicks++;
         else if (evt === "click_flipbook" || evt === "click_menu_tab") stats.menuFlipClicks++;
 
         topActions[label] = (topActions[label] || 0) + 1;
@@ -363,6 +367,7 @@ function sendReportForMonth_(monthKey) {
     "  + Click Gọi điện: " + stats.callClicks,
     "  + Click Chọn món: " + stats.addDishClicks,
     "  + Click Mở QR thanh toán: " + stats.qrClicks,
+    "  + Click Mã QR Đánh giá (Google / TripAdvisor): " + stats.reviewQrClicks,
     "  + Click Lật menu 24 trang / Tab: " + stats.menuFlipClicks,
     "- Tổng đơn món & đặt bàn gửi qua web: " + stats.ordersBookings,
     "",
@@ -385,6 +390,7 @@ function sendReportForMonth_(monthKey) {
     rowHtml_("Click Gọi hotline (0357 752 290)", stats.callClicks) +
     rowHtml_("Click Thêm món vào giỏ", stats.addDishClicks) +
     rowHtml_("Click Mở mã QR thanh toán", stats.qrClicks) +
+    rowHtml_("Click Mã QR Đánh giá (Google / TripAdvisor)", stats.reviewQrClicks) +
     rowHtml_("Lượt lật trang / chọn danh mục", stats.menuFlipClicks) +
     rowHtml_("Đơn đặt bàn & đơn món gửi về Sheet", stats.ordersBookings) +
     '</table>' +
