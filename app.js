@@ -9,6 +9,8 @@
     address: "187 Đường 30 Tháng 4, P. Hòa Cường Bắc, Q. Hải Châu, Đà Nẵng",
     hours: "10:00 – 23:00",
     zaloPhone: "0357752290",
+    grabUrl: "https://dineout.grab.com/vn/vi/restaurants/sushi-japa--5-C7VHJCBVFEVKNT",
+    shopeeUrl: "https://shopeefood.vn/da-nang/japa-sushi-187-duong-30-4",
     facebookUrl: "https://www.facebook.com/japarestaurantdanang",
     messengerUrl: "https://m.me/japarestaurantdanang",
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang",
@@ -958,11 +960,19 @@
   function syncZaloLinks() {
     const zaloUrl = getZaloUrl();
     const messengerUrl = getMessengerUrl();
+    const grabUrl = (restaurantConfig.grabUrl || DEFAULT_CONFIG.grabUrl).trim();
+    const shopeeUrl = (restaurantConfig.shopeeUrl || DEFAULT_CONFIG.shopeeUrl).trim();
     const raw = restaurantConfig.zaloPhone || "0357 752 290";
     if (directZaloLink) directZaloLink.href = zaloUrl;
     if (resOpenZaloBtn) resOpenZaloBtn.href = zaloUrl;
     if (directMessengerLink) directMessengerLink.href = messengerUrl;
     if (resOpenMessengerBtn) resOpenMessengerBtn.href = messengerUrl;
+    const sideGrabBtn = document.getElementById("sideGrabBtn");
+    const sideShopeeBtn = document.getElementById("sideShopeeBtn");
+    const sideZaloBtn = document.getElementById("sideZaloBtn");
+    if (sideGrabBtn && grabUrl) sideGrabBtn.href = grabUrl;
+    if (sideShopeeBtn && shopeeUrl) sideShopeeBtn.href = shopeeUrl;
+    if (sideZaloBtn) sideZaloBtn.href = zaloUrl;
     if (resZaloDisplay) resZaloDisplay.textContent = raw;
   }
 
@@ -1190,8 +1200,23 @@
         return;
       }
       if (
+        id === "sideGrabBtn" ||
+        href.includes("grab.com")
+      ) {
+        trackSiteEvent("click_grab", id || href);
+        return;
+      }
+      if (
+        id === "sideShopeeBtn" ||
+        href.includes("shopeefood.vn")
+      ) {
+        trackSiteEvent("click_shopee", id || href);
+        return;
+      }
+      if (
         id === "heroReserveBtn" ||
         id === "directZaloLink" ||
+        id === "sideZaloBtn" ||
         id === "traySendZaloBtn" ||
         id === "resSubmitBtn" ||
         id === "resOpenZaloBtn" ||

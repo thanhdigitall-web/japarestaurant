@@ -177,6 +177,8 @@ function ensureMonthlySheet_(ss) {
       "Tháng",
       "Lượt vào web",
       "Click Zalo",
+      "Click Grab",
+      "Click ShopeeFood",
       "Click Messenger / FB",
       "Click Bản đồ Google Maps",
       "Click Gọi điện",
@@ -185,7 +187,7 @@ function ensureMonthlySheet_(ss) {
       "Click Lật menu / Tab",
       "Đơn hàng & Đặt bàn"
     ]);
-    sheet.getRange(1, 1, 1, 10).setFontWeight("bold");
+    sheet.getRange(1, 1, 1, 12).setFontWeight("bold");
     sheet.setFrozenRows(1);
   }
   return sheet;
@@ -195,15 +197,17 @@ function incrementMonthlyColumn_(ss, monthKey, evtName) {
   var colMap = {
     page_view: 2,
     click_zalo: 3,
-    click_messenger: 4,
-    click_facebook: 4,
-    click_map: 5,
-    click_call: 6,
-    click_add_dish: 7,
-    click_open_qr: 8,
-    click_flipbook: 9,
-    click_menu_tab: 9,
-    orders_bookings: 10
+    click_grab: 4,
+    click_shopee: 5,
+    click_messenger: 6,
+    click_facebook: 6,
+    click_map: 7,
+    click_call: 8,
+    click_add_dish: 9,
+    click_open_qr: 10,
+    click_flipbook: 11,
+    click_menu_tab: 11,
+    orders_bookings: 12
   };
   var col = colMap[evtName];
   if (!col) return;
@@ -224,7 +228,7 @@ function incrementMonthlyColumn_(ss, monthKey, evtName) {
       }
     }
     if (targetRow === -1) {
-      sheet.appendRow([monthKey, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+      sheet.appendRow([monthKey, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
       targetRow = sheet.getLastRow();
     }
     var cell = sheet.getRange(targetRow, col);
@@ -280,6 +284,8 @@ function sendReportForMonth_(monthKey) {
     pageViews: 0,
     totalClicks: 0,
     zaloClicks: 0,
+    grabClicks: 0,
+    shopeeClicks: 0,
     messengerClicks: 0,
     mapClicks: 0,
     callClicks: 0,
@@ -310,6 +316,8 @@ function sendReportForMonth_(monthKey) {
       } else {
         stats.totalClicks++;
         if (evt === "click_zalo") stats.zaloClicks++;
+        else if (evt === "click_grab") stats.grabClicks++;
+        else if (evt === "click_shopee") stats.shopeeClicks++;
         else if (evt === "click_messenger" || evt === "click_facebook") stats.messengerClicks++;
         else if (evt === "click_map") stats.mapClicks++;
         else if (evt === "click_call") stats.callClicks++;
@@ -348,6 +356,8 @@ function sendReportForMonth_(monthKey) {
     "- Khách truy cập duy nhất (ước tính): " + uniqueCount,
     "- Tổng lượt tương tác / click nút: " + stats.totalClicks,
     "  + Click Zalo: " + stats.zaloClicks,
+    "  + Click Grab: " + stats.grabClicks,
+    "  + Click ShopeeFood: " + stats.shopeeClicks,
     "  + Click Messenger / Facebook: " + stats.messengerClicks,
     "  + Click Bản đồ Google Maps: " + stats.mapClicks,
     "  + Click Gọi điện: " + stats.callClicks,
@@ -368,6 +378,8 @@ function sendReportForMonth_(monthKey) {
     rowHtml_("Khách truy cập duy nhất (ước tính)", uniqueCount) +
     rowHtml_("Tổng lượt click tương tác trên web", stats.totalClicks) +
     rowHtml_("Click đặt bàn / gửi qua Zalo", stats.zaloClicks) +
+    rowHtml_("Click đặt qua Grab", stats.grabClicks) +
+    rowHtml_("Click đặt món ShopeeFood", stats.shopeeClicks) +
     rowHtml_("Click Messenger / Fanpage", stats.messengerClicks) +
     rowHtml_("Click Bản đồ Google Maps / Chỉ đường", stats.mapClicks) +
     rowHtml_("Click Gọi hotline (0357 752 290)", stats.callClicks) +

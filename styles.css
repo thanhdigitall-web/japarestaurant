@@ -1584,7 +1584,7 @@ button {
 .floating-tray-btn {
   position: fixed;
   bottom: 20px;
-  right: 20px;
+  right: 18px;
   z-index: 60;
   display: inline-flex;
   align-items: center;
@@ -2610,6 +2610,100 @@ button {
   .jp-craft-strip {
     grid-template-columns: 1fr 1fr;
   }
+  .floating-tray-btn {
+    right: 12px;
+    bottom: 14px;
+  }
+  .side-order-dock {
+    right: 10px;
+    bottom: 70px;
+    padding: 5px;
+    gap: 5px;
+  }
+  .floating-tray-btn.hidden + .side-order-dock {
+    bottom: 16px;
+  }
+  .side-dock-btn {
+    width: 44px;
+    min-height: 40px;
+  }
+  .dock-label {
+    font-size: 0.62rem;
+  }
+}
+
+/* Side Quick-Order Dock (Grab, ShopeeFood, Zalo) */
+.side-order-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 78px;
+  z-index: 58;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 7px 6px;
+  border-radius: 14px;
+  background: rgba(25, 14, 12, 0.9);
+  border: 1px solid rgba(215, 180, 106, 0.34);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  transition: bottom 0.2s ease;
+}
+
+.floating-tray-btn.hidden + .side-order-dock {
+  bottom: 22px;
+}
+
+.side-dock-btn {
+  width: 50px;
+  min-height: 46px;
+  padding: 5px 3px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #ffffff;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.side-dock-btn:hover {
+  transform: translateX(-2px);
+  filter: brightness(1.08);
+}
+
+.dock-grab {
+  background: #00b14f;
+}
+
+.dock-shopee {
+  background: #ee4d2d;
+}
+
+.dock-zalo {
+  background: var(--zalo);
+}
+
+.dock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.dock-zalo-mark {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 16px;
+}
+
+.dock-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
 }
 
 /* ===== SEO: giới thiệu nhà hàng & menu tĩnh ===== */
