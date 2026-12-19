@@ -20,7 +20,7 @@
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:url" content="https://japadanang.com/" />
   <meta property="og:title" content="Thực đơn JAPA Restaurant - Nhà hàng Nhật Bản Đà Nẵng" />
-  <meta property="og:description" content="Xem trọn 124 món Sushi, Sashimi, Wagyu A5, Lẩu, Xiên nướng và 41 đồ uống kèm giá. Mở cửa 10:00 - 23:00, 187 Đường 30 Tháng 4, Hải Châu. Đặt bàn qua Zalo 0357 752 290." />
+  <meta property="og:description" content="Xem trọn 124 món Sushi, Sashimi, Wagyu A5, Lẩu, Xiên nướng và 41 đồ uống kèm giá. Mở cửa 10:00 - 23:00, 187 Đường 30 Tháng 4, Hải Châu. Đặt bàn qua Fanpage JAPA hoặc Zalo 0357 752 290." />
   <meta property="og:image" content="https://japadanang.com/assets/og-image.jpg" />
   <meta property="og:image:secure_url" content="https://japadanang.com/assets/og-image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -34,7 +34,7 @@
   <meta property="restaurant:contact_info:website" content="https://japadanang.com/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Thực đơn JAPA Restaurant - Nhà hàng Nhật Bản Đà Nẵng" />
-  <meta name="twitter:description" content="Xem trọn 124 món Sushi, Sashimi, Wagyu A5, Lẩu, Xiên nướng và 41 đồ uống kèm giá. Mở cửa 10:00 - 23:00, 187 Đường 30 Tháng 4, Hải Châu. Đặt bàn qua Zalo 0357 752 290." />
+  <meta name="twitter:description" content="Xem trọn 124 món Sushi, Sashimi, Wagyu A5, Lẩu, Xiên nướng và 41 đồ uống kèm giá. Mở cửa 10:00 - 23:00, 187 Đường 30 Tháng 4, Hải Châu. Đặt bàn qua Fanpage JAPA hoặc Zalo 0357 752 290." />
   <meta name="twitter:image" content="https://japadanang.com/assets/og-image.jpg" />
 
   <link rel="icon" href="./assets/favicon.ico" sizes="any" />
@@ -159,7 +159,7 @@
 
           <div class="hero-ctas">
             <a href="#menu" class="btn btn-primary btn-lg" id="heroMenuBtn" data-i18n="hero_cta_menu">Xem thực đơn</a>
-            <a href="#reservation" class="btn btn-zalo btn-lg" id="heroReserveBtn" data-i18n="hero_cta_reserve">Đặt bàn qua Zalo</a>
+            <a href="#reservation" class="btn btn-messenger btn-lg" id="heroReserveBtn" data-i18n="hero_cta_reserve">Đặt bàn qua Fanpage</a>
             <button type="button" class="btn btn-outline btn-lg" id="heroOriginalBtn" data-i18n="hero_cta_pages">24 trang menu gốc</button>
             <a href="#google-map" class="btn btn-outline btn-lg" id="heroMapBtn" data-i18n="hero_cta_map">Bản đồ nhà hàng</a>
           </div>
@@ -693,15 +693,15 @@
       </div>
     </section>
 
-    <!-- Warm Washi Paper Section: Zalo Table Reservation -->
+    <!-- Warm Washi Paper Section: Fanpage Table Reservation -->
     <section class="washi-band" id="reservation">
       <div class="container">
         <div class="reservation-card">
           <div class="res-info-col">
             <span class="washi-eyebrow" lang="ja">席予約 · RESERVATION</span>
-            <h3 class="res-title" data-i18n="res_title">Đặt bàn tại JAPA Restaurant</h3>
+            <h3 class="res-title" data-i18n="res_title">Đặt bàn qua Fanpage JAPA</h3>
             <p class="res-sub" data-i18n="res_sub">
-              Điền thời gian và số lượng khách bên cạnh. Hệ thống sẽ tạo sẵn nội dung đặt bàn (kèm danh sách món đặt trước nếu có) để gửi thẳng qua Zalo nhà hàng.
+              Điền thời gian và số lượng khách bên cạnh. Hệ thống sẽ tạo sẵn nội dung đặt bàn (kèm danh sách món đặt trước nếu có) để gửi thẳng về Fanpage Facebook JAPA Restaurant.
             </p>
 
             <dl class="res-details-list">
@@ -714,21 +714,25 @@
                 <dd>10:00 – 23:00 (Hàng ngày)</dd>
               </div>
               <div class="res-detail-item">
+                <dt data-i18n="res_fanpage_label">Fanpage Facebook</dt>
+                <dd><a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer" id="resFanpageTextLink">fb.com/japarestaurantdanang</a></dd>
+              </div>
+              <div class="res-detail-item">
                 <dt data-i18n="res_zalo_label">Zalo &amp; Hotline</dt>
                 <dd id="resZaloDisplay">0357 752 290</dd>
               </div>
             </dl>
 
             <div class="res-external-links">
+              <a href="https://m.me/japarestaurantdanang?ref=datban_web" target="_blank" rel="noopener noreferrer" class="btn btn-messenger btn-sm" id="directMessengerLink" data-i18n="res_open_messenger_direct">
+                Nhắn Fanpage đặt bàn
+              </a>
+              <a href="https://www.facebook.com/japarestaurantdanang?utm_source=website&amp;utm_medium=reservation&amp;utm_campaign=datban" target="_blank" rel="noopener noreferrer" class="btn btn-washi-outline btn-sm" id="directFanpageLink">Fanpage Facebook</a>
               <a href="https://zalo.me/0357752290" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-sm" id="directZaloLink" data-i18n="res_open_zalo_direct">
                 Mở Zalo (0357 752 290)
               </a>
-              <a href="https://m.me/japarestaurantdanang" target="_blank" rel="noopener noreferrer" class="btn btn-messenger btn-sm" id="directMessengerLink" data-i18n="res_open_messenger_direct">
-                Mở Messenger
-              </a>
-              <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-washi-outline btn-sm" id="resGoogleMapLink">Google Maps ↗</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-washi-outline btn-sm" id="resGoogleMapLink">Google Maps ↗</a>
               <a href="tel:0357752290" class="btn btn-washi-outline btn-sm">Gọi điện</a>
-              <a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer" class="btn btn-washi-outline btn-sm">Facebook</a>
             </div>
           </div>
 
@@ -785,11 +789,11 @@
             </label>
 
             <div class="res-submit-row">
-              <button type="submit" class="btn btn-zalo btn-lg res-submit-btn" id="resSubmitBtn" data-i18n="form_submit_zalo">
-                Gửi đặt bàn qua Zalo
+              <button type="submit" class="btn btn-messenger btn-lg res-submit-btn" id="resSubmitBtn" data-i18n="form_submit_fanpage">
+                Gửi đặt bàn qua Fanpage
               </button>
-              <button type="button" class="btn btn-messenger btn-lg res-submit-btn" id="resMessengerBtn" data-i18n="form_submit_messenger">
-                Gửi qua Messenger
+              <button type="button" class="btn btn-zalo btn-lg res-submit-btn" id="resZaloSecondaryBtn" data-i18n="form_submit_zalo_alt">
+                Gửi qua Zalo
               </button>
             </div>
 
@@ -797,14 +801,15 @@
               <div class="res-result-head">
                 <span class="res-webhook-badge hidden" id="resWebhookBadge"></span>
                 <strong id="resReadyTitle" data-i18n="res_ready_title">Đã lưu &amp; sao chép thông tin đặt bàn</strong>
-                <span id="resReadyHint" data-i18n="res_ready_hint">Zalo/Messenger không tự điền sẵn chữ — hãy bấm Dán (Ctrl+V) vào khung chat vừa mở để gửi cho nhà hàng.</span>
+                <span id="resReadyHint" data-i18n="res_ready_hint">Fanpage/Zalo không tự điền sẵn chữ — hãy bấm Dán (Ctrl+V) vào khung chat vừa mở để gửi cho nhà hàng.</span>
               </div>
               <pre class="res-preview-text" id="resPreviewText"></pre>
               <div class="res-result-actions">
                 <button type="button" class="btn btn-washi-outline btn-sm" id="resCopyAgainBtn" data-i18n="btn_copy_msg">Sao chép lại</button>
                 <button type="button" class="btn btn-washi-outline btn-sm hidden" id="resShareBtn" data-i18n="btn_share_app">Chia sẻ sang app</button>
+                <a href="https://m.me/japarestaurantdanang?ref=datban_web" target="_blank" rel="noopener noreferrer" class="btn btn-messenger btn-sm" id="resOpenMessengerBtn" data-i18n="btn_open_messenger">Nhắn Fanpage</a>
+                <a href="https://www.facebook.com/japarestaurantdanang?utm_source=website&amp;utm_medium=reservation&amp;utm_campaign=datban" target="_blank" rel="noopener noreferrer" class="btn btn-washi-outline btn-sm" id="resOpenFanpageBtn" data-i18n="btn_open_fanpage">Mở Fanpage</a>
                 <a href="https://zalo.me/0357752290" target="_blank" rel="noopener noreferrer" class="btn btn-zalo btn-sm" id="resOpenZaloBtn" data-i18n="btn_open_zalo">Mở Zalo</a>
-                <a href="https://m.me/japarestaurantdanang" target="_blank" rel="noopener noreferrer" class="btn btn-messenger btn-sm" id="resOpenMessengerBtn" data-i18n="btn_open_messenger">Mở Messenger</a>
               </div>
             </div>
           </form>
@@ -818,11 +823,11 @@
   <div class="about-grid">
     <div class="about-text">
       <p>JAPA Restaurant là nhà hàng Nhật Bản tại <strong>187 Đường 30 Tháng 4, P. Hòa Cường Bắc, Q. Hải Châu, Đà Nẵng</strong>. Thực đơn gồm 124 món ăn và 41 loại đồ uống, từ <strong>Sashimi cá hồi, cá ngừ, sò điệp</strong> cắt tươi mỗi ngày, <strong>Sushi cuộn, Nigiri, Gunkan</strong>, đến <strong>bò Wagyu A5</strong> nướng, Lẩu Nhật, Xiên nướng than, món nhậu kiểu Izakaya cùng cocktail, bia tươi Sapporo và rượu Sake Nhật.</p>
-      <p>Không gian ấm cúng, phù hợp bữa tối gia đình, hẹn hò, tiếp khách hay tiệc sinh nhật. Thực đơn có ba ngôn ngữ Việt - Nhật - Anh, khách quốc tế dễ dàng gọi món. Quý khách xem giá ngay trên trang, chọn món, thanh toán bằng mã QR hoặc gửi đặt bàn qua Zalo chỉ trong vài giây.</p>
+      <p>Không gian ấm cúng, phù hợp bữa tối gia đình, hẹn hò, tiếp khách hay tiệc sinh nhật. Thực đơn có ba ngôn ngữ Việt - Nhật - Anh, khách quốc tế dễ dàng gọi món. Quý khách xem giá ngay trên trang, chọn món, thanh toán bằng mã QR hoặc gửi đặt bàn qua Fanpage Facebook và Zalo chỉ trong vài giây.</p>
     </div>
     <dl class="about-facts">
       <div><dt>Giờ mở cửa</dt><dd>10:00 - 23:00, tất cả các ngày trong tuần</dd></div>
-      <div><dt>Đặt bàn</dt><dd><a href="https://zalo.me/0357752290" target="_blank" rel="noopener">Zalo 0357 752 290</a> hoặc <a href="tel:0357752290">gọi trực tiếp</a></dd></div>
+      <div><dt>Đặt bàn</dt><dd><a href="https://www.facebook.com/japarestaurantdanang" target="_blank" rel="noopener noreferrer">Fanpage JAPA</a> · <a href="https://zalo.me/0357752290" target="_blank" rel="noopener">Zalo 0357 752 290</a></dd></div>
       <div><dt>Mức giá</dt><dd>Món ăn từ 20.000đ đến 1.200.000đ</dd></div>
       <div><dt>Thanh toán</dt><dd>Tiền mặt, thẻ, chuyển khoản QR tại bàn</dd></div>
     </dl>
@@ -1102,6 +1107,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261219-4"></script>
+  <script src="./app.js?v=20261219-5"></script>
 </body>
 </html>

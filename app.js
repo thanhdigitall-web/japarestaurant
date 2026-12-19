@@ -12,7 +12,9 @@
     grabUrl: "https://dineout.grab.com/vn/vi/restaurants/sushi-japa--5-C7VHJCBVFEVKNT",
     shopeeUrl: "https://shopeefood.vn/da-nang/japa-sushi-187-duong-30-4",
     facebookUrl: "https://www.facebook.com/japarestaurantdanang",
+    fanpageUtmUrl: "https://www.facebook.com/japarestaurantdanang?utm_source=website&utm_medium=reservation&utm_campaign=datban",
     messengerUrl: "https://m.me/japarestaurantdanang",
+    fanpageBookingUrl: "https://m.me/japarestaurantdanang?ref=datban_web",
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang",
     googleMapsEmbedUrl: "https://maps.google.com/maps?q=187+Duong+30+Thang+4,+Hoa+Cuong+Bac,+Hai+Chau,+Da+Nang&hl=vi&z=17&output=embed",
     googleReviewUrl: "https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang", // Có thể dán trực tiếp link g.page/r/.../review từ Google Business Profile của quán
@@ -100,9 +102,9 @@
       map_highlight_3: "Phục vụ tận tâm theo tinh thần hiếu khách Omotenashi",
       hero_subline: "Sushi, Sashimi tươi sống, Wagyu A5 & Món nướng Nhật Bản",
       hero_desc:
-        "Xem thực đơn đầy đủ kèm giá, chọn món thanh toán bằng mã QR tại bàn hoặc đặt bàn trực tiếp qua Zalo của nhà hàng.",
+        "Xem thực đơn đầy đủ kèm giá, chọn món thanh toán bằng mã QR tại bàn hoặc đặt bàn trực tiếp qua Fanpage của nhà hàng.",
       hero_cta_menu: "Xem thực đơn",
-      hero_cta_reserve: "Đặt bàn qua Zalo",
+      hero_cta_reserve: "Đặt bàn qua Fanpage",
       hero_cta_pages: "24 trang menu gốc",
       hero_cta_map: "Bản đồ nhà hàng",
       fact_hours_lbl: "Giờ mở cửa",
@@ -122,14 +124,15 @@
       tab_hotpot: "Lẩu & Món nhậu",
       tab_salad_dessert: "Salad & Tráng miệng",
       tab_drinks: "Đồ uống & Rượu",
-      res_title: "Đặt bàn qua Zalo",
+      res_title: "Đặt bàn qua Fanpage JAPA",
       res_sub:
-        "Nhập thông tin bên cạnh để tạo nội dung đặt bàn (kèm danh sách món đặt trước nếu có) và gửi trực tiếp đến Zalo của JAPA Restaurant.",
+        "Nhập thông tin bên cạnh để tạo nội dung đặt bàn (kèm danh sách món đặt trước nếu có) và gửi trực tiếp về Fanpage Facebook của JAPA Restaurant.",
       res_addr_label: "Địa chỉ",
       res_hours_label: "Giờ mở cửa",
+      res_fanpage_label: "Fanpage Facebook",
       res_zalo_label: "Zalo & Điện thoại",
       res_open_zalo_direct: "Mở Zalo (0357 752 290)",
-      res_open_messenger_direct: "Mở Messenger",
+      res_open_messenger_direct: "Nhắn Fanpage đặt bàn",
       form_name: "Họ và tên *",
       form_phone: "Số điện thoại *",
       form_date: "Ngày đến *",
@@ -137,14 +140,15 @@
       form_guests: "Số khách *",
       form_area: "Khu vực bàn",
       form_note: "Ghi chú",
-      form_submit_zalo: "Gửi đặt bàn qua Zalo",
-      form_submit_messenger: "Gửi qua Messenger",
+      form_submit_fanpage: "Gửi đặt bàn qua Fanpage",
+      form_submit_zalo_alt: "Gửi qua Zalo",
       res_ready_title: "Đã lưu & sao chép thông tin đặt bàn",
-      res_ready_hint: "Zalo/Messenger không tự điền sẵn chữ — hãy bấm Dán (Ctrl+V) vào khung chat vừa mở để gửi cho nhà hàng.",
+      res_ready_hint: "Fanpage/Zalo không tự điền sẵn chữ — hãy bấm Dán (Ctrl+V) vào khung chat vừa mở để gửi cho nhà hàng.",
       btn_copy_msg: "Sao chép lại",
       btn_share_app: "Chia sẻ sang app",
       btn_open_zalo: "Mở Zalo",
-      btn_open_messenger: "Mở Messenger",
+      btn_open_messenger: "Nhắn Fanpage",
+      btn_open_fanpage: "Mở Fanpage",
       orig_title: "Quyển menu ảnh gốc (24 trang)",
       orig_sub: "Nhấn vào mép trang hoặc nút điều hướng để lật xem từng trang như menu thật.",
       orig_open_viewer: "Phóng to",
@@ -212,9 +216,9 @@
       map_highlight_3: "真心込めたおもてなしの接客",
       hero_subline: "新鮮な刺身・寿司・A5和牛・日本料理",
       hero_desc:
-        "ダナン187 Đường 30 Tháng 4の日本料理店。QRコード決済でのご注文・Zaloでの席予約に対応しています。",
+        "ダナン187 Đường 30 Tháng 4の日本料理店。QRコード決済でのご注文・Facebookページでの席予約に対応しています。",
       hero_cta_menu: "メニューを見る",
-      hero_cta_reserve: "Zaloで予約する",
+      hero_cta_reserve: "Facebookで予約する",
       hero_cta_pages: "原本メニュー24ページ",
       hero_cta_map: "アクセスマップ",
       fact_hours_lbl: "営業時間",
@@ -234,14 +238,15 @@
       tab_hotpot: "鍋・おつまみ",
       tab_salad_dessert: "サラダ・デザート",
       tab_drinks: "ドリンク・お酒",
-      res_title: "Zalo席予約",
+      res_title: "Facebookページで席予約",
       res_sub:
-        "必要事項をご入力いただくと、予約内容（事前注文含む）を自動作成し、Zaloへ送信できます。",
+        "必要事項をご入力いただくと、予約内容（事前注文含む）を作成し、JAPA RestaurantのFacebookページへ送信できます。",
       res_addr_label: "住所",
       res_hours_label: "営業時間",
+      res_fanpage_label: "Facebookページ",
       res_zalo_label: "Zalo・電話",
       res_open_zalo_direct: "Zaloを開く (0357 752 290)",
-      res_open_messenger_direct: "Messengerを開く",
+      res_open_messenger_direct: "Facebookで予約メッセージ",
       form_name: "お名前 *",
       form_phone: "電話番号 *",
       form_date: "ご来店日 *",
@@ -249,14 +254,15 @@
       form_guests: "人数 *",
       form_area: "ご希望のお席",
       form_note: "備考",
-      form_submit_zalo: "Zaloで予約を送信",
-      form_submit_messenger: "Messengerで予約",
+      form_submit_fanpage: "Facebookページで予約を送信",
+      form_submit_zalo_alt: "Zaloで送信",
       res_ready_title: "予約内容を保存・コピーしました",
-      res_ready_hint: "開いたZalo・Messengerチャットに貼り付けて送信してください。",
+      res_ready_hint: "開いたFacebook・Zaloチャットに貼り付けて送信してください。",
       btn_copy_msg: "再コピー",
       btn_share_app: "アプリへ共有",
       btn_open_zalo: "Zaloを開く",
       btn_open_messenger: "Messengerを開く",
+      btn_open_fanpage: "Facebookページを開く",
       orig_title: "原本メニューブック（24ページ）",
       orig_sub: "ページをクリックまたはボタン操作で、本のようにめくってご覧いただけます。",
       orig_open_viewer: "拡大表示",
@@ -323,9 +329,9 @@
       map_highlight_3: "Attentive Omotenashi hospitality",
       hero_subline: "Fresh Sashimi, Sushi, A5 Wagyu & Japanese Grill",
       hero_desc:
-        "Browse our full menu with prices, pay at your table via QR code, or book a table directly on Zalo.",
+        "Browse our full menu with prices, pay at your table via QR code, or book a table directly via our Facebook Fanpage.",
       hero_cta_menu: "View menu",
-      hero_cta_reserve: "Book via Zalo",
+      hero_cta_reserve: "Book via Fanpage",
       hero_cta_pages: "24 original pages",
       hero_cta_map: "Location & Map",
       fact_hours_lbl: "Hours",
@@ -345,14 +351,15 @@
       tab_hotpot: "Hotpot & Izakaya",
       tab_salad_dessert: "Salad & Dessert",
       tab_drinks: "Drinks & Sake",
-      res_title: "Reserve via Zalo",
+      res_title: "Reserve via Facebook Fanpage",
       res_sub:
-        "Fill in your booking details to format a reservation message (including any selected dishes) and open JAPA Restaurant's Zalo.",
+        "Fill in your booking details to format a reservation message (including selected dishes) and send directly to JAPA Restaurant's Facebook Fanpage.",
       res_addr_label: "Address",
       res_hours_label: "Hours",
+      res_fanpage_label: "Facebook Fanpage",
       res_zalo_label: "Zalo & Phone",
       res_open_zalo_direct: "Open Zalo (0357 752 290)",
-      res_open_messenger_direct: "Open Messenger",
+      res_open_messenger_direct: "Message Fanpage",
       form_name: "Full name *",
       form_phone: "Phone number *",
       form_date: "Date *",
@@ -360,14 +367,15 @@
       form_guests: "Guests *",
       form_area: "Seating",
       form_note: "Notes",
-      form_submit_zalo: "Send booking to Zalo",
-      form_submit_messenger: "Send via Messenger",
+      form_submit_fanpage: "Send booking to Fanpage",
+      form_submit_zalo_alt: "Send via Zalo",
       res_ready_title: "Booking details saved & copied",
-      res_ready_hint: "Zalo/Messenger does not prefill text automatically — paste (Ctrl+V) into the chat window to send.",
+      res_ready_hint: "Fanpage/Zalo does not prefill text automatically — paste (Ctrl+V) into the chat window to send.",
       btn_copy_msg: "Copy again",
       btn_share_app: "Share to app",
       btn_open_zalo: "Open Zalo",
-      btn_open_messenger: "Open Messenger",
+      btn_open_messenger: "Message Fanpage",
+      btn_open_fanpage: "Open Fanpage",
       orig_title: "Original menu book (24 pages)",
       orig_sub: "Click a page edge or use the controls to flip through the menu like a real book.",
       orig_open_viewer: "Zoom",
@@ -985,20 +993,32 @@
     return `https://zalo.me/${getZaloDigits()}`;
   }
 
-  function getMessengerUrl() {
+  function getMessengerUrl(forBooking = false) {
+    if (forBooking) {
+      return (restaurantConfig.fanpageBookingUrl || "https://m.me/japarestaurantdanang?ref=datban_web").trim();
+    }
     return (restaurantConfig.messengerUrl || "https://m.me/japarestaurantdanang").trim();
+  }
+
+  function getFanpageUtmUrl() {
+    return (restaurantConfig.fanpageUtmUrl || restaurantConfig.facebookUrl || "https://www.facebook.com/japarestaurantdanang").trim();
   }
 
   function syncZaloLinks() {
     const zaloUrl = getZaloUrl();
-    const messengerUrl = getMessengerUrl();
+    const bookingMessengerUrl = getMessengerUrl(true);
+    const fanpageUtmUrl = getFanpageUtmUrl();
     const grabUrl = (restaurantConfig.grabUrl || DEFAULT_CONFIG.grabUrl).trim();
     const shopeeUrl = (restaurantConfig.shopeeUrl || DEFAULT_CONFIG.shopeeUrl).trim();
     const raw = restaurantConfig.zaloPhone || "0357 752 290";
     if (directZaloLink) directZaloLink.href = zaloUrl;
     if (resOpenZaloBtn) resOpenZaloBtn.href = zaloUrl;
-    if (directMessengerLink) directMessengerLink.href = messengerUrl;
-    if (resOpenMessengerBtn) resOpenMessengerBtn.href = messengerUrl;
+    if (directMessengerLink) directMessengerLink.href = bookingMessengerUrl;
+    if (resOpenMessengerBtn) resOpenMessengerBtn.href = bookingMessengerUrl;
+    const directFanpageLink = document.getElementById("directFanpageLink");
+    const resOpenFanpageBtn = document.getElementById("resOpenFanpageBtn");
+    if (directFanpageLink) directFanpageLink.href = fanpageUtmUrl;
+    if (resOpenFanpageBtn) resOpenFanpageBtn.href = fanpageUtmUrl;
     const sideGrabBtn = document.getElementById("sideGrabBtn");
     const sideShopeeBtn = document.getElementById("sideShopeeBtn");
     const sideZaloBtn = document.getElementById("sideZaloBtn");
@@ -1311,11 +1331,10 @@
         return;
       }
       if (
-        id === "heroReserveBtn" ||
         id === "directZaloLink" ||
         id === "sideZaloBtn" ||
         id === "traySendZaloBtn" ||
-        id === "resSubmitBtn" ||
+        id === "resZaloSecondaryBtn" ||
         id === "resOpenZaloBtn" ||
         id === "confirmPaidZaloBtn" ||
         id === "sendCashOrderZaloBtn" ||
@@ -1326,7 +1345,7 @@
       }
       if (
         id === "directMessengerLink" ||
-        id === "resMessengerBtn" ||
+        id === "resSubmitBtn" ||
         id === "resOpenMessengerBtn" ||
         id === "traySendMessengerBtn" ||
         id === "confirmPaidMessengerBtn" ||
@@ -1336,7 +1355,14 @@
         trackSiteEvent("click_messenger", id || href);
         return;
       }
-      if (id === "headerFanpageBtn" || href.includes("facebook.com")) {
+      if (
+        id === "headerFanpageBtn" ||
+        id === "heroReserveBtn" ||
+        id === "directFanpageLink" ||
+        id === "resOpenFanpageBtn" ||
+        id === "resFanpageTextLink" ||
+        href.includes("facebook.com")
+      ) {
         trackSiteEvent("click_facebook", id || href);
         return;
       }
@@ -2000,7 +2026,9 @@
 
   function pushTextToChannel(channel, text, webhookPayload) {
     const copied = copyTextSync(text);
-    const targetUrl = channel === "messenger" ? getMessengerUrl() : getZaloUrl();
+    const targetUrl = channel === "fanpage"
+      ? getMessengerUrl(true)
+      : (channel === "messenger" ? getMessengerUrl(false) : getZaloUrl());
     const webhookRes = webhookPayload ? sendWebhook(webhookPayload) : { configured: false, sent: false };
     window.open(targetUrl, "_blank", "noopener,noreferrer");
     return { copied, webhookRes, targetUrl };
@@ -2037,7 +2065,7 @@
     }
 
     saveDraftState();
-    const channelLabel = channel === "messenger" ? "Messenger" : "Zalo JAPA";
+    const channelLabel = channel === "zalo" ? "Zalo JAPA" : "Fanpage JAPA";
     showToast(
       copied
         ? `Đã sao chép (${bookingCode}) & mở ${channelLabel} — hãy bấm Dán để gửi!`
@@ -2431,13 +2459,13 @@
 
   resForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    handleReservationSend("zalo");
+    handleReservationSend("fanpage");
   });
 
-  const resMessengerBtn = document.getElementById("resMessengerBtn");
-  if (resMessengerBtn) {
-    resMessengerBtn.addEventListener("click", () => {
-      handleReservationSend("messenger");
+  const resZaloSecondaryBtn = document.getElementById("resZaloSecondaryBtn");
+  if (resZaloSecondaryBtn) {
+    resZaloSecondaryBtn.addEventListener("click", () => {
+      handleReservationSend("zalo");
     });
   }
 
