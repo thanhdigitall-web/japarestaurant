@@ -15,7 +15,9 @@
     googleMapsEmbedUrl: "https://maps.google.com/maps?q=187+Duong+30+Thang+4,+Hoa+Cuong+Bac,+Hai+Chau,+Da+Nang&hl=vi&z=17&output=embed",
     reviewRating: "5.0",
     reviewCountLabel: "320+",
-    webhookUrl: "", // Dán URL Web App từ Google Apps Script (xem file google-apps-script-webhook.gs) để tự lưu đơn & báo Telegram
+    webhookUrl: "", // Dán URL Web App từ Google Apps Script (file google-apps-script-webhook.gs) để lưu đơn + đo lường click về Sheet & báo cáo hàng tháng qua email
+    analyticsWebhookUrl: "", // Để trống nếu dùng chung URL với webhookUrl ở trên
+    reportEmail: "japavn2025@gmail.com",
     bankId: "TCB",
     bankName: "Techcombank",
     accountNo: "11007788",
@@ -43,6 +45,9 @@
 
   const STORAGE_CFG_KEY = "japa_restaurant_config_v2";
   const STORAGE_DRAFT_KEY = "japa_draft_state_v1";
+  const STORAGE_VISITOR_KEY = "japa_visitor_id_v1";
+  const STORAGE_ANALYTICS_KEY = "japa_analytics_stats_v1";
+  const SESSION_PV_KEY = "japa_session_pv_v1";
 
   function loadConfig() {
     try {
@@ -85,6 +90,7 @@
       hero_cta_menu: "Xem thực đơn",
       hero_cta_reserve: "Đặt bàn qua Zalo",
       hero_cta_pages: "24 trang menu gốc",
+      hero_cta_map: "Bản đồ nhà hàng",
       fact_hours_lbl: "Giờ mở cửa",
       fact_hotline_lbl: "Hotline & Zalo",
       fact_pay_lbl: "Thanh toán",
@@ -186,6 +192,7 @@
       hero_cta_menu: "メニューを見る",
       hero_cta_reserve: "Zaloで予約する",
       hero_cta_pages: "原本メニュー24ページ",
+      hero_cta_map: "アクセスマップ",
       fact_hours_lbl: "営業時間",
       fact_hotline_lbl: "Zalo・電話",
       fact_pay_lbl: "お支払い",
@@ -286,6 +293,7 @@
       hero_cta_menu: "View menu",
       hero_cta_reserve: "Book via Zalo",
       hero_cta_pages: "24 original pages",
+      hero_cta_map: "Location & Map",
       fact_hours_lbl: "Hours",
       fact_hotline_lbl: "Hotline & Zalo",
       fact_pay_lbl: "Payment",
@@ -1003,13 +1011,17 @@
     }
   }
 
-  function sendWebhook(payload) {
-    const url = (restaurantConfig.webhookUrl || "").trim();
-    if (!url) return { configured: false, sent: false };
+  function dispatchWebhook(url, payload, preferBeacon = false) {
+    const cleanUrl = (url || "").trim();
+    if (!cleanUrl) return { configured: false, sent: false };
     const body = JSON.stringify(payload);
     try {
+      if (preferBeacon && navigator.sendBeacon) {
+        const ok = navigator.sendBeacon(cleanUrl, new Blob([body], { type: "text/plain;charset=utf-8" }));
+        if (ok) return { configured: true, sent: true };
+      }
       if (typeof fetch === "function") {
-        fetch(url, {
+        fetch(cleanUrl, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1019,13 +1031,202 @@
         return { configured: true, sent: true };
       }
       if (navigator.sendBeacon) {
-        const ok = navigator.sendBeacon(url, new Blob([body], { type: "text/plain;charset=utf-8" }));
+        const ok = navigator.sendBeacon(cleanUrl, new Blob([body], { type: "text/plain;charset=utf-8" }));
         return { configured: true, sent: ok };
       }
     } catch {
-      // Ignore network errors while opening chat app
+      // Ignore network errors while opening chat/map apps
     }
     return { configured: true, sent: false };
+  }
+
+  function sendWebhook(payload) {
+    return dispatchWebhook(restaurantConfig.webhookUrl, payload, false);
+  }
+
+  // =========================================================================
+  // ĐO LƯỜNG LƯỢT TRUY CẬP & CLICK -> GOOGLE SHEET + BÁO CÁO THÁNG
+  // =========================================================================
+  function getVisitorId() {
+    try {
+      let id = localStorage.getItem(STORAGE_VISITOR_KEY);
+      if (!id) {
+        id = "v_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem(STORAGE_VISITOR_KEY, id);
+      }
+      return id;
+    } catch {
+      return "v_anon";
+    }
+  }
+
+  function getDateKeys() {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    return { monthKey: `${yyyy}-${mm}`, dayKey: `${yyyy}-${mm}-${dd}` };
+  }
+
+  function getTrafficSource() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const utm = params.get("utm_source") || params.get("fbclid") && "Facebook" || params.get("zarsrc") && "Zalo";
+      if (utm) return String(utm).slice(0, 60);
+      if (document.referrer) {
+        const host = new URL(document.referrer).hostname.replace(/^www\./, "");
+        if (host && host !== window.location.hostname) return host;
+      }
+    } catch {
+      // Ignore invalid referrer
+    }
+    return "Trực tiếp";
+  }
+
+  function getDeviceTag() {
+    const w = window.innerWidth || 0;
+    return `${w <= 768 ? "Mobile" : "Desktop"} (${w}x${window.innerHeight || 0})`;
+  }
+
+  function updateLocalAnalytics(monthKey, eventName) {
+    try {
+      const raw = localStorage.getItem(STORAGE_ANALYTICS_KEY);
+      const store = raw ? JSON.parse(raw) : {};
+      if (!store[monthKey]) store[monthKey] = {};
+      store[monthKey][eventName] = Number(store[monthKey][eventName] || 0) + 1;
+      localStorage.setItem(STORAGE_ANALYTICS_KEY, JSON.stringify(store));
+    } catch {
+      // Ignore storage failures
+    }
+  }
+
+  function getAnalyticsSummary() {
+    try {
+      const raw = localStorage.getItem(STORAGE_ANALYTICS_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function trackSiteEvent(eventName, label = "") {
+    const { monthKey, dayKey } = getDateKeys();
+    updateLocalAnalytics(monthKey, eventName);
+
+    const targetUrl = (restaurantConfig.analyticsWebhookUrl || restaurantConfig.webhookUrl || "").trim();
+    if (!targetUrl) return;
+
+    dispatchWebhook(
+      targetUrl,
+      {
+        type: "analytics",
+        event: eventName,
+        label: String(label || "").slice(0, 120),
+        monthKey,
+        dayKey,
+        source: getTrafficSource(),
+        device: getDeviceTag(),
+        lang: currentLang,
+        visitorId: getVisitorId()
+      },
+      true
+    );
+  }
+
+  function initAnalytics() {
+    try {
+      if (!sessionStorage.getItem(SESSION_PV_KEY)) {
+        sessionStorage.setItem(SESSION_PV_KEY, "1");
+        trackSiteEvent("page_view", window.location.pathname || "/");
+      }
+    } catch {
+      trackSiteEvent("page_view", window.location.pathname || "/");
+    }
+
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("a, button");
+      if (!target) return;
+
+      const id = target.id || "";
+      const href = target.getAttribute("href") || "";
+
+      if (target.dataset.addId) {
+        trackSiteEvent("click_add_dish", target.dataset.addName || target.dataset.addId);
+        return;
+      }
+      if (target.classList.contains("cat-tab") && target.dataset.category) {
+        trackSiteEvent("click_menu_tab", target.dataset.category);
+        return;
+      }
+      if (
+        id === "bookNextBtn" ||
+        id === "bookPrevBtn" ||
+        id === "heroOriginalBtn" ||
+        id === "openOriginalMenuBtn" ||
+        id === "stripOpenAllBtn" ||
+        target.dataset.pageIdx
+      ) {
+        trackSiteEvent("click_flipbook", id || `page_${target.dataset.pageIdx}`);
+        return;
+      }
+      if (id === "openQrQuickBtn" || id === "trayPayQrBtn") {
+        trackSiteEvent("click_open_qr", id);
+        return;
+      }
+      if (
+        id === "heroReviewBadge" ||
+        id === "heroMapBtn" ||
+        id === "headerMapBtn" ||
+        id === "heroMapLink" ||
+        id === "mapOpenExternalBtn" ||
+        id === "mapReviewExternalBtn" ||
+        id === "resGoogleMapLink" ||
+        id === "mapFrameDirectLink" ||
+        id === "footerMapLink" ||
+        target.classList.contains("hero-loc-link") ||
+        href.includes("google.com/maps")
+      ) {
+        trackSiteEvent("click_map", id || href);
+        return;
+      }
+      if (
+        id === "heroReserveBtn" ||
+        id === "directZaloLink" ||
+        id === "traySendZaloBtn" ||
+        id === "resSubmitBtn" ||
+        id === "resOpenZaloBtn" ||
+        id === "confirmPaidZaloBtn" ||
+        id === "sendCashOrderZaloBtn" ||
+        href.includes("zalo.me")
+      ) {
+        trackSiteEvent("click_zalo", id || href);
+        return;
+      }
+      if (
+        id === "directMessengerLink" ||
+        id === "resMessengerBtn" ||
+        id === "resOpenMessengerBtn" ||
+        id === "traySendMessengerBtn" ||
+        id === "confirmPaidMessengerBtn" ||
+        id === "sendCashOrderMessengerBtn" ||
+        href.includes("m.me")
+      ) {
+        trackSiteEvent("click_messenger", id || href);
+        return;
+      }
+      if (id === "headerFanpageBtn" || href.includes("facebook.com")) {
+        trackSiteEvent("click_facebook", id || href);
+        return;
+      }
+      if (href.startsWith("tel:")) {
+        trackSiteEvent("click_call", href);
+      }
+    });
+
+    window.JAPA_ANALYTICS = {
+      getStats: getAnalyticsSummary,
+      track: trackSiteEvent
+    };
   }
 
   function dishName(item) {
@@ -2221,4 +2422,5 @@
   renderMenu();
   renderOriginalPagesStrip();
   renderTray();
+  initAnalytics();
 })();

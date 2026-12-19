@@ -2289,7 +2289,8 @@ button {
 /* ===== Google Maps & Reviews Section ===== */
 .jp-map-section {
   scroll-margin-top: 84px;
-  margin-top: 56px;
+  margin-top: 32px;
+  margin-bottom: 32px;
   padding: 28px;
   border-radius: var(--radius-lg);
   background:

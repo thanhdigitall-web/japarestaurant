@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261213-3" />
+  <link rel="stylesheet" href="./styles.css?v=20261219-1" />
 </head>
 <body>
   <!-- Header -->
@@ -146,6 +146,7 @@
             <a href="#menu" class="btn btn-primary btn-lg" id="heroMenuBtn" data-i18n="hero_cta_menu">Xem thực đơn</a>
             <a href="#reservation" class="btn btn-zalo btn-lg" id="heroReserveBtn" data-i18n="hero_cta_reserve">Đặt bàn qua Zalo</a>
             <button type="button" class="btn btn-outline btn-lg" id="heroOriginalBtn" data-i18n="hero_cta_pages">24 trang menu gốc</button>
+            <a href="#google-map" class="btn btn-outline btn-lg" id="heroMapBtn" data-i18n="hero_cta_map">Bản đồ nhà hàng</a>
           </div>
 
           <div class="jp-craft-strip" aria-label="Tinh hoa ẩm thực Nhật Bản">
@@ -272,6 +273,69 @@
       </div>
 
       <div class="flipbook-thumbs" id="originalPagesGrid" aria-label="Mục lục 24 trang menu"></div>
+    </section>
+
+    <!-- Google Maps & Reviews Section -->
+    <section class="jp-map-section container" id="google-map" aria-labelledby="mapSectionTitle">
+      <div class="map-header">
+        <div>
+          <span class="menu-jp-label jp-accent-label" lang="ja" data-i18n="map_eyebrow">アクセス · GOOGLE MAPS &amp; ĐÁNH GIÁ</span>
+          <h2 class="strip-title" id="mapSectionTitle" data-i18n="map_title">Bản đồ &amp; Đánh giá thực khách</h2>
+          <p class="strip-sub" data-i18n="map_sub">Tọa lạc tại trung tâm Hải Châu, Đà Nẵng — dễ tìm, có chỗ đậu xe thuận tiện.</p>
+        </div>
+        <div class="map-header-actions">
+          <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="mapOpenExternalBtn" data-i18n="map_btn_directions">Chỉ đường trên Google Maps ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="mapReviewExternalBtn" data-i18n="map_btn_review">Xem đánh giá ↗</a>
+        </div>
+      </div>
+
+      <div class="map-grid">
+        <div class="map-rating-card">
+          <div class="map-score-row">
+            <div class="map-score-main">
+              <strong class="map-score-num" id="mapReviewScore">5.0</strong>
+              <div>
+                <div class="review-stars" aria-label="5 trên 5 sao">★★★★★</div>
+                <div class="map-review-meta">
+                  <strong id="mapReviewCount">320+</strong> <span data-i18n="hero_review_sub">đánh giá thực khách · Xem bản đồ</span>
+                </div>
+              </div>
+            </div>
+            <span class="jp-hanko jp-hanko-lg" aria-hidden="true" lang="ja">満点</span>
+          </div>
+
+          <ul class="map-highlights">
+            <li><span class="hl-kanji" lang="ja">鮮</span><span data-i18n="map_highlight_1">Sashimi cá hồi, cá ngừ &amp; sò điệp cắt tươi mỗi ngày</span></li>
+            <li><span class="hl-kanji" lang="ja">和</span><span data-i18n="map_highlight_2">Không gian ấm cúng đậm chất Nhật cho gia đình &amp; hẹn hò</span></li>
+            <li><span class="hl-kanji" lang="ja">心</span><span data-i18n="map_highlight_3">Phục vụ tận tâm theo tinh thần hiếu khách Omotenashi</span></li>
+          </ul>
+
+          <div class="map-address-box">
+            <p><strong>JAPA Restaurant Đà Nẵng</strong></p>
+            <p>187 Đường 30 Tháng 4, P. Hòa Cường Bắc, Q. Hải Châu, Đà Nẵng</p>
+            <p>10:00 – 23:00 · <a href="tel:0357752290">0357 752 290</a></p>
+          </div>
+        </div>
+
+        <div class="map-frame-card">
+          <div class="map-frame-bar">
+            <span class="noren-tag" lang="ja">店舗案内</span>
+            <span>JAPA Restaurant · 187 Đường 30 Tháng 4, Hải Châu</span>
+          </div>
+          <iframe
+            id="googleMapFrame"
+            title="Bản đồ Google Maps JAPA Restaurant - 187 Đường 30 Tháng 4, Đà Nẵng"
+            src="https://maps.google.com/maps?q=187+Duong+30+Thang+4,+Hoa+Cuong+Bac,+Hai+Chau,+Da+Nang&hl=vi&z=17&output=embed"
+            loading="eager"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <div class="map-frame-footer">
+            <span>187 Đường 30 Tháng 4, Hòa Cường Bắc, Hải Châu</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" id="mapFrameDirectLink">Mở Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Menu Section -->
@@ -731,69 +795,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Google Maps & Reviews Section -->
-    <section class="jp-map-section container" id="google-map" aria-labelledby="mapSectionTitle">
-      <div class="map-header">
-        <div>
-          <span class="menu-jp-label jp-accent-label" lang="ja" data-i18n="map_eyebrow">アクセス · GOOGLE MAPS &amp; ĐÁNH GIÁ</span>
-          <h2 class="strip-title" id="mapSectionTitle" data-i18n="map_title">Bản đồ &amp; Đánh giá thực khách</h2>
-          <p class="strip-sub" data-i18n="map_sub">Tọa lạc tại trung tâm Hải Châu, Đà Nẵng — dễ tìm, có chỗ đậu xe thuận tiện.</p>
-        </div>
-        <div class="map-header-actions">
-          <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="mapOpenExternalBtn" data-i18n="map_btn_directions">Chỉ đường trên Google Maps ↗</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="mapReviewExternalBtn" data-i18n="map_btn_review">Xem đánh giá ↗</a>
-        </div>
-      </div>
-
-      <div class="map-grid">
-        <div class="map-rating-card">
-          <div class="map-score-row">
-            <div class="map-score-main">
-              <strong class="map-score-num" id="mapReviewScore">5.0</strong>
-              <div>
-                <div class="review-stars" aria-label="5 trên 5 sao">★★★★★</div>
-                <div class="map-review-meta">
-                  <strong id="mapReviewCount">320+</strong> <span data-i18n="hero_review_sub">đánh giá thực khách · Xem bản đồ</span>
-                </div>
-              </div>
-            </div>
-            <span class="jp-hanko jp-hanko-lg" aria-hidden="true" lang="ja">満点</span>
-          </div>
-
-          <ul class="map-highlights">
-            <li><span class="hl-kanji" lang="ja">鮮</span><span data-i18n="map_highlight_1">Sashimi cá hồi, cá ngừ &amp; sò điệp cắt tươi mỗi ngày</span></li>
-            <li><span class="hl-kanji" lang="ja">和</span><span data-i18n="map_highlight_2">Không gian ấm cúng đậm chất Nhật cho gia đình &amp; hẹn hò</span></li>
-            <li><span class="hl-kanji" lang="ja">心</span><span data-i18n="map_highlight_3">Phục vụ tận tâm theo tinh thần hiếu khách Omotenashi</span></li>
-          </ul>
-
-          <div class="map-address-box">
-            <p><strong>JAPA Restaurant Đà Nẵng</strong></p>
-            <p>187 Đường 30 Tháng 4, P. Hòa Cường Bắc, Q. Hải Châu, Đà Nẵng</p>
-            <p>10:00 – 23:00 · <a href="tel:0357752290">0357 752 290</a></p>
-          </div>
-        </div>
-
-        <div class="map-frame-card">
-          <div class="map-frame-bar">
-            <span class="noren-tag" lang="ja">店舗案内</span>
-            <span>JAPA Restaurant · 187 Đường 30 Tháng 4, Hải Châu</span>
-          </div>
-          <iframe
-            id="googleMapFrame"
-            title="Bản đồ Google Maps JAPA Restaurant - 187 Đường 30 Tháng 4, Đà Nẵng"
-            src="https://maps.google.com/maps?q=187+Duong+30+Thang+4,+Hoa+Cuong+Bac,+Hai+Chau,+Da+Nang&hl=vi&z=17&output=embed"
-            loading="eager"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
-          <div class="map-frame-footer">
-            <span>187 Đường 30 Tháng 4, Hòa Cường Bắc, Hải Châu</span>
-            <a href="https://www.google.com/maps/search/?api=1&query=JAPA+Restaurant+187+Duong+30+Thang+4+Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer" id="mapFrameDirectLink">Mở Google Maps ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
   <!-- Giới thiệu nhà hàng (SEO) -->
 <section class="about-japa container" id="gioi-thieu" aria-labelledby="aboutTitle">
   <span class="menu-jp-label" lang="ja">ジャパについて</span>
@@ -1019,6 +1020,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261213-2"></script>
+  <script src="./app.js?v=20261219-1"></script>
 </body>
 </html>
